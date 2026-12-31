@@ -22,6 +22,8 @@ These rules hold across major versions. The look of the current one is in `theme
 
 ## Accessibility
 
+The A11Y.md file linked in `AGENTS.md` comes first, at its default profile Standard (AA). The rules here add what KD decides beyond it.
+
 - Start from the native element: `button`, `a`, `dialog`, `details`, `input`. Add ARIA only for what it cannot express.
 - Controls are at least 44px high (`--kd-control`) and show a clear focus ring.
 - A word always accompanies a status colour.
@@ -29,8 +31,9 @@ These rules hold across major versions. The look of the current one is in `theme
 - Buttons name verb and object: "Copy code".
 - Repeated actions name their target: "Delete entry 3", not "Delete".
 - After removing an item, focus moves to a defined place. A closed dialog returns focus to its trigger.
-- Text contrast is at least 4.5:1 in dark and light.
-- Everything that moves by itself stands still under `prefers-reduced-motion`.
+- Contrast is computed for dark and light, never estimated.
+- Font sizes use `rem`, and text containers use `min-height`, so text can grow to 200%.
+- Styles without motion are the default. Motion is added inside `@media (prefers-reduced-motion: no-preference)`.
 
 ## Component API
 

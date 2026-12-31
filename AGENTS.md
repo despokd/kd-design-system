@@ -12,6 +12,10 @@ KD is a shared design system for personal websites: one framework-free core plus
 - When a recipe needs CSS beyond layout, the pattern lacks a slot or variant. Extend the pattern.
 - **The design is a replaceable theme.** A future major version may look entirely different. Names of components, props, slots and tokens describe purpose (`accent`, `danger`, `OptionGrid`), and everything that belongs to the current look stays in `packages/core/css/theme`.
 
+## Frontend
+
+When developing the frontend, follow strictly the accessibility rules in the file https://raw.githubusercontent.com/fecarrico/A11Y.md/main/docs/en/A11Y.md
+
 ## Parity
 
 A component is done when Svelte, Vue, stories in both Storybooks and e2e tests exist, with identical markup, prop names and story ids. Ship both frameworks in one pull request.

@@ -13,5 +13,6 @@ Until the tokens and CSS are imported (step 1 in `../plan.md`), the visual sourc
 - Corners are square; hexagons, arrows and slanted plates come from `clip-path`. Surfaces are flat: hard-edged stripes are fine, shadows and soft gradients are not.
 - States switch instantly, like a lamp. Only a counter or loader moves by itself.
 - Titles: Noto Serif, weight 900, condensed and stretched vertically. Interface: IBM Plex Sans Condensed. Code: IBM Plex Mono.
+- Three values of the artifact change on import to meet A11Y.md: line height of running text from 1.45 to at least 1.5, spacing after paragraphs from 1em to 2em, and the gap between neighbouring buttons from 6px to 8px.
 - Icons are own line icons on a 20px grid. Services such as GitHub are written as words.
 - Japanese text is decoration. The theme adds it, hidden from screen readers.

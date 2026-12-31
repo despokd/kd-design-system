@@ -213,10 +213,10 @@ Playwright opens the built Storybooks. Each test is written once and runs as the
 | Check | What it protects | Scope |
 | --- | --- | --- |
 | Behaviour | mouse, keyboard, focus, forms, located by role and label | every interactive component |
-| Accessibility | no axe findings | every story, dark and light |
+| Accessibility | no axe findings, with the rule `label-content-name-mismatch` switched on because axe ships it disabled | every story, dark and light |
 | Parity | same stories in both packages | all |
 | Appearance | **one** reference image for both frameworks, so any difference shows | every story in dark, foundations also in light |
-| Narrow screens | nothing overflows at 360px | patterns and recipes |
+| Narrow screens | nothing scrolls sideways at 320px | patterns and recipes |
 | Reduced motion | displays stand still | Loading, Counter |
 | CSS size | a site importing only Button contains no rule of any other component, checked for shared and single imports | Rollup, SvelteKit and Vite Vue test sites |
 | Package | `npm pack`, install into a small Rollup, SvelteKit and Vite Vue site, build, open the static page without JavaScript | each package |
@@ -227,6 +227,17 @@ Appearance tests are kept in their own files. A new major version replaces their
 - **Reference images** are created only in the Playwright container used by CI, because fonts look different on each operating system.
 - **Server:** `sirv` serves the Storybooks. In the trial, `vite preview` kept its lock when runs followed each other quickly.
 - **Unit tests** with Vitest only for calculations in `core`, such as dates without a year or image cropping.
+
+### Accessibility evidence
+
+`AGENTS.md` makes [A11Y.md](https://raw.githubusercontent.com/fecarrico/A11Y.md/main/docs/en/A11Y.md) binding. Beyond rules for code it asks for evidence, which becomes part of every published version and of the public Storybook:
+
+- `REPORT.md` with the checks and measured contrast pairs, `A11Y-DECISIONS.md` for choices between equal solutions, `EXCEPTIONS.md` for accepted deviations. All are created from the templates of A11Y.md.
+- Its static check `verify-a11y.py` runs in CI, from a copy with a fixed version.
+- Someone other than the author of the code repeats the checks, at least an agent in a new session. Otherwise the report cannot say "pass".
+- A person tests with a screen reader, the keyboard and voice control. Automated tests do not replace this.
+
+A11Y.md recommends established libraries for complex widgets. KD has no runtime dependencies and builds SearchResults and ImageCrop itself, so both follow the complete WAI-ARIA pattern where one exists and get the manual test first.
 
 ### CI
 

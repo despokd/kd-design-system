@@ -13,7 +13,7 @@ A recipe is a site-specific component made of KD primitives and patterns. The we
    - Only meaningful on this site? Keep it in the recipe.
 3. **Compose.** Domain data comes in as props of the recipe and leaves it as neutral slots and texts. The recipe's own CSS is limited to layout: grid, flex, gap, width.
 4. **Story.** Add it under "Recipes" in both Storybooks with invented data. This repository is public, so real contacts stay out.
-5. **Test the composition.** Check what only appears in combination: reading order, focus order, labels that name their target, 360px width.
+5. **Test the composition.** Check what only appears in combination: reading order, focus order, labels that name their target, 320px width.
 
 Example: `ContactRow` is a `Row` with an `Avatar` in `media`, the name in `title`, the company in `meta`, and two `IconButton`s in `actions`. `Row` never learns what a contact is.
 

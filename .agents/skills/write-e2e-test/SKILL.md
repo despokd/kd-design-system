@@ -18,9 +18,9 @@ Tests open the built Storybooks at `/iframe.html?id=<story-id>&viewMode=story`. 
 ## Cover
 
 - **Behaviour:** mouse and keyboard for each interaction. For Modal: opens, Escape closes, focus returns to the trigger.
-- **Accessibility:** axe without violations on `#storybook-root`, dark and light. Fix the component instead of disabling a rule.
+- **Accessibility:** axe without violations on `#storybook-root`, dark and light, with `label-content-name-mismatch` enabled. Fix the component instead of disabling a rule.
 - **Appearance:** one screenshot per story. Both projects compare against the same image, so `snapshotPathTemplate` contains no project name. Keep these tests in their own files: a new major version replaces the images, while behaviour and accessibility tests must keep passing unchanged.
-- **Narrow:** patterns and recipes do not scroll sideways at 360px.
+- **Narrow:** patterns and recipes do not scroll sideways at 320px.
 
 ## A test fails
 
