@@ -5,7 +5,7 @@ description: Write, update or debug Playwright e2e tests for KD components. Use 
 
 # Write an e2e test
 
-Tests open the built Storybooks at `/iframe.html?id=<story-id>&viewMode=story`. Each spec is written once and runs as the Playwright projects `svelte`, `vue` and `elements`.
+Tests open the built Storybooks at `/iframe.html?id=<story-id>&viewMode=story`. Each spec is written once and runs as the Playwright projects `svelte` and `vue`.
 
 ## Rules
 
@@ -19,14 +19,14 @@ Tests open the built Storybooks at `/iframe.html?id=<story-id>&viewMode=story`. 
 
 - **Behaviour:** mouse and keyboard for each interaction. For Modal: opens, Escape closes, focus returns to the trigger.
 - **Accessibility:** axe without violations on `#storybook-root`, dark and light, with `label-content-name-mismatch` enabled. Fix the component instead of disabling a rule.
-- **Appearance:** one screenshot per story. All projects compare against the same image, so `snapshotPathTemplate` contains no project name. Keep these tests in their own files: a new major version replaces the images, while behaviour and accessibility tests must keep passing unchanged.
+- **Appearance:** one screenshot per story. Both projects compare against the same image, so `snapshotPathTemplate` contains no project name. Keep these tests in their own files: a new major version replaces the images, while behaviour and accessibility tests must keep passing unchanged.
 - **Narrow:** patterns and recipes do not scroll sideways at 320px.
 
 ## A test fails
 
-1. Run only that test, in all projects, with `--trace on`.
-2. Fails in one project: compare its rendered HTML with another project, ignoring the `kd-` host tags; the difference is the cause.
-3. Fails in all: suspect `core` or the CSS.
+1. Run only that test, in both projects, with `--trace on`.
+2. Fails in one framework: compare the rendered HTML of both; the difference is the cause.
+3. Fails in both: suspect `core` or the CSS.
 4. Fails sometimes: find the state the test does not wait for. Retries and fixed timeouts hide it.
 
 ## Reference screenshots
