@@ -15,7 +15,12 @@ export default defineConfig({
   snapshotPathTemplate: "{testDir}/__screenshots__/{arg}{ext}",
   // The reference images come from the same container that CI uses
   ignoreSnapshots: !process.env.CI && !process.env.SCREENSHOTS,
-  use: { ...devices["Desktop Chrome"], trace: "on-first-retry" },
+  use: {
+    ...devices["Desktop Chrome"],
+    trace: "on-first-retry",
+    // Hinting changes glyph widths per system; without it images are comparable
+    launchOptions: { args: ["--font-render-hinting=none"] },
+  },
   projects: sites.map(({ name, port }) => ({
     name,
     testMatch: name === "test-page" ? "test-page.spec.ts" : "button*.spec.ts",
