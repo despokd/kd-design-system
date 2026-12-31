@@ -1,0 +1,17 @@
+# Theme of 1.x: Neon Genesis Evangelion
+
+Valid for major version 1. A new major version brings its own file and may contradict everything here.
+
+The look is a control room: black surface, orange light, large condensed titles. It is inspired by the anime series and uses none of its logos, characters or images. Each website credits the series with the `Mention` component.
+
+Until the tokens and CSS are imported (step 1 in `../plan.md`), the visual source is the [KD artifact](https://claude.ai/artifact/BcFCdETCRzAsM8dcYPeSL5), which still uses the old token names. After that, `packages/core/css/theme` is.
+
+- `accent` is orange and marks controls. `success` is green and means done or fact, `danger` is red and means error.
+- Orange text uses `accent-text`; orange surfaces use `accent` with text in `on-accent`.
+- Dark is the primary version, light is equal in function.
+- One loud element per view: a counter, a hexagon field or a panel with a filled head. Everything else is text and hairlines.
+- Corners are square; hexagons, arrows and slanted plates come from `clip-path`. Surfaces are flat: hard-edged stripes are fine, shadows and soft gradients are not.
+- States switch instantly, like a lamp. Only a counter or loader moves by itself.
+- Titles: Noto Serif, weight 900, condensed and stretched vertically. Interface: IBM Plex Sans Condensed. Code: IBM Plex Mono.
+- Icons are own line icons on a 20px grid. Services such as GitHub are written as words.
+- Japanese text is decoration. The theme adds it, hidden from screen readers.

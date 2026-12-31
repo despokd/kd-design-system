@@ -1,62 +1,64 @@
-# Plan: KD als Monorepo
+# Plan: KD as a monorepo
 
-Stand: 31.12.2026. Es gibt noch keinen Paket-Code. Dieser Plan legt fest, was gebaut wird und in welcher Reihenfolge.
+As of 31 December 2026. No package code exists yet. This plan defines what gets built and in which order.
 
-## Kurzfassung
+## Summary
 
-- Drei npm-Pakete in einem Repo: ein gemeinsamer Kern, ein Svelte-Paket und ein Vue-Paket. Alles in TypeScript.
-- Die Pakete enthalten nur allgemeine Komponenten. Seitenspezifisches wie eine Kontaktzeile entsteht in der jeweiligen Website durch Zusammensetzen. Storybook zeigt dafür Rezepte.
-- Storybook ist Katalog und Testfläche zugleich: Dieselben Playwright-Tests laufen gegen die Svelte- und die Vue-Fassung.
+- Three npm packages in one repository: a shared core, a Svelte package and a Vue package, all in TypeScript.
+- The packages contain generic components only. Site-specific ones, such as a contact row, are composed in the website that needs them. Storybook shows them as recipes.
+- Storybook is both catalogue and test surface: the same Playwright tests run against the Svelte and the Vue version.
+- The visual design is a replaceable theme. 1.x is "Neon Genesis Evangelion"; a later major version can look entirely different while component names, props and slots stay.
 
-## Wer KD nutzt
+## Who uses KD
 
-| Website | Technik | Heute | Paket |
+| Website | Stack | UI today | Package |
 | --- | --- | --- | --- |
 | kdomaratius.de | Svelte 5, Rollup | Carbon | Svelte |
 | gather-games | Svelte 5, Rollup | Carbon | Svelte |
 | linky | SvelteKit 3 | Flowbite, Tailwind | Svelte |
-| tequilian.de | SvelteKit 3 | eigenes SCSS | Svelte |
+| tequilian.de | SvelteKit 3 | own SCSS | Svelte |
 | contact-reader | Vue 3.5, Vite | Vuetify 4 | Vue |
 
-## Aufbau
+## Structure
 
 ```
 kd-design-system/
 ├─ AGENTS.md, CLAUDE.md
-├─ .agents/skills/          Anleitungen für wiederkehrende Arbeiten
-├─ docs/                    dieser Plan, Frontend-Regeln
+├─ .agents/skills/          instructions for recurring work
+├─ docs/                    this plan, frontend rules, one file per theme
 ├─ packages/
 │  ├─ core/                 @despokd/kd
-│  │  ├─ css/               tokens.css, base.css, fonts.css, components/*.css
-│  │  └─ src/               Prop-Typen, Klassennamen, Logik ohne Framework
-│  ├─ svelte/               @despokd/kd-svelte, mit .storybook/
-│  └─ vue/                  @despokd/kd-vue, mit .storybook/
-├─ stories/                 gemeinsame Beispieldaten für beide Storybooks
-└─ e2e/                     Playwright-Tests, einmal für beide
+│  │  ├─ css/structure/     layout and states, no look
+│  │  ├─ css/theme/         token values, fonts, shapes, decoration
+│  │  └─ src/               prop types, class names, framework-free logic
+│  ├─ svelte/               @despokd/kd-svelte, with .storybook/
+│  └─ vue/                  @despokd/kd-vue, with .storybook/
+├─ stories/                 example data shared by both Storybooks
+└─ e2e/                     Playwright tests, written once for both
 ```
 
-npm Workspaces reichen als Werkzeug. Alle Websites nutzen npm, und bei drei Paketen bringen Nx oder Turborepo noch nichts.
+npm workspaces are enough. All websites use npm, and three packages do not need Nx or Turborepo.
 
-### Eigenständige Pakete oder Hüllen um Web Components?
+### Native packages or wrappers around web components?
 
-| | Gemeinsamer Kern, native Komponenten (**Empfehlung**) | Web Components mit dünnen Hüllen | Zwei getrennte Pakete |
+| | Shared core, native components (**recommended**) | Web components with thin wrappers | Two separate packages |
 | --- | --- | --- | --- |
-| Aussehen | einmal, im Kern | einmal, im Kern | doppelt |
-| Markup | je Framework | einmal | je Framework |
-| Statisch erzeugte Seiten | normales HTML | brauchen zusätzliche Arbeit, Inhalt erscheint sonst erst mit JavaScript | normales HTML |
-| Slots, Formulare, Typen | wie im Framework gewohnt | Umwege, besonders bei Formularfeldern | wie gewohnt |
-| Pflege | zwei kurze Vorlagen je Komponente | eine Komponente, zwei Hüllen | alles doppelt |
+| Look | once, in core | once, in core | twice |
+| Markup | per framework | once | per framework |
+| Prerendered pages | plain HTML | extra work, otherwise content appears only with JavaScript | plain HTML |
+| Slots, forms, types | as usual in the framework | workarounds, mainly for form fields | as usual |
+| Maintenance | two short templates per component | one component, two wrappers | everything twice |
 
-Die Komponenten bestehen überwiegend aus Markup und CSS, und Dialog, Aufklappen und Menü übernimmt der Browser (`dialog`, `details`). Doppelt ist also nur die kurze Vorlage. Logik wie Bildausschnitt, Zählwerk oder Themenwahl steht einmal in `core`. Dass beide Fassungen gleich bleiben, prüfen die Tests.
+Most components are markup and CSS, and the browser handles dialogs, disclosure and menus (`dialog`, `details`). Only the short template exists twice. Logic such as image cropping, the counter or theme mode lives once in `core`. Tests keep both versions identical.
 
-### Einbinden
+### Usage
 
 ```svelte
 <script lang="ts">
   import "@despokd/kd/kd.css";
   import { Button } from "@despokd/kd-svelte";
 </script>
-<Button variant="line">Code kopieren</Button>
+<Button variant="secondary">Copy code</Button>
 ```
 
 ```vue
@@ -64,132 +66,196 @@ Die Komponenten bestehen überwiegend aus Markup und CSS, und Dialog, Aufklappen
 import "@despokd/kd/kd.css";
 import { Button } from "@despokd/kd-vue";
 </script>
-<template><Button variant="line">Code kopieren</Button></template>
+<template><Button variant="secondary">Copy code</Button></template>
 ```
 
-- `kd.css` enthält keine Schriften. `fonts.css` ist getrennt, weil der eigene CSS-Bau von kdomaratius.de Verweise auf Schriftdateien nicht umschreibt. Dort werden die Dateien nach `public/` kopiert. Externe Schriftserver kommen nicht in Frage, die CSP der Seiten sperrt sie.
-- Die Pakete haben keine Laufzeit-Abhängigkeit außer `@despokd/kd`. Svelte und Vue sind Peer Dependencies.
-- Die veröffentlichten Pakete geben kein `engines` an. linky erzwingt mit `engine-strict` die Node-Angaben seiner Pakete und würde sich mit einer Node-24-Vorgabe auf Node 22 nicht mehr installieren lassen.
+The packages have no runtime dependency except `@despokd/kd`. Svelte and Vue are peer dependencies.
 
-## Komponenten
+## Replaceable design
 
-### Drei Ebenen
+A future major version may replace the whole look, for example with one inspired by Group B rally cars. The structure prepares for that; no second theme is planned now.
 
-1. **Baustein:** ein Element mit einer Aufgabe, etwa Button oder TextField.
-2. **Muster:** eine allgemeine Anordnung mit benannten Slots, etwa Tile oder Row. Sie kennt Bild, Titel und Aktionen, aber keine Kontakte oder Spiele.
-3. **Rezept:** eine seitenspezifische Komponente aus Ebene 1 und 2. Sie lebt in der Website, nicht im Paket. In Storybook steht sie unter „Rezepte“ als Beispiel und wird mitgetestet.
+| Part | Lives in | In a new major version |
+| --- | --- | --- |
+| Token values, fonts, shapes, borders, motion, decoration | `css/theme/` | replaced |
+| Design rules and tone | `docs/themes/<name>.md` | new file |
+| Reference screenshots | `e2e/` | recreated |
+| Text and link of the `Mention` component | theme | replaced |
+| Token names, layout, states | `css/structure/` | stay, exceptions listed in the migration notes |
+| Component names, props, slots, events | `core`, `svelte`, `vue` | stay, exceptions listed in the migration notes |
+| Behaviour and accessibility tests | `e2e/` | stay and must pass unchanged |
 
-Regeln:
+Rules that make this work:
 
-- Eine Paket-Komponente trägt keinen Fachbegriff im Namen, in Props oder in Slots.
-- Ein Rezept braucht kein eigenes CSS außer Layout. Reicht das nicht, fehlt dem Muster ein Slot oder eine Variante, und die Erweiterung gehört ins Paket.
-- Brauchen zwei Websites dasselbe Rezept, wird geprüft, ob ein allgemeines Muster darin steckt.
+- **Names describe purpose, not look.** `accent` instead of orange, `variant="danger"` instead of striped, `OptionGrid` instead of `HexButton`.
+- **The theme adds decoration through CSS.** Templates contain no hexagons, Japanese characters or warning stripes. A design that needs extra markup gets it through a neutral slot.
+- **One theme per major version.** Websites choose the design by choosing the major version and upgrade when they are ready. Shipping several themes at once would mean testing every component in each of them.
+- **The previous major version** gets fixes on its own branch as long as a website uses it.
 
-### Aufteilung des heutigen Bestands
+The step 2 slice proves the split: Button, Modal and Tile are also rendered with a deliberately different throwaway theme. If that requires a template change, the split is wrong and gets fixed before more components follow.
 
-Das [KD-Artefakt](https://claude.ai/artifact/BcFCdETCRzAsM8dcYPeSL5) hat 49 Komponenten. 40 gehen in die Pakete, 9 werden Rezepte. Vier allgemeine kommen neu dazu, weil die Rezepte sie brauchen. Zusammen sind es 44 Paket-Komponenten.
+### Token names
 
-| Ebene | Komponenten |
+| Artifact today | In the packages |
 | --- | --- |
-| Bausteine | Button, IconButton, Link, TitleCard, Tag, StatusBadge, Loading, Avatar, Media, TextField, Switch, **Checkbox**, **Slider**, Grid |
-| Muster, Inhalt | Tile, **Row**, **Disclosure**, Panel, Slab, CodeBlock, Article, EmptyState, EmbedFrame, Mention |
-| Muster, Eingabe | FilterGroup, MultiSelect, DateField, FieldGroup, FileUpload, SearchResults, ImageCrop, HexButton |
-| Muster, Rückmeldung | Alert, Toast, Modal, Steps, SegmentCounter, TrioStatus |
-| Muster, Navigation | AppHeader, Navigation, SideNav, Footer, FloatingBar, ActionMenu |
+| `ground`, `panel`, `panel-raised` | `surface`, `surface-1`, `surface-2` |
+| `ink`, `ink-muted`, `line` | `text`, `text-muted`, `border` |
+| `signal`, `signal-text`, `on-fill` | `accent`, `accent-text`, `on-accent` |
+| `go` | `success`, `focus` |
+| `stop`, `stop-text`, `stop-ground` | `danger`, `danger-text`, `danger-surface` |
+| `paper`, `paper-line`, `unlit` | `inverse`, `inverse-border`, `inactive` |
 
-**Fett** ist neu. Zwei werden für allgemeinen Gebrauch umbenannt: `Portrait` wird `Media` (Bild mit Seitenverhältnis, Ersatztext bei fehlendem Bild und den Fassungen orange, natürlich, Sechseck), `ProjectSlab` wird `Slab`.
+`code-…`, `space-…` and `control` keep their names. In CSS every token gets the prefix `--kd-`, so it cannot collide with a website's own variables.
 
-| Rezept | Zusammengesetzt aus | Website |
+## Components
+
+### Three levels
+
+1. **Primitive:** one element with one job, such as Button or TextField.
+2. **Pattern:** a generic arrangement with named slots, such as Tile or Row. It knows media, title and actions, but no contacts or games.
+3. **Recipe:** a site-specific component made of levels 1 and 2. It lives in the website, not in the packages. Storybook shows it under "Recipes" as an example, and it is tested there.
+
+Rules:
+
+- A package component carries no domain word in its name, props or slots.
+- A recipe needs no CSS of its own except layout. If that is not enough, the pattern lacks a slot or variant, and the extension belongs in the package.
+- When two websites need the same recipe, look for a generic pattern inside it.
+
+### Mapping of the current components
+
+The [KD artifact](https://claude.ai/artifact/BcFCdETCRzAsM8dcYPeSL5) has 49 components. 40 move into the packages and 9 become recipes. Four generic ones are added because the recipes need them, which makes 44 package components.
+
+| Level | Components |
+| --- | --- |
+| Primitives | Button, IconButton, Link, Title, Tag, StatusBadge, Loading, Avatar, Media, TextField, Switch, **Checkbox**, **Slider**, Grid |
+| Patterns, content | Tile, **Row**, **Disclosure**, Panel, FeatureTile, CodeBlock, Article, EmptyState, EmbedFrame, Mention |
+| Patterns, input | FilterGroup, MultiSelect, DateField, FieldGroup, FileUpload, SearchResults, ImageCrop, OptionGrid |
+| Patterns, feedback | Alert, Toast, Modal, Steps, Counter, StatusGroup |
+| Patterns, navigation | AppHeader, Navigation, SideNav, Footer, FloatingBar, ActionMenu |
+
+**Bold** is new. Six are renamed because the old name describes one use or the current look:
+
+| Artifact | Package | Reason |
+| --- | --- | --- |
+| Portrait | Media | any image with ratio, fallback and treatment |
+| ProjectSlab | FeatureTile | not only projects, not always a slab |
+| TitleCard | Title | the title card is the 1.x look |
+| HexButton | OptionGrid | the hexagon is the 1.x look |
+| SegmentCounter | Counter | the segment display is the 1.x look |
+| TrioStatus | StatusGroup | the triangle layout is the 1.x look |
+
+| Recipe | Composed of | Website |
 | --- | --- | --- |
 | ContactRow | Row, Avatar, Link, IconButton | contact-reader |
 | FormDialog | Modal, TextField, DateField, FieldGroup, Button | contact-reader |
 | GameTile | Tile, Media, StatusBadge, Button | gather-games |
 | InlineForm | TextField, Button | gather-games |
-| LinkButton | Button mit Slot für die Nummer | linky |
+| LinkButton | Button with a slot for the number | linky |
 | LinkCard | Tile, Media | kdomaratius.de |
-| ReferenceRow | Row, Media, TitleCard | kdomaratius.de |
+| ReferenceRow | Row, Media, Title | kdomaratius.de |
 | SnippetRow | Disclosure, Tag, CodeBlock | kdomaratius.de |
-| ThemeSwitch | FilterGroup, Themenwahl aus `core` | linky, kdomaratius.de |
+| ThemeSwitch | FilterGroup, dark and light logic from `core` | linky, kdomaratius.de |
 
-Carbon-Komponenten, die im Artefakt nur vorgemerkt sind, werden erst gebaut, wenn eine Website sie braucht.
+Carbon components that the artifact only lists as planned get built once a website needs them.
+
+## Site-driven constraints
+
+These rules exist because of how one website or tool works today. They are **changeable**: when the reason is gone, drop the rule here and in `AGENTS.md`.
+
+| Rule today | Reason | Can go when |
+| --- | --- | --- |
+| `fonts.css` is separate from `kd.css` | the CSS build of kdomaratius.de does not rewrite font URLs, so the files are copied to `public/` | that build handles URLs |
+| Fonts are self-hosted | the Content-Security-Policy of kdomaratius.de and gather-games blocks font CDNs | those policies change |
+| Published packages have no `engines` field | linky installs with `engine-strict` and accepts Node 22 | linky requires the same Node version as KD |
+| CSS stays outside cascade layers | Carbon's unlayered CSS would override layered rules | no website loads Carbon |
+| Components render without `window` or `document` | linky and tequilian.de are prerendered | no website prerenders |
+| TypeScript 6.0 | `vue-tsc` 3.4 does not start with TypeScript 7.1, and `typescript-eslint` only allows versions below 6.1 | both support 7 |
 
 ## TypeScript
 
-- `strict`, ohne `any` in öffentlichen Typen. Prop-Typen stehen einmal in `core`, beide Pakete übernehmen sie.
-- **TypeScript 6.0 statt 7.** `vue-tsc` 3.4 startet mit TypeScript 7.1 nicht, und `typescript-eslint` erlaubt nur Versionen unter 6.1. Wechsel, sobald beide es können.
-- Geprüft wird mit `tsc`, `svelte-check` und `vue-tsc`. Gebaut wird `core` mit `tsc`, Svelte mit `svelte-package`, Vue mit Vite und `vue-tsc` für die Typen.
-- Entwickelt wird auf Node 24, weil `@sveltejs/package` 4 das verlangt.
+- `strict`, no `any` in public types. Prop types exist once in `core`, and both packages use them.
+- Checked with `tsc`, `svelte-check` and `vue-tsc`. `core` is built with `tsc`, Svelte with `svelte-package`, Vue with Vite plus `vue-tsc` for the types.
+- Development runs on Node 24, which `@sveltejs/package` 4 requires.
+
+## Language
+
+Code, comments, docs, stories, tests and default texts such as "Close" are English. Every default text is a prop, so the websites pass their own translations.
 
 ## Storybook
 
-- Storybook 11, je eines für Svelte und Vue. Ein Storybook kann nur ein Framework darstellen.
-- Titel, Namen der Stories und Beispieldaten sind in beiden gleich. Die Daten liegen in `stories/`. Ein Skript vergleicht die Listen beider Storybooks und schlägt bei Abweichungen fehl.
-- Gliederung: Grundlagen, Bausteine, Muster, Rezepte. Umschalter für Dunkel und Hell in der Werkzeugleiste.
-- Jede Story zeigt einen Zustand. Barrierefreiheit prüft das Add-on `a11y` schon beim Entwickeln.
-- Svelte-Stories nutzen `defineMeta` aus `@storybook/svelte-vite`. Das frühere Zusatzpaket `addon-svelte-csf` bricht in Version 11 den Build ab.
-- Veröffentlichung später als statische Seite auf deinem Server, etwa `kd.kdomaratius.de/svelte` und `/vue`.
+- Storybook 11, one for Svelte and one for Vue, because a Storybook renders a single framework.
+- Titles, story names and example data are the same in both. The data lives in `stories/`. A script compares the story lists of both Storybooks and fails on differences.
+- Sections: Foundations, Primitives, Patterns, Recipes. The toolbar switches between dark and light.
+- Each story shows one state. The `a11y` add-on checks accessibility during development.
+- Svelte stories use `defineMeta` from `@storybook/svelte-vite`. The former add-on `addon-svelte-csf` breaks the build in version 11.
+- Published later as static pages, for example `kd.kdomaratius.de/svelte` and `/vue`.
 
-## e2e-Tests
+## e2e tests
 
-Playwright öffnet die gebauten Storybooks. Jeder Test ist einmal geschrieben und läuft als Projekt `svelte` und `vue`.
+Playwright opens the built Storybooks. Each test is written once and runs as the projects `svelte` and `vue`.
 
-| Prüfung | Was sie sichert | Umfang |
+| Check | What it protects | Scope |
 | --- | --- | --- |
-| Verhalten | Maus, Tastatur, Fokus, Formulare, gesucht über Rolle und Beschriftung | jede Komponente mit Bedienung |
-| Barrierefreiheit | axe ohne Befund | jede Story, Dunkel und Hell |
-| Gleichheit | dieselben Stories in beiden Paketen | alle |
-| Aussehen | **ein** Referenzbild für beide Frameworks, so fällt jeder Unterschied auf | jede Story, Dunkel; Hell für Grundlagen und Farben |
-| Schmale Schirme | nichts läuft bei 360px über | Muster und Rezepte |
-| Reduzierte Bewegung | Anzeigen stehen still | Loading, SegmentCounter |
-| Paket | `npm pack`, Installation in einer kleinen Rollup-, SvelteKit- und Vite-Vue-Seite, Bau und Aufruf ohne JavaScript bei der statischen Seite | je Paket |
+| Behaviour | mouse, keyboard, focus, forms, located by role and label | every interactive component |
+| Accessibility | no axe findings | every story, dark and light |
+| Parity | same stories in both packages | all |
+| Appearance | **one** reference image for both frameworks, so any difference shows | every story in dark, foundations also in light |
+| Narrow screens | nothing overflows at 360px | patterns and recipes |
+| Reduced motion | displays stand still | Loading, Counter |
+| Package | `npm pack`, install into a small Rollup, SvelteKit and Vite Vue site, build, open the static page without JavaScript | each package |
 
-- **Browser:** Chromium bei jedem Pull Request. Firefox und WebKit zusätzlich auf `main` und vor jeder Version. Bilder nur in Chromium.
-- **Referenzbilder** entstehen nur im Playwright-Container der CI, weil Schriften je Betriebssystem anders aussehen.
-- **Server:** Die Storybooks werden mit `sirv` ausgeliefert. `vite preview` hielt im Versuch bei schnell aufeinanderfolgenden Läufen seine Sperre.
-- **Einheitentests** mit Vitest nur für Rechenlogik in `core`, etwa Datum ohne Jahr oder Bildausschnitt.
+Appearance tests are kept in their own files. A new major version replaces their images, while all other tests must pass unchanged.
+
+- **Browsers:** Chromium on every pull request. Firefox and WebKit as well on `main` and before each release. Screenshots in Chromium only.
+- **Reference images** are created only in the Playwright container used by CI, because fonts look different on each operating system.
+- **Server:** `sirv` serves the Storybooks. In the trial, `vite preview` kept its lock when runs followed each other quickly.
+- **Unit tests** with Vitest only for calculations in `core`, such as dates without a year or image cropping.
 
 ### CI
 
-Ein Workflow bei jedem Pull Request: Lint und Typen, Pakete und Storybooks bauen, dann die Tests für Svelte und Vue parallel. Erst wenn alles grün ist, kann gemergt werden.
+One workflow per pull request: lint and types, build packages and Storybooks, then the tests for Svelte and Vue in parallel. Merging requires all of it to be green.
 
-## AGENTS.md, Frontend-Anweisungen und Skills
+## AGENTS.md, frontend instructions and skills
 
-Diese Dateien liegen dem Plan schon bei:
+These files come with this plan:
 
-- `AGENTS.md`: was jede Sitzung wissen muss. `CLAUDE.md` bindet sie nur ein.
-- `docs/frontend.md`: Gestaltung, CSS, Barrierefreiheit, Svelte, Vue.
-- `.agents/skills/`: `add-component`, `compose-recipe`, `write-e2e-test`. Claude Code liest nur `.claude/skills/`, deshalb liegen dort Verweise auf dieselben Ordner.
+- `AGENTS.md`: what every session needs to know. `CLAUDE.md` only imports it.
+- `docs/frontend.md`: CSS, accessibility, component API, Svelte and Vue. Holds across major versions.
+- `docs/themes/neon-genesis-evangelion.md`: design rules of 1.x.
+- `.agents/skills/`: `add-component`, `compose-recipe`, `write-e2e-test`. `.claude/skills` is a symlink to this folder.
 
-Später kommt eine kurze Anleitung ins Paket `@despokd/kd`, auf die die `AGENTS.md` jeder Website verweist. So wissen Agenten dort, welche Komponenten es gibt und wie man Rezepte baut.
+Later, `@despokd/kd` ships a short guide that each website's `AGENTS.md` points to, so agents there know the components and how to compose recipes.
 
-## Versionen und Veröffentlichung
+## Versions and publishing
 
-- Alle drei Pakete tragen immer dieselbe Version. 1.0.0 heißt „Neon Genesis Evangelion“, davor erscheinen `1.0.0-alpha.N`.
-- Veröffentlicht wird auf npm durch eine GitHub Action bei einem Versions-Tag, mit Trusted Publishing statt gespeichertem Token.
-- Die allererste Version muss vermutlich von Hand hochgeladen werden, weil npm die Freigabe in den Einstellungen eines bestehenden Pakets verwaltet.
+- All three packages always share one version. 1.0.0 is named "Neon Genesis Evangelion"; `1.0.0-alpha.N` comes before it.
+- **Major:** a new design, or a breaking change to the API. A new design gets a name, and the release includes migration notes.
+- **Minor:** new components, variants, slots. **Patch:** fixes.
+- A GitHub Action publishes to npm on a version tag, using trusted publishing instead of a stored token.
+- The very first version probably has to be uploaded by hand, because npm manages trusted publishing in the settings of an existing package.
 
-## Reihenfolge
+## Order of work
 
-Jede Stufe ist ein eigener Pull Request oder mehrere kleine. Eine Komponente ist erst fertig, wenn Svelte, Vue, Stories und Tests da sind.
+Each step is one pull request or several small ones. A component is done only when Svelte, Vue, stories and tests exist.
 
-1. **Gerüst:** Workspaces, TypeScript, Lint, CI, Farben und Schriften aus dem Artefakt, zwei leere Storybooks. Ab hier gilt das Repo als Quelle, das Artefakt wird nur noch nachgezogen.
-2. **Durchstich:** Button, Modal, Media, Tile und das Rezept LinkCard, mit allen Testarten aus der Tabelle. Danach steht fest, ob der Aufbau trägt.
-3. **kdomaratius.de:** alle Komponenten, die Entwurf D braucht. `1.0.0-alpha` auf npm, danach Einbau in der Website.
-4. **gather-games und linky:** SearchResults, EmbedFrame und die übrigen Teile dieser Seiten.
-5. **contact-reader:** Eingabe-Muster wie FieldGroup, DateField und ImageCrop. Vuetify wird Ansicht für Ansicht ersetzt.
-6. **tequilian.de:** FloatingBar. Danach 1.0.0.
+1. **Scaffold:** workspaces, TypeScript, lint, CI, tokens and fonts from the artifact, two empty Storybooks. From here on the repository is the source, and the artifact only follows.
+2. **Vertical slice:** Button, Modal, Media, Tile and the recipe LinkCard, with every kind of test from the table and the throwaway theme. After this it is clear whether the structure holds.
+3. **kdomaratius.de:** all components that homepage draft D needs. `1.0.0-alpha` on npm, then integration into the website.
+4. **gather-games and linky:** SearchResults, EmbedFrame and the remaining parts of these sites.
+5. **contact-reader:** input patterns such as FieldGroup, DateField and ImageCrop. Vuetify is replaced view by view.
+6. **tequilian.de:** FloatingBar. Then 1.0.0.
 
-## Was geprüft wurde
+## What was verified
 
-Ein Wegwerf-Versuch mit einem Button hat den Aufbau bestätigt, nicht mehr:
+A throwaway trial with one button confirmed the setup, and nothing beyond it:
 
-- Kern, Svelte- und Vue-Paket bauen mit TypeScript 6.0.3 und liefern Typen. Mit 7.1.2 bricht `vue-tsc` ab.
-- Storybook 11.1.2 baut für beide Frameworks, die Stories haben dieselbe Kennung.
-- Ein einziger Playwright-Test mit axe und einem gemeinsamen Referenzbild läuft gegen beide Storybooks durch.
+- Core, Svelte and Vue packages build with TypeScript 6.0.3 and emit types. `vue-tsc` crashes with 7.1.2.
+- Storybook 11.1.2 builds for both frameworks, and the stories have the same id.
+- A single Playwright test with axe and one shared reference image passes against both Storybooks.
 
-Noch offen: Bau in den echten Websites, Firefox und WebKit, Veröffentlichung auf npm.
+Still open: building in the real websites, Firefox and WebKit, swapping the theme, publishing to npm.
 
-## Offene Punkte
+## Open points
 
-- **npm-Name:** `@despokd/…` setzt ein npm-Konto oder eine Organisation `despokd` voraus. Unter diesem Namen gibt es noch kein Paket, das Konto selbst ist nicht geprüft.
-- **Entwurf D** ist noch nicht als Richtung für kdomaratius.de bestätigt. Das betrifft erst Stufe 3.
+- **npm name:** `@despokd/…` requires an npm account or organisation called `despokd`. No package exists under that name yet; the account itself has not been checked.
+- **Homepage draft D** is not confirmed as the direction for kdomaratius.de. This only affects step 3.

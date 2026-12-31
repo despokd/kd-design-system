@@ -1,8 +1,8 @@
 # KD Design System
 
-Shared components for my websites, for Svelte and Vue. Version 1.0.0 is named "Neon Genesis Evangelion", after the anime series that inspired the look. This project is not affiliated with its rights holders.
+Shared components for personal websites, for Svelte and Vue. Version 1.0.0 is named "Neon Genesis Evangelion", after the anime series that inspired its look. This project is not affiliated with its rights holders.
 
-**Status:** planning. Nothing is published yet. See the [plan](docs/plan.md) (German).
+**Status:** planning. Nothing is published yet. See the [plan](docs/plan.md).
 
 | Package | Content |
 | --- | --- |

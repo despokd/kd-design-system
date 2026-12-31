@@ -1,43 +1,41 @@
 # Frontend instructions
 
-Until the tokens and CSS are imported (step 1 in `plan.md`), the visual source is the [KD artifact](https://claude.ai/artifact/BcFCdETCRzAsM8dcYPeSL5). After that, `packages/core/css` is.
+These rules hold across major versions. The look of the current one is in `themes/neon-genesis-evangelion.md`.
 
-## Design
+## Structure and theme
 
-The look is a control room: black ground, orange light, large condensed titles. Inspired by Neon Genesis Evangelion, using none of its logos, characters or images.
-
-- `signal` (orange) marks controls. `go` (green) means done or fact, `stop` (red) means error. A word always accompanies a status colour.
-- Orange text uses `signal-text`; orange surfaces use `signal` with text in `on-fill`.
-- One loud element per view: a counter, a hexagon field or a panel with a filled head. Everything else is text and hairlines.
-- Corners are square; hexagons, arrows and slanted plates come from `clip-path`. Surfaces are flat: hard-edged stripes are fine, shadows and soft gradients are not.
-- States switch instantly, like a lamp. Only a counter or loader moves by itself, and it stands still under `prefers-reduced-motion`.
-- Icons are own line icons on a 20px grid. Services such as GitHub are written as words.
-- Buttons name verb and object: "Code kopieren".
-- Japanese text is decoration: `aria-hidden="true"`, with the meaning in German next to it.
+- `packages/core/css/structure`: layout, sizing, states. Works with any theme.
+- `packages/core/css/theme`: token values, fonts, borders, shapes, motion, decoration.
+- Test for the right place: would a rounded, colourful, playful theme keep this line? Then it is structure, otherwise theme.
+- Decoration comes from the theme's CSS. When a look needs extra markup, add a slot with a neutral name.
+- Names describe purpose: `accent`, `danger`, `OptionGrid`. A name that mentions a colour, shape or the current inspiration belongs in the theme only.
 
 ## CSS
 
-- All styling lives in `packages/core/css`, one file per component, as `kd-<component>`, `kd-<component>__<part>`, `kd-<component>--<variant>`. Framework components have no `<style>` block.
-- Colours and spacing come from tokens. A new colour is a new token with a dark and a light value.
-- Themes switch through `data-theme` on `html`; components contain no theme-specific rules.
+- All styling lives in `packages/core/css`, one file per component in each folder, as `kd-<component>`, `kd-<component>__<part>`, `kd-<component>--<variant>`. Framework components have no `<style>` block.
+- Colours, spacing and fonts come from tokens (`--kd-*`). A new colour is a new token with a dark and a light value.
+- Dark and light switch through `data-theme` on `html`; component rules use tokens and never ask which one is active.
 - Prefer the state the markup already has (`[aria-pressed=true]`, `:disabled`, `[open]`) over an `is-` class.
 - Components fill their container and set no outer margin. Grid and the page decide the position.
 
 ## Accessibility
 
 - Start from the native element: `button`, `a`, `dialog`, `details`, `input`. Add ARIA only for what it cannot express.
-- Controls are at least 44px high (`--control`); the focus ring is 3px `go`.
+- Controls are at least 44px high (`--kd-control`) and show a clear focus ring.
+- A word always accompanies a status colour.
 - Every field has a visible label. An icon-only button requires a `label` prop.
-- Repeated actions name their target: "Eintrag 3 löschen", not "Löschen".
+- Buttons name verb and object: "Copy code".
+- Repeated actions name their target: "Delete entry 3", not "Delete".
 - After removing an item, focus moves to a defined place. A closed dialog returns focus to its trigger.
-- Text contrast is at least 4.5:1 in both themes.
+- Text contrast is at least 4.5:1 in dark and light.
+- Everything that moves by itself stands still under `prefers-reduced-motion`.
 
 ## Component API
 
-- Prop types live in `core` and are imported by both packages. Variants are string unions: `variant="line"`.
+- Prop types live in `core` and are imported by both packages. Variants are string unions: `variant="primary" | "secondary" | "quiet" | "danger"`.
 - Unknown attributes pass through to the main element, `class` is merged.
 - Content goes into slots with neutral names: `media`, `title`, `meta`, `actions`, `leading`.
-- Texts such as "Schließen" are props with a German default, so sites can translate them.
+- Texts such as "Close" are props with an English default, so sites can translate them.
 
 | | Svelte 5 | Vue 3.5 |
 | --- | --- | --- |

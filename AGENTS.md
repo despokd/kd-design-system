@@ -1,15 +1,16 @@
 # AGENTS.md
 
-KD is the shared design system for Kilian's websites: one framework-free core plus native Svelte and Vue packages. Version 1.0.0 is named "Neon Genesis Evangelion".
+KD is a shared design system for personal websites: one framework-free core plus native Svelte and Vue packages. Version 1.0.0 is named "Neon Genesis Evangelion".
 
-**Status: planning.** No package code exists yet. `docs/plan.md` (German) holds the architecture, component list, test plan and build order. Read it before any structural work, and update it in the same pull request when a decision changes.
+**Status: planning.** No package code exists yet. `docs/plan.md` holds the architecture, component list, test plan and build order. Read it before any structural work, and update it in the same pull request when a decision changes.
 
 ## Architecture
 
 - `packages/core` (`@despokd/kd`) owns everything both frameworks share: CSS, tokens, prop types, class names, logic. `packages/svelte` and `packages/vue` hold templates and framework wiring only.
 - Before writing the same thing in both framework packages, move it to `core`.
-- **Generic only.** Packages contain primitives (Button) and patterns (Tile, Row). Site-specific components are *recipes*: composed from KD parts, living in the website, shown here as stories under "Rezepte". Names, props and slots in the packages carry no domain words (contact, game, snippet).
+- **Generic only.** Packages contain primitives (Button) and patterns (Tile, Row). Site-specific components are *recipes*: composed from KD parts, living in the website, shown here as stories under "Recipes". Names, props and slots in the packages carry no domain words (contact, game, snippet).
 - When a recipe needs CSS beyond layout, the pattern lacks a slot or variant. Extend the pattern.
+- **The design is a replaceable theme.** A future major version may look entirely different. Names of components, props, slots and tokens describe purpose (`accent`, `danger`, `OptionGrid`), and everything that belongs to the current look stays in `packages/core/css/theme`.
 
 ## Parity
 
@@ -17,23 +18,29 @@ A component is done when Svelte, Vue, stories in both Storybooks and e2e tests e
 
 ## Constraints
 
-- Stay on TypeScript 6.0: `vue-tsc` crashes on 7.x and `typescript-eslint` caps below 6.1.
 - Zero runtime dependencies in published packages apart from `@despokd/kd`; `svelte` and `vue` are peer dependencies.
-- Leave `engines` out of published packages. linky installs with `engine-strict`, so a Node 24 requirement would break installs on Node 22.
-- Sites prerender. Importing or server-rendering a component must work without `window` or `document`.
-- Keep KD's CSS outside cascade layers. The sites load unlayered CSS (Carbon), which would override layered rules.
-- Fonts are self-hosted; the sites' CSP blocks font CDNs.
 - Use npm workspaces. All packages share one version number.
+
+### Changeable
+
+These follow from how one website or tool works today. Keep them while the reason holds. When it no longer does, propose dropping the rule. Reasons and exit conditions: "Site-driven constraints" in `docs/plan.md`.
+
+- TypeScript stays on 6.0.
+- Published packages have no `engines` field.
+- Components import and server-render without `window` or `document`.
+- KD's CSS stays outside cascade layers.
+- Fonts are self-hosted, in a stylesheet separate from `kd.css`.
 
 ## Where to look
 
-- `docs/frontend.md`: design, CSS, accessibility, Svelte and Vue rules. Read before touching a component, style or story.
+- `docs/frontend.md`: CSS, accessibility, component API, Svelte and Vue rules. Read before touching a component, style or story.
+- `docs/themes/neon-genesis-evangelion.md`: the look of 1.x. Read before changing anything visible.
 - `.agents/skills/add-component`: building or changing a package component.
 - `.agents/skills/compose-recipe`: building something site-specific, or deciding whether it belongs in the packages.
 - `.agents/skills/write-e2e-test`: writing, updating or debugging a Playwright test.
 
-Skills live in `.agents/skills`; `.claude/skills` holds symlinks to them. Add a symlink with every new skill.
+New skills go in `.agents/skills`; `.claude/skills` is a symlink to that folder.
 
 ## Language
 
-Code, comments, commits and agent docs are English. UI texts in stories are German, first person, informal ("du").
+Everything in this repository is English: code, comments, docs, commits, pull requests, stories, tests and default component texts. Refer to people by role ("the maintainer"), not by name.
