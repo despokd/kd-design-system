@@ -31,4 +31,4 @@ Tests open the built Storybooks at `/iframe.html?id=<story-id>&viewMode=story`. 
 
 ## Reference screenshots
 
-Create them only in the Playwright container used by CI, because fonts render differently elsewhere. Look at every changed image, and explain in the pull request why the new look is intended.
+Create them on Linux with `SCREENSHOTS=1` and `--update-snapshots`, because fonts render differently elsewhere. Look at every changed image, and explain in the pull request why the new look is intended.

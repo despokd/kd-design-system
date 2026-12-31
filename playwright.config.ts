@@ -13,8 +13,10 @@ export default defineConfig({
   reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",
   // No project name in the path: Svelte and Vue share one reference image
   snapshotPathTemplate: "{testDir}/__screenshots__/{arg}{ext}",
-  // The reference images come from the same container that CI uses
+  // Other systems draw fonts too differently from the Linux reference images
   ignoreSnapshots: !process.env.CI && !process.env.SCREENSHOTS,
+  // Edges of letters differ by up to 40 pixels between Linux machines
+  expect: { toHaveScreenshot: { maxDiffPixels: 60 } },
   use: {
     ...devices["Desktop Chrome"],
     trace: "on-first-retry",

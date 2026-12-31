@@ -225,7 +225,7 @@ Playwright opens the built Storybooks. Each test is written once and runs as the
 Appearance tests are kept in their own files. A new major version replaces their images, while all other tests must pass unchanged.
 
 - **Browsers:** Chromium on every pull request. Firefox and WebKit as well on `main` and before each release. Screenshots in Chromium only.
-- **Reference images** are created only in the Playwright container used by CI, because fonts look different on each operating system.
+- **Reference images** are created on Linux with the pinned Playwright version and font hinting switched off. Between Linux machines the edges of letters still differ by up to 40 pixels, so 60 are tolerated. On other systems the comparison is skipped.
 - **Server:** `sirv` serves the Storybooks. In the trial, `vite preview` kept its lock when runs followed each other quickly.
 - **Unit tests** with Vitest only for calculations in `core`, such as dates without a year or image cropping.
 
