@@ -27,12 +27,12 @@ kd-design-system/
 ├─ .agents/skills/          instructions for recurring work
 ├─ docs/                    this plan, frontend rules, one file per theme
 ├─ packages/
-│  ├─ core/                 @despokd/kd
+│  ├─ core/                 @despokd/kd-design-system
 │  │  ├─ css/structure/     layout and states, no look
 │  │  ├─ css/theme/         token values, fonts, shapes, decoration
 │  │  └─ src/               prop types, class names, framework-free logic
-│  ├─ svelte/               @despokd/kd-svelte, with .storybook/
-│  └─ vue/                  @despokd/kd-vue, with .storybook/
+│  ├─ svelte/               @despokd/kd-design-system-svelte, with .storybook/
+│  └─ vue/                  @despokd/kd-design-system-vue, with .storybook/
 ├─ stories/                 example data shared by both Storybooks
 └─ e2e/                     Playwright tests, written once for both
 ```
@@ -55,21 +55,21 @@ Most components are markup and CSS, and the browser handles dialogs, disclosure 
 
 ```svelte
 <script lang="ts">
-  import "@despokd/kd/kd.css";
-  import { Button } from "@despokd/kd-svelte";
+  import "@despokd/kd-design-system/kd.css";
+  import { Button } from "@despokd/kd-design-system-svelte";
 </script>
 <Button variant="secondary">Copy code</Button>
 ```
 
 ```vue
 <script setup lang="ts">
-import "@despokd/kd/kd.css";
-import { Button } from "@despokd/kd-vue";
+import "@despokd/kd-design-system/kd.css";
+import { Button } from "@despokd/kd-design-system-vue";
 </script>
 <template><Button variant="secondary">Copy code</Button></template>
 ```
 
-The packages have no runtime dependency except `@despokd/kd`. Svelte and Vue are peer dependencies.
+The packages have no runtime dependency except `@despokd/kd-design-system`. Svelte and Vue are peer dependencies.
 
 ## Replaceable design
 
@@ -224,7 +224,7 @@ These files come with this plan:
 - `docs/themes/neon-genesis-evangelion.md`: design rules of 1.x.
 - `.agents/skills/`: `add-component`, `compose-recipe`, `write-e2e-test`. `.claude/skills` is a symlink to this folder.
 
-Later, `@despokd/kd` ships a short guide that each website's `AGENTS.md` points to, so agents there know the components and how to compose recipes.
+Later, `@despokd/kd-design-system` ships a short guide that each website's `AGENTS.md` points to, so agents there know the components and how to compose recipes.
 
 ## Versions and publishing
 

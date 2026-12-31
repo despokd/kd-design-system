@@ -6,8 +6,8 @@ Shared components for personal websites, for Svelte and Vue. Version 1.0.0 is na
 
 | Package | Content |
 | --- | --- |
-| `@despokd/kd` | CSS, tokens, fonts, shared TypeScript |
-| `@despokd/kd-svelte` | Svelte 5 components |
-| `@despokd/kd-vue` | Vue 3 components |
+| `@despokd/kd-design-system` | CSS, tokens, fonts, shared TypeScript |
+| `@despokd/kd-design-system-svelte` | Svelte 5 components |
+| `@despokd/kd-design-system-vue` | Vue 3 components |
 
 Working on this repository with a coding agent? Start with [AGENTS.md](AGENTS.md).

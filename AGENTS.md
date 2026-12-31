@@ -6,7 +6,7 @@ KD is a shared design system for personal websites: one framework-free core plus
 
 ## Architecture
 
-- `packages/core` (`@despokd/kd`) owns everything both frameworks share: CSS, tokens, prop types, class names, logic. `packages/svelte` and `packages/vue` hold templates and framework wiring only.
+- `packages/core` (`@despokd/kd-design-system`) owns everything both frameworks share: CSS, tokens, prop types, class names, logic. `packages/svelte` and `packages/vue` hold templates and framework wiring only.
 - Before writing the same thing in both framework packages, move it to `core`.
 - **Generic only.** Packages contain primitives (Button) and patterns (Tile, Row). Site-specific components are *recipes*: composed from KD parts, living in the website, shown here as stories under "Recipes". Names, props and slots in the packages carry no domain words (contact, game, snippet).
 - When a recipe needs CSS beyond layout, the pattern lacks a slot or variant. Extend the pattern.
@@ -18,7 +18,7 @@ A component is done when Svelte, Vue, stories in both Storybooks and e2e tests e
 
 ## Constraints
 
-- Zero runtime dependencies in published packages apart from `@despokd/kd`; `svelte` and `vue` are peer dependencies.
+- Zero runtime dependencies in published packages apart from `@despokd/kd-design-system`; `svelte` and `vue` are peer dependencies.
 - Use npm workspaces. All packages share one version number.
 
 ### Changeable
