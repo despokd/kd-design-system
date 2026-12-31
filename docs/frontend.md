@@ -37,18 +37,18 @@ The A11Y.md file linked in `AGENTS.md` comes first, at its default profile Stand
 
 ## Component API
 
-- Prop types live in `core` and are imported by both packages. Variants are string unions: `variant="primary" | "secondary" | "quiet" | "danger"`.
+- Prop types live in `core` and are imported by all packages. Variants are string unions: `variant="primary" | "secondary" | "quiet" | "danger"`.
 - Unknown attributes pass through to the main element, `class` is merged.
 - Content goes into slots with neutral names: `media`, `title`, `meta`, `actions`, `leading`.
 - Texts such as "Close" are props with an English default, so sites can translate them.
 
-| | Svelte 5 | Vue 3.5 |
-| --- | --- | --- |
-| Props | `$props()` with a type | `defineProps<T>()` |
-| Slots | snippets, `{@render actions?.()}` | `<slot name="actions" />`, typed with `defineSlots` |
-| Two-way value | `$bindable()` as `value`, `checked`, `open` | `defineModel()` with the same name |
-| Events | callback props: `onclose` | `defineEmits`: `close` |
-| Browser code | `onMount` or `$effect` | `onMounted` |
-| Unique ids | `$props.id()` | `useId()` |
+| | Svelte 5 | Vue 3.5 | Elements |
+| --- | --- | --- | --- |
+| Props | `$props()` with a type | `defineProps<T>()` | attributes for strings and flags, properties for everything else |
+| Slots | snippets, `{@render actions?.()}` | `<slot name="actions" />`, typed with `defineSlots` | children with `slot="actions"`, moved once |
+| Two-way value | `$bindable()` as `value`, `checked`, `open` | `defineModel()` with the same name | property with the same name plus `input` or `change` event |
+| Events | callback props: `onclose` | `defineEmits`: `close` | bubbling DOM event `close` |
+| Browser code | `onMount` or `$effect` | `onMounted` | `connectedCallback`, cleaned up in `disconnectedCallback` |
+| Unique ids | `$props.id()` | `useId()` | counter in `core` |
 
-Use runes only in Svelte and `<script setup lang="ts">` only in Vue.
+Use runes only in Svelte and `<script setup lang="ts">` only in Vue. Elements render into the light DOM, tolerate being moved and reconnected, and import without a DOM.
