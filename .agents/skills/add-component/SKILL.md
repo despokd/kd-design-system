@@ -10,7 +10,7 @@ Read `docs/frontend.md` first, and the current theme in `docs/themes/` when the 
 1. **Place it.** Check `docs/plan.md` for the level and name. If the request is site-specific, switch to the `compose-recipe` skill. Done when you can describe the component without a domain word and without its current look.
 2. **Search for overlap.** Look for an existing component that covers the need with one more variant or slot, and extend it if so.
 3. **Core.** Write the prop types, the class builder and the CSS in `packages/core`: layout and states in `css/structure`, the look in `css/theme`. Put logic here as plain functions, with a unit test if it calculates something.
-4. **Svelte and Vue.** Write both templates from the same markup. Done when the rendered HTML matches: same elements, classes and attributes.
+4. **Svelte and Vue.** Write both templates from the same markup, and import the component's stylesheet in each. Done when the rendered HTML matches: same elements, classes and attributes.
 5. **Stories.** One story per state: every variant, disabled, error, empty, very long text. Put the data in `stories/` and use the same title and story names in both Storybooks.
 6. **Tests.** Follow the `write-e2e-test` skill.
 7. **Look at it.** Open the stories in both Storybooks, in dark and light, at 360px and at desktop width. Done when you have seen every story, not only the default one.

@@ -7,6 +7,7 @@ As of 31 December 2026. No package code exists yet. This plan defines what gets 
 - Three npm packages in one repository: a shared core, a Svelte package and a Vue package, all in TypeScript.
 - The packages contain generic components only. Site-specific ones, such as a contact row, are composed in the website that needs them. Storybook shows them as recipes.
 - Storybook is both catalogue and test surface: the same Playwright tests run against the Svelte and the Vue version.
+- A website ships only the CSS of the components it uses.
 - The visual design is a replaceable theme. 1.x is "Neon Genesis Evangelion"; a later major version can look entirely different while component names, props and slots stay.
 
 ## Who uses KD
@@ -55,7 +56,7 @@ Most components are markup and CSS, and the browser handles dialogs, disclosure 
 
 ```svelte
 <script lang="ts">
-  import "@despokd/kd-design-system/kd.css";
+  import "@despokd/kd-design-system/base.css";
   import { Button } from "@despokd/kd-design-system-svelte";
 </script>
 <Button variant="secondary">Copy code</Button>
@@ -63,11 +64,26 @@ Most components are markup and CSS, and the browser handles dialogs, disclosure 
 
 ```vue
 <script setup lang="ts">
-import "@despokd/kd-design-system/kd.css";
+import "@despokd/kd-design-system/base.css";
 import { Button } from "@despokd/kd-design-system-vue";
 </script>
 <template><Button variant="secondary">Copy code</Button></template>
 ```
+
+`base.css` holds tokens and page defaults and is loaded once. Everything else arrives with the component.
+
+### CSS tree shaking
+
+A website ships the CSS of the components it uses, including the theme's part, and nothing else.
+
+- The core build joins structure and theme into one file per component, for example `css/button.css`.
+- Each Svelte and Vue component imports its own file. If the component is dropped, its CSS goes with it.
+- The packages keep one output file per component and declare `"sideEffects": ["**/*.css"]`, so bundlers may drop unused components but never the CSS of used ones.
+- A component styles only its own classes. A parent changes a child through its props or `--kd-*` variables, never through the child's class. This keeps the result independent of the order in which files load.
+- Components can also be imported one by one: `import Button from "@despokd/kd-design-system-svelte/Button"`.
+- `kd.css` with everything exists for pages without a build step. Websites with a bundler do not use it.
+
+**One adjustment in the Rollup sites:** the small `css` plugin in the build of kdomaratius.de collects every stylesheet Rollup has read, including those of dropped components. In the trial, the shared import therefore shipped all CSS. Single imports work as they are; keeping only stylesheets whose importer is in the final bundle fixes the shared import too. The plugin in gather-games follows the same approach and needs the same check. Both changes belong to the integration steps 3 and 4.
 
 The packages have no runtime dependency except `@despokd/kd-design-system`. Svelte and Vue are peer dependencies.
 
@@ -164,7 +180,7 @@ These rules exist because of how one website or tool works today. They are **cha
 
 | Rule today | Reason | Can go when |
 | --- | --- | --- |
-| `fonts.css` is separate from `kd.css` | the CSS build of kdomaratius.de does not rewrite font URLs, so the files are copied to `public/` | that build handles URLs |
+| `fonts.css` is separate from `base.css` | the CSS build of kdomaratius.de does not rewrite font URLs, so the files are copied to `public/` | that build handles URLs |
 | Fonts are self-hosted | the Content-Security-Policy of kdomaratius.de and gather-games blocks font CDNs | those policies change |
 | Published packages have no `engines` field | linky installs with `engine-strict` and accepts Node 22 | linky requires the same Node version as KD |
 | CSS stays outside cascade layers | Carbon's unlayered CSS would override layered rules | no website loads Carbon |
@@ -202,6 +218,7 @@ Playwright opens the built Storybooks. Each test is written once and runs as the
 | Appearance | **one** reference image for both frameworks, so any difference shows | every story in dark, foundations also in light |
 | Narrow screens | nothing overflows at 360px | patterns and recipes |
 | Reduced motion | displays stand still | Loading, Counter |
+| CSS size | a site importing only Button contains no rule of any other component, checked for shared and single imports | Rollup, SvelteKit and Vite Vue test sites |
 | Package | `npm pack`, install into a small Rollup, SvelteKit and Vite Vue site, build, open the static page without JavaScript | each package |
 
 Appearance tests are kept in their own files. A new major version replaces their images, while all other tests must pass unchanged.
@@ -251,9 +268,10 @@ A throwaway trial with one button confirmed the setup, and nothing beyond it:
 
 - Core, Svelte and Vue packages build with TypeScript 6.0.3 and emit types. `vue-tsc` crashes with 7.1.2.
 - Storybook 11.1.2 builds for both frameworks, and the stories have the same id.
+- With two components, Vite ships only the CSS of the imported one, in Svelte and Vue. With Rollup and the plugin of kdomaratius.de this works for single imports, and for the shared import after the adjustment.
 - A single Playwright test with axe and one shared reference image passes against both Storybooks.
 
-Still open: building in the real websites, Firefox and WebKit, swapping the theme, publishing to npm.
+Still open: building in the real websites, CSS tree shaking in SvelteKit and gather-games, Firefox and WebKit, swapping the theme, publishing to npm.
 
 ## Open points
 

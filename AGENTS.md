@@ -19,6 +19,7 @@ A component is done when Svelte, Vue, stories in both Storybooks and e2e tests e
 ## Constraints
 
 - Zero runtime dependencies in published packages apart from `@despokd/kd-design-system`; `svelte` and `vue` are peer dependencies.
+- **CSS stays tree-shakeable.** Each component imports its own stylesheet, and the packages keep one output file per component. Details: "CSS tree shaking" in `docs/plan.md`.
 - Use npm workspaces. All packages share one version number.
 
 ### Changeable
@@ -29,7 +30,7 @@ These follow from how one website or tool works today. Keep them while the reaso
 - Published packages have no `engines` field.
 - Components import and server-render without `window` or `document`.
 - KD's CSS stays outside cascade layers.
-- Fonts are self-hosted, in a stylesheet separate from `kd.css`.
+- Fonts are self-hosted, in a stylesheet separate from `base.css`.
 
 ## Where to look
 

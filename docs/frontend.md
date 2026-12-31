@@ -12,9 +12,11 @@ These rules hold across major versions. The look of the current one is in `theme
 
 ## CSS
 
-- All styling lives in `packages/core/css`, one file per component in each folder, as `kd-<component>`, `kd-<component>__<part>`, `kd-<component>--<variant>`. Framework components have no `<style>` block.
+- All styling lives in `packages/core/css`, one file per component in each folder, as `kd-<component>`, `kd-<component>__<part>`, `kd-<component>--<variant>`. Framework components have no `<style>` block; each imports its built stylesheet, `@despokd/kd-design-system/css/<component>.css`.
 - Colours, spacing and fonts come from tokens (`--kd-*`). A new colour is a new token with a dark and a light value.
 - Dark and light switch through `data-theme` on `html`; component rules use tokens and never ask which one is active.
+- Style only the component's own classes. To adapt a child, use its props or set a `--kd-*` variable. Selectors that reach into another component break CSS tree shaking and depend on load order.
+- Only tokens and page defaults go into `base.css`, because every site loads it.
 - Prefer the state the markup already has (`[aria-pressed=true]`, `:disabled`, `[open]`) over an `is-` class.
 - Components fill their container and set no outer margin. Grid and the page decide the position.
 
