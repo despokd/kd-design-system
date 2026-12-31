@@ -1,0 +1,290 @@
+# Plan: KD as a monorepo
+
+As of 31 December 2026. No package code exists yet. This plan defines what gets built and in which order.
+
+## Summary
+
+- Three npm packages in one repository: a shared core, a Svelte package and a Vue package, all in TypeScript.
+- The packages contain generic components only. Site-specific ones, such as a contact row, are composed in the website that needs them. Storybook shows them as recipes.
+- Storybook is both catalogue and test surface: the same Playwright tests run against the Svelte and the Vue version.
+- A website ships only the CSS of the components it uses.
+- The visual design is a replaceable theme. 1.x is "Neon Genesis Evangelion"; a later major version can look entirely different while component names, props and slots stay.
+
+## Who uses KD
+
+| Website | Stack | UI today | Package |
+| --- | --- | --- | --- |
+| kdomaratius.de | Svelte 5, Rollup | Carbon | Svelte |
+| gather-games | Svelte 5, Rollup | Carbon | Svelte |
+| linky | SvelteKit 3 | Flowbite, Tailwind | Svelte |
+| tequilian.de | SvelteKit 3 | own SCSS | Svelte |
+| contact-reader | Vue 3.5, Vite | Vuetify 4 | Vue |
+
+## Structure
+
+```
+kd-design-system/
+├─ AGENTS.md, CLAUDE.md
+├─ .agents/skills/          instructions for recurring work
+├─ docs/                    this plan, frontend rules, one file per theme
+├─ packages/
+│  ├─ core/                 @despokd/kd-design-system
+│  │  ├─ css/structure/     layout and states, no look
+│  │  ├─ css/theme/         token values, fonts, shapes, decoration
+│  │  └─ src/               prop types, class names, framework-free logic
+│  ├─ svelte/               @despokd/kd-design-system-svelte, with .storybook/
+│  └─ vue/                  @despokd/kd-design-system-vue, with .storybook/
+├─ stories/                 example data shared by both Storybooks
+└─ e2e/                     Playwright tests, written once for both
+```
+
+npm workspaces are enough. All websites use npm, and three packages do not need Nx or Turborepo.
+
+### Native packages or wrappers around web components?
+
+| | Shared core, native components (**recommended**) | Web components with thin wrappers | Two separate packages |
+| --- | --- | --- | --- |
+| Look | once, in core | once, in core | twice |
+| Markup | per framework | once | per framework |
+| Prerendered pages | plain HTML | extra work, otherwise content appears only with JavaScript | plain HTML |
+| Slots, forms, types | as usual in the framework | workarounds, mainly for form fields | as usual |
+| Maintenance | two short templates per component | one component, two wrappers | everything twice |
+
+Most components are markup and CSS, and the browser handles dialogs, disclosure and menus (`dialog`, `details`). Only the short template exists twice. Logic such as image cropping, the counter or theme mode lives once in `core`. Tests keep both versions identical.
+
+### Usage
+
+```svelte
+<script lang="ts">
+  import "@despokd/kd-design-system/base.css";
+  import { Button } from "@despokd/kd-design-system-svelte";
+</script>
+<Button variant="secondary">Copy code</Button>
+```
+
+```vue
+<script setup lang="ts">
+import "@despokd/kd-design-system/base.css";
+import { Button } from "@despokd/kd-design-system-vue";
+</script>
+<template><Button variant="secondary">Copy code</Button></template>
+```
+
+`base.css` holds tokens and page defaults and is loaded once. Everything else arrives with the component.
+
+### CSS tree shaking
+
+A website ships the CSS of the components it uses, including the theme's part, and nothing else.
+
+- The core build joins structure and theme into one file per component, for example `css/button.css`.
+- Each Svelte and Vue component imports its own file. If the component is dropped, its CSS goes with it.
+- The packages keep one output file per component and declare `"sideEffects": ["**/*.css"]`, so bundlers may drop unused components but never the CSS of used ones.
+- A component styles only its own classes. A parent changes a child through its props or `--kd-*` variables, never through the child's class. This keeps the result independent of the order in which files load.
+- Components can also be imported one by one: `import Button from "@despokd/kd-design-system-svelte/Button"`.
+- `kd.css` with everything exists for pages without a build step. Websites with a bundler do not use it.
+
+**One adjustment in the Rollup sites:** the small `css` plugin in the build of kdomaratius.de collects every stylesheet Rollup has read, including those of dropped components. In the trial, the shared import therefore shipped all CSS. Single imports work as they are; keeping only stylesheets whose importer is in the final bundle fixes the shared import too. The plugin in gather-games follows the same approach and needs the same check. Both changes belong to the integration steps 3 and 4.
+
+The packages have no runtime dependency except `@despokd/kd-design-system`. Svelte and Vue are peer dependencies.
+
+## Replaceable design
+
+A future major version may replace the whole look, for example with one inspired by Group B rally cars. The structure prepares for that; no second theme is planned now.
+
+| Part | Lives in | In a new major version |
+| --- | --- | --- |
+| Token values, fonts, shapes, borders, motion, decoration | `css/theme/` | replaced |
+| Design rules and tone | `docs/themes/<name>.md` | new file |
+| Reference screenshots | `e2e/` | recreated |
+| Text and link of the `Mention` component | theme | replaced |
+| Token names, layout, states | `css/structure/` | stay, exceptions listed in the migration notes |
+| Component names, props, slots, events | `core`, `svelte`, `vue` | stay, exceptions listed in the migration notes |
+| Behaviour and accessibility tests | `e2e/` | stay and must pass unchanged |
+
+Rules that make this work:
+
+- **Names describe purpose, not look.** `accent` instead of orange, `variant="danger"` instead of striped, `OptionGrid` instead of `HexButton`.
+- **The theme adds decoration through CSS.** Templates contain no hexagons, Japanese characters or warning stripes. A design that needs extra markup gets it through a neutral slot.
+- **One theme per major version.** Websites choose the design by choosing the major version and upgrade when they are ready. Shipping several themes at once would mean testing every component in each of them.
+- **The previous major version** gets fixes on its own branch as long as a website uses it.
+
+The step 2 slice proves the split: Button, Modal and Tile are also rendered with a deliberately different throwaway theme. If that requires a template change, the split is wrong and gets fixed before more components follow.
+
+### Token names
+
+| Artifact today | In the packages |
+| --- | --- |
+| `ground`, `panel`, `panel-raised` | `surface`, `surface-1`, `surface-2` |
+| `ink`, `ink-muted`, `line` | `text`, `text-muted`, `border` |
+| `signal`, `signal-text`, `on-fill` | `accent`, `accent-text`, `on-accent` |
+| `go` | `success`, `focus` |
+| `stop`, `stop-text`, `stop-ground` | `danger`, `danger-text`, `danger-surface` |
+| `paper`, `paper-line`, `unlit` | `inverse`, `inverse-border`, `inactive` |
+
+`code-…`, `space-…` and `control` keep their names. In CSS every token gets the prefix `--kd-`, so it cannot collide with a website's own variables.
+
+## Components
+
+### Three levels
+
+1. **Primitive:** one element with one job, such as Button or TextField.
+2. **Pattern:** a generic arrangement with named slots, such as Tile or Row. It knows media, title and actions, but no contacts or games.
+3. **Recipe:** a site-specific component made of levels 1 and 2. It lives in the website, not in the packages. Storybook shows it under "Recipes" as an example, and it is tested there.
+
+Rules:
+
+- A package component carries no domain word in its name, props or slots.
+- A recipe needs no CSS of its own except layout. If that is not enough, the pattern lacks a slot or variant, and the extension belongs in the package.
+- When two websites need the same recipe, look for a generic pattern inside it.
+
+### Mapping of the current components
+
+The [KD artifact](https://claude.ai/artifact/BcFCdETCRzAsM8dcYPeSL5) has 49 components. 40 move into the packages and 9 become recipes. Four generic ones are added because the recipes need them, which makes 44 package components.
+
+| Level | Components |
+| --- | --- |
+| Primitives | Button, IconButton, Link, Title, Tag, StatusBadge, Loading, Avatar, Media, TextField, Switch, **Checkbox**, **Slider**, Grid |
+| Patterns, content | Tile, **Row**, **Disclosure**, Panel, FeatureTile, CodeBlock, Article, EmptyState, EmbedFrame, Mention |
+| Patterns, input | FilterGroup, MultiSelect, DateField, FieldGroup, FileUpload, SearchResults, ImageCrop, OptionGrid |
+| Patterns, feedback | Alert, Toast, Modal, Steps, Counter, StatusGroup |
+| Patterns, navigation | AppHeader, Navigation, SideNav, Footer, FloatingBar, ActionMenu |
+
+**Bold** is new. Six are renamed because the old name describes one use or the current look:
+
+| Artifact | Package | Reason |
+| --- | --- | --- |
+| Portrait | Media | any image with ratio, fallback and treatment |
+| ProjectSlab | FeatureTile | not only projects, not always a slab |
+| TitleCard | Title | the title card is the 1.x look |
+| HexButton | OptionGrid | the hexagon is the 1.x look |
+| SegmentCounter | Counter | the segment display is the 1.x look |
+| TrioStatus | StatusGroup | the triangle layout is the 1.x look |
+
+| Recipe | Composed of | Website |
+| --- | --- | --- |
+| ContactRow | Row, Avatar, Link, IconButton | contact-reader |
+| FormDialog | Modal, TextField, DateField, FieldGroup, Button | contact-reader |
+| GameTile | Tile, Media, StatusBadge, Button | gather-games |
+| InlineForm | TextField, Button | gather-games |
+| LinkButton | Button with a slot for the number | linky |
+| LinkCard | Tile, Media | kdomaratius.de |
+| ReferenceRow | Row, Media, Title | kdomaratius.de |
+| SnippetRow | Disclosure, Tag, CodeBlock | kdomaratius.de |
+| ThemeSwitch | FilterGroup, dark and light logic from `core` | linky, kdomaratius.de |
+
+Carbon components that the artifact only lists as planned get built once a website needs them.
+
+## Site-driven constraints
+
+These rules exist because of how one website or tool works today. They are **changeable**: when the reason is gone, drop the rule here and in `AGENTS.md`.
+
+| Rule today | Reason | Can go when |
+| --- | --- | --- |
+| `fonts.css` is separate from `base.css` | the CSS build of kdomaratius.de does not rewrite font URLs, so the files are copied to `public/` | that build handles URLs |
+| Fonts are self-hosted | the Content-Security-Policy of kdomaratius.de and gather-games blocks font CDNs | those policies change |
+| Published packages have no `engines` field | linky installs with `engine-strict` and accepts Node 22 | linky requires the same Node version as KD |
+| CSS stays outside cascade layers | Carbon's unlayered CSS would override layered rules | no website loads Carbon |
+| Components render without `window` or `document` | linky and tequilian.de are prerendered | no website prerenders |
+| TypeScript 6.0 | `vue-tsc` 3.4 does not start with TypeScript 7.1, and `typescript-eslint` only allows versions below 6.1 | both support 7 |
+
+## TypeScript
+
+- `strict`, no `any` in public types. Prop types exist once in `core`, and both packages use them.
+- Checked with `tsc`, `svelte-check` and `vue-tsc`. `core` is built with `tsc`, Svelte with `svelte-package`, Vue with Vite plus `vue-tsc` for the types.
+- Development runs on Node 24, which `@sveltejs/package` 4 requires.
+
+## Language
+
+Code, comments, docs, stories, tests and default texts such as "Close" are English. Every default text is a prop, so the websites pass their own translations.
+
+## Storybook
+
+- Storybook 11, one for Svelte and one for Vue, because a Storybook renders a single framework.
+- Titles, story names and example data are the same in both. The data lives in `stories/`. A script compares the story lists of both Storybooks and fails on differences.
+- Sections: Foundations, Primitives, Patterns, Recipes. The toolbar switches between dark and light.
+- Each story shows one state. The `a11y` add-on checks accessibility during development.
+- Svelte stories use `defineMeta` from `@storybook/svelte-vite`. The former add-on `addon-svelte-csf` breaks the build in version 11.
+- Published later as static pages, for example `kd.kdomaratius.de/svelte` and `/vue`.
+
+## e2e tests
+
+Playwright opens the built Storybooks. Each test is written once and runs as the projects `svelte` and `vue`.
+
+| Check | What it protects | Scope |
+| --- | --- | --- |
+| Behaviour | mouse, keyboard, focus, forms, located by role and label | every interactive component |
+| Accessibility | no axe findings, with the rule `label-content-name-mismatch` switched on because axe ships it disabled | every story, dark and light |
+| Parity | same stories in both packages | all |
+| Appearance | **one** reference image for both frameworks, so any difference shows | every story in dark, foundations also in light |
+| Narrow screens | nothing scrolls sideways at 320px | patterns and recipes |
+| Reduced motion | displays stand still | Loading, Counter |
+| CSS size | a site importing only Button contains no rule of any other component, checked for shared and single imports | Rollup, SvelteKit and Vite Vue test sites |
+| Package | `npm pack`, install into a small Rollup, SvelteKit and Vite Vue site, build, open the static page without JavaScript | each package |
+
+Appearance tests are kept in their own files. A new major version replaces their images, while all other tests must pass unchanged.
+
+- **Browsers:** Chromium on every pull request. Firefox and WebKit as well on `main` and before each release. Screenshots in Chromium only.
+- **Reference images** are created only in the Playwright container used by CI, because fonts look different on each operating system.
+- **Server:** `sirv` serves the Storybooks. In the trial, `vite preview` kept its lock when runs followed each other quickly.
+- **Unit tests** with Vitest only for calculations in `core`, such as dates without a year or image cropping.
+
+### Accessibility evidence
+
+`AGENTS.md` makes [A11Y.md](https://raw.githubusercontent.com/fecarrico/A11Y.md/main/docs/en/A11Y.md) binding. Beyond rules for code it asks for evidence, which becomes part of every published version and of the public Storybook:
+
+- `REPORT.md` with the checks and measured contrast pairs, `A11Y-DECISIONS.md` for choices between equal solutions, `EXCEPTIONS.md` for accepted deviations. All are created from the templates of A11Y.md.
+- Its static check `verify-a11y.py` runs in CI, from a copy with a fixed version.
+- Someone other than the author of the code repeats the checks, at least an agent in a new session. Otherwise the report cannot say "pass".
+- A person tests with a screen reader, the keyboard and voice control. Automated tests do not replace this.
+
+A11Y.md recommends established libraries for complex widgets. KD has no runtime dependencies and builds SearchResults and ImageCrop itself, so both follow the complete WAI-ARIA pattern where one exists and get the manual test first.
+
+### CI
+
+One workflow per pull request: lint and types, build packages and Storybooks, then the tests for Svelte and Vue in parallel. Merging requires all of it to be green.
+
+## AGENTS.md, frontend instructions and skills
+
+These files come with this plan:
+
+- `AGENTS.md`: what every session needs to know. `CLAUDE.md` only imports it.
+- `docs/frontend.md`: CSS, accessibility, component API, Svelte and Vue. Holds across major versions.
+- `docs/themes/neon-genesis-evangelion.md`: design rules of 1.x.
+- `.agents/skills/`: `add-component`, `compose-recipe`, `write-e2e-test`. `.claude/skills` is a symlink to this folder.
+
+Later, `@despokd/kd-design-system` ships a short guide that each website's `AGENTS.md` points to, so agents there know the components and how to compose recipes.
+
+## Versions and publishing
+
+- All three packages always share one version. 1.0.0 is named "Neon Genesis Evangelion"; `1.0.0-alpha.N` comes before it.
+- **Major:** a new design, or a breaking change to the API. A new design gets a name, and the release includes migration notes.
+- **Minor:** new components, variants, slots. **Patch:** fixes.
+- A GitHub Action publishes to npm on a version tag, using trusted publishing instead of a stored token.
+- The very first version probably has to be uploaded by hand, because npm manages trusted publishing in the settings of an existing package.
+
+## Order of work
+
+Each step is one pull request or several small ones. A component is done only when Svelte, Vue, stories and tests exist.
+
+1. **Scaffold:** workspaces, TypeScript, lint, CI, tokens and fonts from the artifact, two empty Storybooks. From here on the repository is the source, and the artifact only follows.
+2. **Vertical slice:** Button, Modal, Media, Tile and the recipe LinkCard, with every kind of test from the table and the throwaway theme. After this it is clear whether the structure holds.
+3. **kdomaratius.de:** all components that homepage draft D needs. `1.0.0-alpha` on npm, then integration into the website.
+4. **gather-games and linky:** SearchResults, EmbedFrame and the remaining parts of these sites.
+5. **contact-reader:** input patterns such as FieldGroup, DateField and ImageCrop. Vuetify is replaced view by view.
+6. **tequilian.de:** FloatingBar. Then 1.0.0.
+
+## What was verified
+
+A throwaway trial with one button confirmed the setup, and nothing beyond it:
+
+- Core, Svelte and Vue packages build with TypeScript 6.0.3 and emit types. `vue-tsc` crashes with 7.1.2.
+- Storybook 11.1.2 builds for both frameworks, and the stories have the same id.
+- With two components, Vite ships only the CSS of the imported one, in Svelte and Vue. With Rollup and the plugin of kdomaratius.de this works for single imports, and for the shared import after the adjustment.
+- A single Playwright test with axe and one shared reference image passes against both Storybooks.
+
+Still open: building in the real websites, CSS tree shaking in SvelteKit and gather-games, Firefox and WebKit, swapping the theme, publishing to npm.
+
+## Open points
+
+- **npm name:** `@despokd/…` requires an npm account or organisation called `despokd`. No package exists under that name yet; the account itself has not been checked.
+- **Homepage draft D** is not confirmed as the direction for kdomaratius.de. This only affects step 3.
