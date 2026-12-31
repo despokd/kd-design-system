@@ -1,0 +1,47 @@
+{
+  "name": "@despokd/kd-design-system",
+  "version": "1.0.0-alpha.0",
+  "description": "KD design system: CSS, tokens, fonts and shared TypeScript",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/despokd/kd-design-system.git",
+    "directory": "packages/core"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./base.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/base.css"
+    },
+    "./fonts.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/fonts.css"
+    },
+    "./kd.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/kd.css"
+    },
+    "./css/*.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/css/*.css"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p . && node scripts/build-css.mjs",
+    "check": "tsc -p . --noEmit"
+  }
+}

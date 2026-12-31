@@ -2,7 +2,7 @@
 
 KD is a shared design system for personal websites: one framework-free core plus native Svelte and Vue packages. Version 1.0.0 is named "Neon Genesis Evangelion".
 
-**Status: planning.** No package code exists yet. `docs/plan.md` holds the architecture, component list, test plan and build order. Read it before any structural work, and update it in the same pull request when a decision changes.
+**Status: alpha.** Button exists; the other components are planned. `docs/plan.md` holds the architecture, component list, test plan and build order. Read it before any structural work, and update it in the same pull request when a decision changes.
 
 ## Architecture
 
@@ -35,6 +35,12 @@ These follow from how one website or tool works today. Keep them while the reaso
 - Components import and server-render without `window` or `document`.
 - KD's CSS stays outside cascade layers.
 - Fonts are self-hosted, in a stylesheet separate from `base.css`.
+
+## Checks
+
+`npm run lint`, `check` and `test:parity` are fast. `npm run test:e2e` tests built files: run `build`, `build:storybook` and `build:test-page` first. Appearance tests are skipped outside CI unless `SCREENSHOTS=1` is set, because fonts render differently per system.
+
+Update `REPORT.md` when a component or its contrast changes.
 
 ## Where to look
 

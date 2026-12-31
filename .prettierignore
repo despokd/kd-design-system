@@ -1,0 +1,8 @@
+dist
+storybook-static
+node_modules
+docs
+.agents
+package-lock.json
+*.md
+preview/

@@ -1,0 +1,5 @@
+/* Storybook's docs page is white; show stories on KD's own surface */
+.sbdocs .docs-story {
+  background: var(--kd-surface);
+  color: var(--kd-text);
+}

@@ -34,7 +34,8 @@ kd-design-system/
 │  │  └─ src/               prop types, class names, framework-free logic
 │  ├─ svelte/               @despokd/kd-design-system-svelte, with .storybook/
 │  └─ vue/                  @despokd/kd-design-system-vue, with .storybook/
-├─ stories/                 example data shared by both Storybooks
+├─ apps/test-page/          every state of the components, Svelte next to Vue
+├─ stories/                 example data and preview settings shared by both Storybooks
 └─ e2e/                     Playwright tests, written once for both
 ```
 
@@ -200,7 +201,7 @@ Code, comments, docs, stories, tests and default texts such as "Close" are Engli
 ## Storybook
 
 - Storybook 11, one for Svelte and one for Vue, because a Storybook renders a single framework.
-- Titles, story names and example data are the same in both. The data lives in `stories/`. A script compares the story lists of both Storybooks and fails on differences.
+- Titles, story names and example data are the same in both. The data lives in `stories/`, the story files in `packages/*/stories/`, outside `src/` so that they are not published. A script compares the story lists of both Storybooks and fails on differences.
 - Sections: Foundations, Primitives, Patterns, Recipes. The toolbar switches between dark and light.
 - Each story shows one state. The `a11y` add-on checks accessibility during development.
 - Svelte stories use `defineMeta` from `@storybook/svelte-vite`. The former add-on `addon-svelte-csf` breaks the build in version 11.
@@ -266,8 +267,8 @@ Later, `@despokd/kd-design-system` ships a short guide that each website's `AGEN
 
 Each step is one pull request or several small ones. A component is done only when Svelte, Vue, stories and tests exist.
 
-1. **Scaffold:** workspaces, TypeScript, lint, CI, tokens and fonts from the artifact, two empty Storybooks. From here on the repository is the source, and the artifact only follows.
-2. **Vertical slice:** Button, Modal, Media, Tile and the recipe LinkCard, with every kind of test from the table and the throwaway theme. After this it is clear whether the structure holds.
+1. **Scaffold and Button (done):** workspaces, TypeScript, lint, CI, tokens and fonts from the artifact, two Storybooks, a test page. From here on the repository is the source, and the artifact only follows.
+2. **Vertical slice:** Modal, Media, Tile and the recipe LinkCard, with every kind of test from the table and the throwaway theme. After this it is clear whether the structure holds.
 3. **kdomaratius.de:** all components that homepage draft D needs. `1.0.0-alpha` on npm, then integration into the website.
 4. **gather-games and linky:** SearchResults, EmbedFrame and the remaining parts of these sites.
 5. **contact-reader:** input patterns such as FieldGroup, DateField and ImageCrop. Vuetify is replaced view by view.
@@ -282,7 +283,12 @@ A throwaway trial with one button confirmed the setup, and nothing beyond it:
 - With two components, Vite ships only the CSS of the imported one, in Svelte and Vue. With Rollup and the plugin of kdomaratius.de this works for single imports, and for the shared import after the adjustment.
 - A single Playwright test with axe and one shared reference image passes against both Storybooks.
 
-Still open: building in the real websites, CSS tree shaking in SvelteKit and gather-games, Firefox and WebKit, swapping the theme, publishing to npm.
+With the real Button in this repository:
+
+- The packed packages install into a small Vite site for Svelte and one for Vue, build, and prerender without a browser. Vue needs `ssr.noExternal` for that, see the README.
+- The CSS size check waits for a second component; with one there is nothing to leave out.
+
+Still open: building in the real websites, packed packages in Rollup and SvelteKit, CSS tree shaking in SvelteKit and gather-games, Firefox and WebKit, swapping the theme, publishing to npm.
 
 ## Open points
 
