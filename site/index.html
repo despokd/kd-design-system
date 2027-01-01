@@ -34,9 +34,6 @@
         padding: var(--kd-space-4) var(--kd-space-3);
         text-align: center;
       }
-      p {
-        margin: 0;
-      }
       ul {
         display: grid;
         gap: var(--kd-space-2);
@@ -55,7 +52,6 @@
     </kd-app-header>
     <main id="main" tabindex="-1">
       <kd-title level="1" size="large">KD Design System</kd-title>
-      <p>The same components, one Storybook for each way to use them.</p>
       <ul>
         <li>
           <kd-button
@@ -63,17 +59,17 @@
             variant="secondary"
             size="large"
             full-width
-            >Web Components</kd-button
+            ><span slot="leading">01</span>Web Components</kd-button
           >
         </li>
         <li>
           <kd-button href="svelte/" variant="secondary" size="large" full-width
-            >Svelte</kd-button
+            ><span slot="leading">02</span>Svelte</kd-button
           >
         </li>
         <li>
           <kd-button href="vue/" variant="secondary" size="large" full-width
-            >Vue</kd-button
+            ><span slot="leading">03</span>Vue</kd-button
           >
         </li>
       </ul>
