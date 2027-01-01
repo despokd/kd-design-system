@@ -2,10 +2,15 @@
 import "@despokd/kd-design-system/css/button.css";
 import { buttonClass, type ButtonProps } from "@despokd/kd-design-system";
 
-withDefaults(defineProps<ButtonProps>(), { type: "button" });
+withDefaults(defineProps<ButtonProps>(), {
+  variant: "primary",
+  size: "medium",
+  type: "button",
+  disabled: false,
+});
 
 defineSlots<{
-  /** Short text or icon in front of the label. */
+  /** Short text or icon in front of the label. Text becomes part of the accessible name. */
   leading?(): unknown;
   default?(): unknown;
 }>();

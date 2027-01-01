@@ -13,7 +13,7 @@
   >;
   type Props = ButtonProps &
     Native & {
-      /** Short text or icon in front of the label. */
+      /** Short text or icon in front of the label. Text becomes part of the accessible name. */
       leading?: Snippet;
       children?: Snippet;
     };

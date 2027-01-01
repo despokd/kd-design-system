@@ -18,14 +18,7 @@ Requires Node 22.12 or newer.
 npm install
 npm run build
 npm run storybook:svelte   # port 6006
-npm run storybook:vue      # port 6007
-```
-
-While a Storybook runs, `addon-mcp` offers it to coding agents at `/mcp`. To connect Claude Code:
-
-```sh
-claude mcp add --transport http kd-svelte http://localhost:6006/mcp
-claude mcp add --transport http kd-vue http://localhost:6007/mcp
+npm run storybook:vue
 ```
 
 ## Using it

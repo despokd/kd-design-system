@@ -4,9 +4,7 @@ import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
 
 const frameworks = ["svelte", "vue"];
-// Started from within Storybook (addon-mcp, test panel), each Storybook may
-// appear only once
-const themes = process.env.VITEST_STORYBOOK ? ["dark"] : ["dark", "light"];
+const themes = ["dark", "light"];
 
 // Every story of both Storybooks, in both themes, checked by addon-a11y
 export default defineConfig({
