@@ -27,28 +27,28 @@ test("has landmarks, one main heading and real lists", async ({ page }) => {
   );
   await expect(
     page.getByRole("main").getByRole("list").getByRole("listitem"),
-  ).toHaveCount(4);
+  ).toHaveCount(5);
   await expect(page.getByRole("contentinfo").getByRole("listitem")).toHaveCount(
     3,
   );
 });
 
-test("the links of the list fill the row, with the label in the middle", async ({
+test("a full-width button fills the row, with the label in the middle", async ({
   page,
 }) => {
-  await openStory(page, id("start"));
+  await openStory(page, "primitives-button--full-width");
   const offset = await page
-    .getByRole("link", { name: /Portfolio/ })
+    .getByRole("button", { name: /Open project/ })
     .evaluate((link) => {
       const range = document.createRange();
       range.selectNodeContents(link);
       range.setStartAfter(link.querySelector(".kd-button__leading")!);
       const text = range.getBoundingClientRect();
       const box = link.getBoundingClientRect();
-      const row = link.closest("li")!.getBoundingClientRect();
       return {
         label: text.x + text.width / 2 - (box.x + box.width / 2),
-        width: row.width - box.width,
+        // Storybook leaves 16px at both sides
+        width: document.documentElement.clientWidth - 32 - box.width,
       };
     });
   expect(Math.abs(offset.label)).toBeLessThan(1);

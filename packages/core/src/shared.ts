@@ -4,5 +4,7 @@ export { buttonClass } from "./button.js";
 export type { ButtonProps, ButtonSize, ButtonVariant } from "./button.js";
 export * from "./footer.js";
 export * from "./link.js";
+export * from "./link-hub.js";
+export * from "./segmented-control.js";
 export * from "./theme.js";
 export * from "./title.js";

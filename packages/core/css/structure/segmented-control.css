@@ -1,0 +1,64 @@
+/* The web component itself takes no part in the layout */
+kd-segmented-control {
+  display: contents;
+}
+
+.kd-segmented-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kd-space-1) var(--kd-space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: 600 1.0625rem/1.2 var(--kd-font);
+}
+
+/* Floating takes the legend out of the border, into the row */
+.kd-segmented-control__label {
+  float: left;
+  padding: 0;
+}
+
+.kd-segmented-control__options {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.kd-segmented-control__option {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--kd-control);
+  min-height: var(--kd-control);
+  padding: 0.35em 0.7em;
+}
+
+/* Covers the option: the whole area is clickable and shows the focus */
+.kd-segmented-control__option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  appearance: none;
+  cursor: pointer;
+}
+
+.kd-segmented-control__option input:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--kd-focus);
+  outline-offset: 3px;
+}
+
+/* Only for screen readers */
+.kd-segmented-control__description,
+.kd-segmented-control--minimal .kd-segmented-control__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

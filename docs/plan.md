@@ -157,15 +157,15 @@ Rules:
 
 ### Mapping of the current components
 
-The [KD artifact](https://claude.ai/artifact/BcFCdETCRzAsM8dcYPeSL5) has 49 components. 41 move into the packages and 8 become recipes. Four generic ones are added because the recipes need them, which makes 45 package components.
+The [KD artifact](https://claude.ai/artifact/BcFCdETCRzAsM8dcYPeSL5) has 49 components. 41 move into the packages and 8 become recipes. Seven generic ones are added because the recipes need them, which makes 48 package components.
 
 | Level | Components |
 | --- | --- |
-| Primitives | Button, IconButton, Link, Title, Tag, StatusBadge, Loading, Avatar, Media, TextField, Switch, **Checkbox**, **Slider**, Grid |
+| Primitives | Button, IconButton, Link, Title, **Lead**, Tag, StatusBadge, Loading, Avatar, Media, TextField, Switch, **Checkbox**, **Slider**, Grid |
 | Patterns, content | Tile, **Row**, **Disclosure**, Panel, FeatureTile, CodeBlock, Article, EmptyState, EmbedFrame, Mention |
-| Patterns, input | FilterGroup, MultiSelect, DateField, FieldGroup, FileUpload, SearchResults, ImageCrop, OptionGrid, ThemeSwitch |
+| Patterns, input | FilterGroup, MultiSelect, DateField, FieldGroup, FileUpload, SearchResults, ImageCrop, OptionGrid, **SegmentedControl**, ThemeSwitch |
 | Patterns, feedback | Alert, Toast, Modal, Steps, Counter, StatusGroup |
-| Patterns, navigation | AppHeader, Navigation, SideNav, Footer, FloatingBar, ActionMenu |
+| Patterns, navigation | AppHeader, Navigation, **LinkHub**, SideNav, Footer, FloatingBar, ActionMenu |
 
 **Bold** is new. Six are renamed because the old name describes one use or the current look:
 
@@ -185,7 +185,7 @@ The [KD artifact](https://claude.ai/artifact/BcFCdETCRzAsM8dcYPeSL5) has 49 comp
 | GameTile | Tile, Media, StatusBadge, Button | gather-games |
 | InlineForm | TextField, Button | gather-games |
 | LinkCard | Tile, Media | kdomaratius.de |
-| LinkPage | AppHeader, Avatar, Title, Button, Article, Footer, ThemeSwitch | linky |
+| LinkPage | AppHeader, Title, Lead, LinkHub, Avatar, Article, Footer, SegmentedControl (language), ThemeSwitch | linky |
 | ReferenceRow | Row, Media, Title | kdomaratius.de |
 | SnippetRow | Disclosure, Tag, CodeBlock | kdomaratius.de |
 
@@ -289,7 +289,7 @@ Each step is one pull request or several small ones. A component is done only wh
 1. **Scaffold and Button (done):** workspaces, TypeScript, lint, CI, tokens and fonts from the artifact, Storybooks. From here on the repository is the source, and the artifact only follows.
 2. **Web components (done):** the default package, with Button and ThemeSwitch.
 3. **ThemeSwitch:** the component is done. Open from the [plan](theme-switch.md): linky. Independent of the slice, either can come first.
-4. **linky (components done):** AppHeader, Article, Avatar, Footer, Link, Title, a full-width Button and the recipe LinkPage. AppHeader, Footer and ThemeSwitch have a `minimal` variant that follows the small header and footer linky has today. Open: the integration into the website, once 1.0.0 is on npm.
+4. **linky (components done):** AppHeader, Article, Avatar, Footer, Link, Title, a full-width Button and the recipe LinkPage. AppHeader, Footer and ThemeSwitch have a `minimal` variant that follows the small header and footer linky has today. The website runs on 1.0.0. 1.1.0 adds Lead, LinkHub and SegmentedControl for its new start page.
 5. **Vertical slice:** Modal, Media, Tile and the recipe LinkCard, with every kind of test from the table and the throwaway theme. After this it is clear whether the structure holds.
 6. **kdomaratius.de:** all components that homepage draft D needs. Then integration into the website.
 7. **gather-games:** SearchResults, EmbedFrame and its remaining parts.

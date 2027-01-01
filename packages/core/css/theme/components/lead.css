@@ -1,0 +1,24 @@
+/* A caption plate: title type between two lines, with a slanted end for the sign */
+.kd-lead {
+  border-block: 2px solid var(--kd-accent);
+  color: var(--kd-text);
+  font: 900 clamp(1.5rem, 1.25rem + 1vw, 2rem)/1.2 var(--kd-font-title);
+  letter-spacing: -0.02em;
+}
+
+.kd-lead__leading {
+  box-sizing: border-box;
+  width: 2.6em;
+  padding-inline-end: 0.5em;
+  background: var(--kd-accent);
+  color: var(--kd-on-accent);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.6em) 100%, 0 100%);
+}
+
+.kd-lead__text {
+  padding: 0.4em 0;
+}
+
+.kd-lead__leading + .kd-lead__text {
+  padding-inline-start: 0.4em;
+}

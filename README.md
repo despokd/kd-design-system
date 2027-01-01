@@ -2,7 +2,7 @@
 
 Shared components for personal websites: web components for any page, and native packages for Svelte and Vue. Version 1.0.0 is named "Neon Genesis Evangelion", after the anime series that inspired its look. This project is not affiliated with its rights holders.
 
-**Status:** 1.0.0. AppHeader, Article, Avatar, Button, Footer, Link, ThemeSwitch and Title exist, more are planned. See the [plan](docs/plan.md).
+**Status:** 1.1.0. AppHeader, Article, Avatar, Button, Footer, Lead, Link, LinkHub, SegmentedControl, ThemeSwitch and Title exist, more are planned. See the [plan](docs/plan.md).
 
 | Package | Content |
 | --- | --- |
