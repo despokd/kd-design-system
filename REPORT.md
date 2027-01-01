@@ -14,8 +14,8 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
 
 ## 1. Technical Verification
 
-- [x] **Axe-Core:** no findings of any severity, in all 45 stories of all three Storybooks, each in dark and light, through Storybook's `addon-a11y`. Includes `label-content-name-mismatch`. Command: `npm run test:a11y`. The start page had no findings either, in dark and light at 900px and in dark at 360px.
-- [x] **HTML Semantics:** Button is a `button`, or `a` when `href` is set. Switch is a `fieldset` with a `legend` and radio buttons, or with `variant="dropdown"` a `select` inside its `label`. ThemeSwitch is a Switch with three options. LinkHub is a `ul` of links; its lines, board and numbers are hidden from assistive technology, asserted in `e2e/link-hub.spec.ts`. Alert is plain text, and with `announce` a `status`, or an `alert` for errors, asserted in `e2e/alert.spec.ts`; its Japanese word has an empty text alternative. Link and the links of Footer are `a`, the latter in a `ul`. AppHeader is a `header`, Footer a `footer`, Title an `h1` to `h6`. ARIA is used in one place: `role="img"` with a name for an Avatar made of initials. Landmarks, lists and names are asserted in `e2e/link-page.spec.ts`.
+- [x] **Axe-Core:** no findings of any severity, in all 48 stories of all three Storybooks, each in dark and light, through Storybook's `addon-a11y`. Includes `label-content-name-mismatch`. Command: `npm run test:a11y`. The start page had no findings either, in dark and light at 900px and in dark at 360px.
+- [x] **HTML Semantics:** Button is a `button`, or `a` when `href` is set. Switch is a `fieldset` with a `legend` and radio buttons, or with `variant="dropdown"` a `select` inside its `label`. ThemeSwitch is a Switch with three options. LinkHub is a `ul` of links; its lines, board and numbers are hidden from assistive technology, asserted in `e2e/link-hub.spec.ts`. Alert is plain text, and with `announce` a `status`, or an `alert` when critical, asserted in `e2e/alert.spec.ts`. A visually hidden word names the variant in the language of the page; the Japanese sign has an empty text alternative. Link and the links of Footer are `a`, the latter in a `ul`. AppHeader is a `header`, Footer a `footer`, Title an `h1` to `h6`. ARIA is used in one place: `role="img"` with a name for an Avatar made of initials. Landmarks, lists and names are asserted in `e2e/link-page.spec.ts`.
 - [x] **Heading Hierarchy:** the level of Title is a prop, independent of its size. LinkPage has one `h1` and skips no level.
 
 ## 2. Tab Order and Focus Management
@@ -69,7 +69,7 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
 
   ThemeSwitch uses the same pairs: an unselected option is "Secondary", its hover "Quiet hover", the selected option "Primary". One pair is new, its border next to the hover surface: 7.80:1 dark, 3.82:1 light, floor 3:1 ✅.
 
-  Switch is what ThemeSwitch is made of, so the pairs are the same; the chosen entry in the list of a dropdown is "Primary", the others "Secondary". LinkHub uses "Secondary" and "Muted text" for a link, and "Primary" for its number, a link in use and the board. Its lines only decorate, and the one in use is wider and in the colour of the "Primary border". Alert uses body text on the surface, or in its danger variant on the danger surface (17.23:1 dark, 15.65:1 light, floor 4.5:1 ✅). Its Japanese word only decorates.
+  Switch is what ThemeSwitch is made of, so the pairs are the same; the chosen entry in the list of a dropdown is "Primary", the others "Secondary". LinkHub uses "Secondary" and "Muted text" for a link, and "Primary" for its number, a link in use and the board. Its lines only decorate, and the one in use is wider and in the colour of the "Primary border". Alert uses body text on the surface, or when critical on the danger surface (17.23:1 dark, 15.65:1 light). Its sign is at least 4.5:1 in every variant ✅: critical 6.20:1 dark, 5.38:1 light; warning is "Secondary"; info 9.90:1 dark, 6.71:1 light; success has the pair of the focus ring.
 
   The minimal Switch uses "Muted text" for its options, "Secondary" for the selected one and "Quiet hover"; the links of the minimal Footer use "Muted text".
 
@@ -84,7 +84,7 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
   | Skip link, light | #ffffff | #14663a | 7.02:1 | 4.5:1 | ✅ |
   | Code in Article, light | #050505 | #e2dccb | 14.88:1 | 4.5:1 | ✅ |
 
-- [x] **Redundancy:** links are underlined, not only coloured. the selected option of ThemeSwitch also has a filled square where the others have an outline; seen in emulated forced colors. Every Switch has these squares, also in the list of a dropdown. What LinkHub shows on its board is the label of the link itself, so nothing is missing without a pointer or on a narrow screen. The danger variant adds stripes, and its label names the action. The disabled state adds a dashed border.
+- [x] **Redundancy:** links are underlined, not only coloured. the selected option of ThemeSwitch also has a filled square where the others have an outline; seen in emulated forced colors. Every Switch has these squares, also in the list of a dropdown. What LinkHub shows on its board is the label of the link itself, so nothing is missing without a pointer or on a narrow screen. Alert has a different sign for each variant, and its message has to say what happened. The danger variant of Button adds stripes, and its label names the action. The disabled state adds a dashed border.
 - [~] **Scale / Zoom:** no sideways scrolling at 320 CSS px for the long label, a long title, ThemeSwitch, Switch, Alert, LinkHub and both pages of LinkPage, asserted in the e2e tests. Text resized to 200% without page zoom was not tried; sizes use `rem` and `min-height`.
 
 ## 5. Time-Based Media and Motion
@@ -98,11 +98,11 @@ N/A, no time-based media and no motion.
 
 ## Assessment Notes
 
-- **Danger variant:** axe reports its label contrast as "needs review" because of the striped background. The stripes end 28px from the edge and the label starts at 44px, so the label sits on the plain surface; the computed pair is in section 4.
+- **Signs of Alert** are Japanese and only decorate. People who cannot read them see the colour and the message, so a site writes messages that are clear on their own. The signs need a font of the system.
+- **Danger variant of Button:** axe reports its label contrast as "needs review" because of the striped background. The stripes end 28px from the edge and the label starts at 44px, so the label sits on the plain surface; the computed pair is in section 4.
 - **Storybook itself** (sidebar, toolbar, table of props) is third-party software and was not assessed. On a 320px screen its table of props scrolls sideways.
 - **Forced colors:** the arrow of a link that opens a new tab has its own rule. The emulation in headless Chromium did not replace the colours of the new components, so they still need a look on Windows with a contrast theme.
 - **List of a dropdown:** Chromium draws it with the CSS of KD, other browsers show the list of the system. Only Chromium was tested.
-- **Japanese words of Alert** need a font of the system. Where none exists, boxes may appear; the message stays complete.
 - **Alternative text:** `alt` of Avatar is a required prop in Svelte and Vue. The web component cannot enforce it and treats a missing one as decorative.
 - **Disabled buttons** cannot receive focus. A site that needs to explain why an action is unavailable should show that text next to the button.
 - No exceptions and no decisions between equal alternatives were needed, so `EXCEPTIONS.md` and `A11Y-DECISIONS.md` do not exist yet.

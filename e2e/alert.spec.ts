@@ -10,8 +10,8 @@ test("is plain text unless it has to be announced", async ({ page }) => {
   await expect(page.getByRole("alert")).toHaveCount(0);
 });
 
-test("announce: an error interrupts, a notice waits", async ({ page }) => {
-  await openStory(page, "patterns-alert--announced-danger");
+test("announce: an alarm interrupts, the others wait", async ({ page }) => {
+  await openStory(page, "patterns-alert--announced-critical");
   await expect(page.getByRole("alert")).toContainText("was not sent");
   await openStory(page, "patterns-alert--announced");
   await expect(page.getByRole("status")).toContainText(text);
@@ -19,6 +19,21 @@ test("announce: an error interrupts, a notice waits", async ({ page }) => {
 
 test("fits a 320px screen", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
-  await openStory(page, "patterns-alert--danger");
+  await openStory(page, "patterns-alert--critical");
   await expectNoSidewaysScroll(page);
+});
+
+test("screen readers get the variant as a word, which can be translated", async ({
+  page,
+}) => {
+  for (const [id, word] of [
+    ["default", "Info"],
+    ["success", "Success"],
+    ["warning", "Warning"],
+    ["critical", "Alarm"],
+    ["translated", "Warnung"],
+  ]) {
+    await openStory(page, `patterns-alert--${id}`);
+    await expect(page.locator(".kd-alert__label")).toHaveText(word!);
+  }
 });

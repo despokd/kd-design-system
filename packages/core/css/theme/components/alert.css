@@ -1,17 +1,15 @@
 /* The black band across the alarm screen */
 .kd-alert {
-  border: solid var(--kd-accent);
+  position: relative;
+  border: solid;
   border-width: 4px 0;
   background: var(--kd-surface);
-  color: var(--kd-text);
-  font: 600 1.25rem/1.5 var(--kd-font);
 }
 
-/* "Attention" and "alarm", as decoration. Browsers that cannot hide it from
-   screen readers ignore the rule and show nothing. */
+/* Signs for "alarm", "warning", "information" and "success", as decoration.
+   Browsers that cannot hide them from screen readers ignore the rule and show
+   nothing. */
 .kd-alert::before {
-  content: "注意" / "";
-  color: var(--kd-accent-text);
   font:
     900 3rem/1.1 "Noto Serif JP",
     "Hiragino Mincho ProN",
@@ -19,12 +17,50 @@
     serif;
 }
 
-.kd-alert--danger {
-  border-color: var(--kd-danger);
-  background: var(--kd-danger-surface);
+.kd-alert--critical::before {
+  content: "警報" / "";
 }
 
-.kd-alert--danger::before {
-  content: "警報" / "";
+.kd-alert--warning::before {
+  content: "警告" / "";
+}
+
+.kd-alert--info::before {
+  content: "情報" / "";
+}
+
+.kd-alert--success::before {
+  content: "成功" / "";
+}
+
+/* The sign takes its place; screen readers read it in the page's language */
+.kd-alert__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.kd-alert__text {
+  color: var(--kd-text);
+  font: 600 1.25rem/1.5 var(--kd-font);
+}
+
+.kd-alert--critical {
+  background: var(--kd-danger-surface);
   color: var(--kd-danger-text);
+}
+
+.kd-alert--warning {
+  color: var(--kd-accent-text);
+}
+
+.kd-alert--info {
+  color: var(--kd-info);
+}
+
+.kd-alert--success {
+  color: var(--kd-success);
 }

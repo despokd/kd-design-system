@@ -13,16 +13,27 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-export const Danger: Story = {
+export const Success: Story = {
+  args: { variant: "success", default: "Your message was sent." },
+};
+export const Warning: Story = { args: { variant: "warning" } };
+export const Critical: Story = {
   args: {
-    variant: "danger",
+    variant: "critical",
     default: "Your message was not sent. Try again, or write an email.",
   },
 };
-export const Announced: Story = { args: { announce: true } };
-export const AnnouncedDanger: Story = {
+export const Translated: Story = {
   args: {
-    variant: "danger",
+    variant: "warning",
+    label: "Warnung",
+    default: "Diese Seite ist von 2019.",
+  },
+};
+export const Announced: Story = { args: { announce: true } };
+export const AnnouncedCritical: Story = {
+  args: {
+    variant: "critical",
     announce: true,
     default: "Your message was not sent. Try again, or write an email.",
   },

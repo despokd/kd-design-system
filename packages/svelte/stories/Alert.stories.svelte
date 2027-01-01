@@ -13,14 +13,26 @@
   This page is from 2019. It has not been checked since.
 </Story>
 
-<Story name="Danger" args={{ variant: "danger" }}>
+<Story name="Success" args={{ variant: "success" }}>
+  Your message was sent.
+</Story>
+
+<Story name="Warning" args={{ variant: "warning" }}>
+  This page is from 2019. It has not been checked since.
+</Story>
+
+<Story name="Critical" args={{ variant: "critical" }}>
   Your message was not sent. Try again, or write an email.
+</Story>
+
+<Story name="Translated" args={{ variant: "warning", label: "Warnung" }}>
+  Diese Seite ist von 2019.
 </Story>
 
 <Story name="Announced" args={{ announce: true }}>
   This page is from 2019. It has not been checked since.
 </Story>
 
-<Story name="Announced Danger" args={{ variant: "danger", announce: true }}>
+<Story name="Announced Critical" args={{ variant: "critical", announce: true }}>
   Your message was not sent. Try again, or write an email.
 </Story>

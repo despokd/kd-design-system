@@ -2,6 +2,7 @@
   import "@despokd/kd-design-system/css/alert.css";
   import {
     alertClass,
+    alertLabels,
     alertRole,
     type AlertProps,
   } from "@despokd/kd-design-system/shared";
@@ -15,7 +16,8 @@
     };
 
   let {
-    variant = "notice",
+    variant = "info",
+    label = alertLabels[variant],
     announce = false,
     class: className,
     children,
@@ -28,5 +30,6 @@
   {...rest}
   class={[alertClass({ variant }), className]}
 >
+  <div class="kd-alert__label">{label}</div>
   <div class="kd-alert__text">{@render children?.()}</div>
 </div>
