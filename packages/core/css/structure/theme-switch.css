@@ -1,3 +1,8 @@
+/* The web component itself takes no part in the layout */
+kd-theme-switch {
+  display: contents;
+}
+
 .kd-theme-switch {
   display: flex;
   flex-wrap: wrap;

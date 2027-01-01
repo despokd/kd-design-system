@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import "@despokd/kd-design-system/css/button.css";
-import { buttonClass, type ButtonProps } from "@despokd/kd-design-system";
+import {
+  buttonClass,
+  type ButtonProps,
+} from "@despokd/kd-design-system/shared";
 
 withDefaults(defineProps<ButtonProps>(), {
   variant: "primary",

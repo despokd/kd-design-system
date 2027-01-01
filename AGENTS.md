@@ -1,13 +1,13 @@
 # AGENTS.md
 
-KD is a shared design system for personal websites: one framework-free core plus native Svelte and Vue packages. Version 1.0.0 is named "Neon Genesis Evangelion".
+KD is a shared design system for personal websites: web components as the default package, plus native Svelte and Vue packages. Version 1.0.0 is named "Neon Genesis Evangelion".
 
 **Status: alpha.** Button and ThemeSwitch exist; the other components are planned. `docs/plan.md` holds the architecture, component list, test plan and build order. Read it before any structural work, and update it in the same pull request when a decision changes.
 
 ## Architecture
 
-- `packages/core` (`@despokd/kd-design-system`) owns everything both frameworks share: CSS, tokens, prop types, class names, logic. `packages/svelte` and `packages/vue` hold templates and framework wiring only.
-- Before writing the same thing in both framework packages, move it to `core`.
+- `packages/core` (`@despokd/kd-design-system`) is the default package. It owns the web components and everything shared: CSS, tokens, prop types, class names, logic. `packages/svelte` and `packages/vue` hold templates and framework wiring only.
+- Before writing the same thing in several packages, move it to `core`.
 - **Generic only.** Packages contain primitives (Button) and patterns (Tile, Row). Site-specific components are *recipes*: composed from KD parts, living in the website, shown here as stories under "Recipes". Names, props and slots in the packages carry no domain words (contact, game, snippet).
 - When a recipe needs CSS beyond layout, the pattern lacks a slot or variant. Extend the pattern.
 - **The design is a replaceable theme.** A future major version may look entirely different. Names of components, props, slots and tokens describe purpose (`accent`, `danger`, `OptionGrid`), and everything that belongs to the current look stays in `packages/core/css/theme`.
@@ -18,7 +18,7 @@ When developing the frontend, follow strictly the accessibility rules in the fil
 
 ## Parity
 
-A component is done when Svelte, Vue, stories in both Storybooks and e2e tests exist, with identical markup, prop names and story ids. Ship both frameworks in one pull request.
+A component is done when web component, Svelte, Vue, stories in all Storybooks and e2e tests exist, with identical markup, prop names and story ids. Ship all three in one pull request.
 
 ## Constraints
 
@@ -44,7 +44,7 @@ Update `REPORT.md` when a component or its contrast changes.
 
 ## Where to look
 
-- `docs/frontend.md`: CSS, accessibility, component API, Svelte and Vue rules. Read before touching a component, style or story.
+- `docs/frontend.md`: CSS, accessibility, component API, rules for web components, Svelte and Vue. Read before touching a component, style or story.
 - `docs/themes/neon-genesis-evangelion.md`: the look of 1.x. Read before changing anything visible.
 - `docs/theme-switch.md`: how the switch for system, dark and light works, and how each website adopts it.
 - `docs/release.md`: publishing to npm.

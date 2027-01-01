@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const sites = [
+  { name: "core", port: 6105, dir: "packages/core/storybook-static" },
   { name: "svelte", port: 6106, dir: "packages/svelte/storybook-static" },
   { name: "vue", port: 6107, dir: "packages/vue/storybook-static" },
 ];
@@ -16,6 +17,7 @@ export default defineConfig({
   },
   projects: sites.map(({ name, port }) => ({
     name,
+    testIgnore: name === "core" ? [] : ["web-components.spec.ts"],
     use: { baseURL: `http://localhost:${port}` },
   })),
   webServer: sites.map(({ port, dir }) => ({

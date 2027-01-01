@@ -57,7 +57,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [svelte, vue]
+        project: [core, svelte, vue]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

@@ -1,6 +1,9 @@
 <script lang="ts">
   import "@despokd/kd-design-system/css/button.css";
-  import { buttonClass, type ButtonProps } from "@despokd/kd-design-system";
+  import {
+    buttonClass,
+    type ButtonProps,
+  } from "@despokd/kd-design-system/shared";
   import type { Snippet } from "svelte";
   import type {
     HTMLAnchorAttributes,

@@ -7,7 +7,7 @@ import {
   themes,
   type Theme,
   type ThemeSwitchProps,
-} from "@despokd/kd-design-system";
+} from "@despokd/kd-design-system/shared";
 import { onBeforeUnmount, onMounted, ref, useId } from "vue";
 
 withDefaults(defineProps<ThemeSwitchProps>(), {

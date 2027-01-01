@@ -11,7 +11,7 @@ Every website gets the same switch with three choices: **System**, **Dark**, **L
 | `css/theme/tokens.css` | core | done: `light-dark()` colours, `data-theme` on `html` forces one theme |
 | `theme.ts` | core | done: `getTheme()`, `setTheme()`, `onThemeChange()` |
 | `theme-init.js` | core | done: tiny classic script for the `head`, sets the stored theme before the first paint |
-| `ThemeSwitch` | svelte, vue | done: the visible control |
+| `ThemeSwitch` | core, svelte, vue | done: the visible control |
 
 ## Behaviour
 
@@ -67,7 +67,7 @@ Websites with a privacy page mention the stored setting there.
 
 ## Tests
 
-- **e2e, both frameworks:** each choice changes `data-theme`; the choice survives a reload; System follows an emulated device change; arrow keys work; blocked storage does not break the page; a second tab follows.
+- **e2e, all packages:** each choice changes `data-theme`; the choice survives a reload; System follows an emulated device change; arrow keys work; blocked storage does not break the page; a second tab follows.
 - **No flash:** with a stored theme that differs from the device, the first paint already has the right background.
 - **Accessibility:** the stories run through `addon-a11y` in both themes. Forced colors and a screen reader are checked by a person.
 
