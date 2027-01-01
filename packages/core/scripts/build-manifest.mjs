@@ -15,6 +15,17 @@ const checker = program.getTypeChecker();
 const text = (symbol) =>
   ts.displayPartsToString(symbol.getDocumentationComment(checker));
 
+/** Follows a constant such as `newTabLabel` to the value it was given. */
+const resolve = (node) => {
+  if (!ts.isIdentifier(node)) return node;
+  let symbol = ts.isShorthandPropertyAssignment(node.parent)
+    ? checker.getShorthandAssignmentValueSymbol(node.parent)
+    : checker.getSymbolAtLocation(node);
+  if (symbol?.flags & ts.SymbolFlags.Alias)
+    symbol = checker.getAliasedSymbol(symbol);
+  return symbol?.valueDeclaration?.initializer ?? node;
+};
+
 const modules = [];
 for (const file of files) {
   const source = program.getSourceFile(file);
@@ -23,11 +34,12 @@ for (const file of files) {
     const { name, initializer } = statement.declarationList.declarations[0];
     if (initializer?.expression?.getText() !== "define") continue;
 
-    const [tag, defaults] = initializer.arguments;
+    const tag = initializer.arguments[0];
+    const defaults = resolve(initializer.arguments[1]);
     const initial = new Map(
       defaults.properties.map((property) => [
         property.name.getText(),
-        property.initializer.getText(),
+        resolve(property.initializer ?? property.name).getText(),
       ]),
     );
     const props = checker

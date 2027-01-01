@@ -1,0 +1,11 @@
+/* The web component itself takes no part in the layout */
+kd-title {
+  display: contents;
+}
+
+.kd-title {
+  margin: 0;
+  hyphens: auto;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}

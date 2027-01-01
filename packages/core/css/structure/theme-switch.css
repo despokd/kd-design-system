@@ -33,7 +33,7 @@ kd-theme-switch {
   align-items: center;
   gap: 0.5em;
   min-height: var(--kd-control);
-  padding: 0.35em 0.9em;
+  padding: 0.35em 0.7em;
 }
 
 /* Covers the option: the whole area is clickable and shows the focus */

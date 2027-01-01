@@ -71,3 +71,8 @@
   background: transparent;
   color: var(--kd-text-muted);
 }
+
+.kd-button--full-width .kd-button__leading {
+  background: var(--kd-accent);
+  color: var(--kd-on-accent);
+}

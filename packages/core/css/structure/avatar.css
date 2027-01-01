@@ -1,0 +1,31 @@
+/* The web component itself takes no part in the layout */
+kd-avatar {
+  display: contents;
+}
+
+.kd-avatar {
+  --kd-avatar-size: 6.5rem;
+
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--kd-avatar-size);
+  font: 600 calc(var(--kd-avatar-size) * 0.36)/1 var(--kd-font);
+}
+
+.kd-avatar--small {
+  --kd-avatar-size: 3.25rem;
+}
+
+.kd-avatar--large {
+  --kd-avatar-size: 9.5rem;
+}
+
+.kd-avatar__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

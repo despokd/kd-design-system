@@ -38,3 +38,18 @@ kd-button {
   display: inline-flex;
   flex: none;
 }
+
+.kd-button--full-width {
+  position: relative;
+  display: flex;
+  width: 100%;
+  padding-inline: calc(var(--kd-control) + var(--kd-space-2));
+}
+
+.kd-button--full-width .kd-button__leading {
+  position: absolute;
+  inset: 0 auto 0 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--kd-control);
+}

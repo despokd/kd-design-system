@@ -1,6 +1,6 @@
 type Child = Node | string | false;
 type Slot = (name?: string) => Node[];
-type Value = string | boolean | object | undefined;
+type Value = string | number | boolean | object | undefined;
 
 /** An element with attributes; `undefined` and `false` leave one out. */
 export function h(
@@ -25,8 +25,8 @@ const attribute = (property: string) =>
  * HTML.
  *
  * Every key of `defaults` becomes a property and an attribute. The default's
- * type decides how the attribute is read: booleans by presence, objects as
- * JSON, everything else as text.
+ * type decides how the attribute is read: booleans by presence, numbers and
+ * objects as such, everything else as text.
  *
  * `render` returns the component's root. `slot()` gives the children without a
  * `slot` attribute, `slot("name")` those with it. It runs again when a property
@@ -129,6 +129,7 @@ export function define<Props extends object>(
         const value = this.getAttribute(name);
         if (typeof fallback === "boolean") return value !== null;
         if (value === null) return fallback;
+        if (typeof fallback === "number") return Number(value);
         return typeof fallback === "object" ? JSON.parse(value) : value;
       },
       set(this: KdElement, value: Value) {
@@ -141,7 +142,7 @@ export function define<Props extends object>(
               ? ""
               : typeof value === "object"
                 ? JSON.stringify(value)
-                : value,
+                : String(value),
           );
       },
     });

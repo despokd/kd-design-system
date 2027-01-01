@@ -8,6 +8,7 @@ import {
 withDefaults(defineProps<ButtonProps>(), {
   variant: "primary",
   size: "medium",
+  fullWidth: false,
   type: "button",
   disabled: false,
 });

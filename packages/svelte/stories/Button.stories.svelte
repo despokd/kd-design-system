@@ -30,6 +30,18 @@
   {/snippet}
 </Story>
 
+<Story
+  name="Full Width"
+  args={{ variant: "secondary", size: "large", fullWidth: true }}
+>
+  {#snippet template(args)}
+    <Button {...args}>
+      {#snippet leading()}01{/snippet}
+      Open project
+    </Button>
+  {/snippet}
+</Story>
+
 <Story name="As Link" args={{ variant: "secondary", href: "#projects" }}>
   View projects
 </Story>

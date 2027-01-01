@@ -21,6 +21,7 @@ export const ButtonElement = define<ButtonProps & NativeProps>(
   {
     variant: "primary",
     size: "medium",
+    fullWidth: false,
     href: undefined,
     type: "button",
     disabled: false,
@@ -32,7 +33,18 @@ export const ButtonElement = define<ButtonProps & NativeProps>(
     download: undefined,
   },
   (
-    { variant, size, href, type, disabled, target, rel, download, ...field },
+    {
+      variant,
+      size,
+      fullWidth,
+      href,
+      type,
+      disabled,
+      target,
+      rel,
+      download,
+      ...field
+    },
     slot,
   ) => {
     const leading = slot("leading");
@@ -41,7 +53,7 @@ export const ButtonElement = define<ButtonProps & NativeProps>(
         h("span", { class: "kd-button__leading" }, ...leading),
       ...slot(),
     ];
-    const className = buttonClass({ variant, size });
+    const className = buttonClass({ variant, size, fullWidth });
     return href === undefined
       ? h("button", { ...field, type, disabled, class: className }, ...content)
       : h("a", { href, target, rel, download, class: className }, ...content);

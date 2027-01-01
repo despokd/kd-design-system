@@ -1,0 +1,13 @@
+/* The largest size stays within 2.5 times the smallest, so zoom reaches 200% */
+.kd-title {
+  font: 900 clamp(2.75rem, 1.25rem + 7.5vw, 6.75rem)/1.1 var(--kd-font-title);
+  letter-spacing: -0.027em;
+}
+
+.kd-title--small {
+  font-size: 2.5rem;
+}
+
+.kd-title--large {
+  font-size: clamp(3.5rem, 1.5rem + 10vw, 8.75rem);
+}

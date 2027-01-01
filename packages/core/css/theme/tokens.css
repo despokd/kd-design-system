@@ -36,7 +36,7 @@
 
   --kd-font: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
   --kd-font-code: "IBM Plex Mono", monospace;
-  --kd-font-title: "Noto Serif", "Times New Roman", serif;
+  --kd-font-title: "KD Title", "Noto Serif", "Times New Roman", serif;
 }
 
 [data-theme="light"] {

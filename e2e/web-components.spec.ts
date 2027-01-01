@@ -106,3 +106,16 @@ test("the theme switch takes translated labels as JSON", async ({ page }) => {
   await page.getByRole("radio", { name: "Dunkel" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
+
+test("a title can change its level", async ({ page }) => {
+  await open(
+    page,
+    `<kd-button>x</kd-button><kd-title level="1">Name</kd-title>`,
+  );
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Name");
+  await page
+    .locator("kd-title")
+    .evaluate((element) => Object.assign(element, { level: 3 }));
+  await expect(page.getByRole("heading")).toHaveCount(1);
+  await expect(page.getByRole("heading", { level: 3 })).toHaveText("Name");
+});

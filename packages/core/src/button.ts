@@ -12,6 +12,11 @@ export interface ButtonProps {
    * `large` is for the single most important action of a page.
    */
   size?: ButtonSize;
+  /**
+   * As wide as its container, with the label in the middle and `leading` at the
+   * edge. For a list of equal choices below each other.
+   */
+  fullWidth?: boolean;
   /** Renders a link that looks like a button. `type` and `disabled` do not apply to links. */
   href?: string;
   type?: "button" | "submit" | "reset";
@@ -24,8 +29,10 @@ export interface ButtonProps {
 export function buttonClass({
   variant = "primary",
   size = "medium",
-}: Pick<ButtonProps, "variant" | "size">): string {
+  fullWidth = false,
+}: Pick<ButtonProps, "variant" | "size" | "fullWidth">): string {
   const classes = ["kd-button", `kd-button--${variant}`];
   if (size !== "medium") classes.push(`kd-button--${size}`);
+  if (fullWidth) classes.push("kd-button--full-width");
   return classes.join(" ");
 }

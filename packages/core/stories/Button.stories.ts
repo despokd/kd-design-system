@@ -39,6 +39,15 @@ export const WithLeading: Story = {
     "default-slot": "Open project",
   },
 };
+export const FullWidth: Story = {
+  args: {
+    variant: "secondary",
+    size: "large",
+    fullWidth: true,
+    "leading-slot": "01",
+    "default-slot": "Open project",
+  },
+};
 export const AsLink: Story = {
   args: {
     variant: "secondary",

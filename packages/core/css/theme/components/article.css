@@ -1,0 +1,55 @@
+:where(.kd-article) :where(h2, h3, h4) {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+:where(.kd-article) h2 {
+  color: var(--kd-accent-text);
+  font-size: 1.75rem;
+}
+
+:where(.kd-article) h3 {
+  font-size: 1.3125rem;
+}
+
+:where(.kd-article) ::marker,
+:where(.kd-article) dt {
+  color: var(--kd-accent-text);
+  font-weight: 600;
+}
+
+:where(.kd-article) a {
+  color: var(--kd-accent-text);
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+}
+
+:where(.kd-article) a:hover {
+  background: var(--kd-accent);
+  color: var(--kd-on-accent);
+}
+
+:where(.kd-article) :where(code, pre) {
+  background: var(--kd-surface-2);
+  font: 400 0.88em/1.5 var(--kd-font-code);
+}
+
+:where(.kd-article) :where(code) {
+  padding: 1px 6px;
+}
+
+:where(.kd-article) pre {
+  padding: var(--kd-space-2) var(--kd-space-3);
+}
+
+:where(.kd-article) pre code {
+  padding: 0;
+  font-size: 1em;
+}
+
+:where(.kd-article) blockquote {
+  padding: var(--kd-space-2) var(--kd-space-3);
+  border: solid var(--kd-border);
+  border-width: 1px 0;
+  color: var(--kd-text-muted);
+}

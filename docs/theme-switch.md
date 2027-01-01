@@ -35,7 +35,7 @@ Every website gets the same switch with three choices: **System**, **Dark**, **L
 - The selected option differs by more than colour, and stays visible in forced-colors mode. Each option is at least 44px high.
 - It renders with System selected on the server and reads the stored choice on mount. It is hidden where scripting is off: `@media (scripting: none)`.
 - `label` and `labels` are props with English defaults, like all texts.
-- Place it where every page has it: in the footer, the navigation, or a floating bar.
+- Place it where every page has it: in the header, the footer or a floating bar. AppHeader has the slot `actions` for it.
 
 ## Websites
 
