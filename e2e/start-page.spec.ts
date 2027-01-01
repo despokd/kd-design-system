@@ -39,7 +39,11 @@ test("leads to the three Storybooks", async ({ page }) => {
     "KD Design System",
   );
   const links = page.getByRole("main").getByRole("listitem").getByRole("link");
-  await expect(links).toHaveText(["Web Components", "Svelte", "Vue"]);
+  await expect(links).toHaveText([
+    /^01\s*Web Components$/,
+    /^02\s*Svelte$/,
+    /^03\s*Vue$/,
+  ]);
   for (const [index, href] of ["web-components/", "svelte/", "vue/"].entries())
     await expect(links.nth(index)).toHaveAttribute("href", href);
   await expect(
