@@ -6,7 +6,7 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
 
 - **Feature/Epic:** AppHeader, Article, Avatar, Button, Footer, Link, ThemeSwitch and Title as web components, for Svelte and for Vue, and their stories, including the recipe LinkPage
 - **Test Date:** 01/01/2027
-- **Covers interface as of:** 1.0.0-alpha.0, first implementation of these components
+- **Covers interface as of:** 1.0.0, first implementation of these components, and the start page of components.kdomaratius.de
 - **Standard version:** 2.5.0
 - **Compliance Status:** ⚠️ CONDITIONAL (screen reader, voice control and independent verification are open)
 - **Verification Independence:** self-reported, by the coding agent that wrote the components
@@ -14,7 +14,7 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
 
 ## 1. Technical Verification
 
-- [x] **Axe-Core:** no findings of any severity, in all 33 stories of all three Storybooks, each in dark and light, through Storybook's `addon-a11y`. Includes `label-content-name-mismatch`. Command: `npm run test:a11y`.
+- [x] **Axe-Core:** no findings of any severity, in all 33 stories of all three Storybooks, each in dark and light, through Storybook's `addon-a11y`. Includes `label-content-name-mismatch`. Command: `npm run test:a11y`. The start page had no findings either, in dark and light at 900px and in dark at 360px.
 - [x] **HTML Semantics:** Button is a `button`, or `a` when `href` is set. ThemeSwitch is a `fieldset` with a `legend` and three radio buttons. Link and the links of Footer are `a`, the latter in a `ul`. AppHeader is a `header`, Footer a `footer`, Title an `h1` to `h6`. ARIA is used in one place: `role="img"` with a name for an Avatar made of initials. Landmarks, lists and names are asserted in `e2e/link-page.spec.ts`.
 - [x] **Heading Hierarchy:** the level of Title is a prop, independent of its size. LinkPage has one `h1` and skips no level.
 
@@ -26,7 +26,7 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
 
 ## 3. Behavior and Task Return
 
-- [ ] **Screen Reader Test:** not verified, because the agent has no screen reader. The maintainer has to run it before the first npm release.
+- [ ] **Screen Reader Test:** not verified, because the agent has no screen reader. The maintainer has to run it; it is still open for 1.0.0.
   - Pair(s) used: none yet
   - Scenarios to run (`guide-buttons`, `guide-links`): each button is announced with its name and "button", the story "As Link" with its name and "link"; double-tap runs the action on a phone.
   - Scenarios to run (`guide-form-controls`): ThemeSwitch is announced as the group "Theme" with "Dark, radio button, selected, 2 of 3"; arrow keys and double-tap change the theme, and the new option is announced.

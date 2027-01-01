@@ -4,35 +4,86 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Shared components for personal websites, as web components, for Svelte and for Vue."
+    />
     <title>KD Design System</title>
+    <script src="kd/theme-init.js"></script>
+    <link rel="stylesheet" href="kd/fonts.css" />
+    <link rel="stylesheet" href="kd/kd.css" />
+    <script type="module" src="kd/kd.js"></script>
     <style>
+      /* Layout only: everything visible comes from the components */
       body {
-        max-width: 40rem;
-        margin: 0 auto;
-        padding: 2rem 1rem;
-        font:
-          1.125rem/1.5 system-ui,
-          sans-serif;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        margin: 0;
       }
-      li {
-        padding-block: 0.5rem;
+      main {
+        box-sizing: border-box;
+        display: grid;
+        flex: 1;
+        gap: var(--kd-space-3);
+        align-content: center;
+        justify-items: center;
+        width: 100%;
+        max-width: 48rem;
+        margin-inline: auto;
+        padding: var(--kd-space-4) var(--kd-space-3);
+        text-align: center;
+      }
+      p {
+        margin: 0;
+      }
+      ul {
+        display: grid;
+        gap: var(--kd-space-2);
+        width: min(100%, 24rem);
+        margin: 0;
+        padding: 0;
+        /* With `none`, Safari would no longer announce a list */
+        list-style: "";
       }
     </style>
   </head>
-  <body>
-    <main>
-      <h1>KD Design System</h1>
+  <body class="kd">
+    <kd-app-header minimal home-href="./">
+      components.kdomaratius.de
+      <kd-theme-switch minimal slot="actions"></kd-theme-switch>
+    </kd-app-header>
+    <main id="main" tabindex="-1">
+      <kd-title level="1" size="large">KD Design System</kd-title>
       <p>The same components, one Storybook for each way to use them.</p>
       <ul>
-        <li><a href="web-components/">Web Components Storybook</a></li>
-        <li><a href="svelte/">Svelte Storybook</a></li>
-        <li><a href="vue/">Vue Storybook</a></li>
         <li>
-          <a href="https://github.com/despokd/kd-design-system"
-            >Source code on GitHub</a
+          <kd-button
+            href="web-components/"
+            variant="secondary"
+            size="large"
+            full-width
+            >Web Components</kd-button
+          >
+        </li>
+        <li>
+          <kd-button href="svelte/" variant="secondary" size="large" full-width
+            >Svelte</kd-button
+          >
+        </li>
+        <li>
+          <kd-button href="vue/" variant="secondary" size="large" full-width
+            >Vue</kd-button
           >
         </li>
       </ul>
     </main>
+    <kd-footer
+      minimal
+      links='[
+        { "label": "Source code", "href": "https://github.com/despokd/kd-design-system", "target": "_blank" },
+        { "label": "npm package", "href": "https://www.npmjs.com/package/@despokd/kd-design-system", "target": "_blank" }
+      ]'
+    ></kd-footer>
   </body>
 </html>

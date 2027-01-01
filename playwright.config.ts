@@ -17,7 +17,8 @@ export default defineConfig({
   },
   projects: sites.map(({ name, port }) => ({
     name,
-    testIgnore: name === "core" ? [] : ["web-components.spec.ts"],
+    testIgnore:
+      name === "core" ? [] : ["web-components.spec.ts", "start-page.spec.ts"],
     use: { baseURL: `http://localhost:${port}` },
   })),
   webServer: sites.map(({ port, dir }) => ({

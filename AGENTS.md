@@ -2,7 +2,7 @@
 
 KD is a shared design system for personal websites: web components as the default package, plus native Svelte and Vue packages. Version 1.0.0 is named "Neon Genesis Evangelion".
 
-**Status: alpha.** AppHeader, Article, Avatar, Button, Footer, Link, ThemeSwitch and Title exist; the other components are planned. `docs/plan.md` holds the architecture, component list, test plan and build order. Read it before any structural work, and update it in the same pull request when a decision changes.
+**Status: 1.0.0.** AppHeader, Article, Avatar, Button, Footer, Link, ThemeSwitch and Title exist; the other components are planned. `docs/plan.md` holds the architecture, component list, test plan and build order. Read it before any structural work, and update it in the same pull request when a decision changes.
 
 ## Architecture
 
@@ -50,6 +50,7 @@ Update `REPORT.md` when a component or its contrast changes.
 - `docs/release.md`: publishing to npm.
 - `.agents/skills/add-component`: building or changing a package component.
 - `.agents/skills/compose-recipe`: building something site-specific, or deciding whether it belongs in the packages.
+- `.agents/skills/release`: raising the version of all packages.
 - `.agents/skills/write-e2e-test`: writing, updating or debugging a Playwright test.
 
 New skills go in `.agents/skills`; `.claude/skills` is a symlink to that folder.

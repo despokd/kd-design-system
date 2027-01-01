@@ -1,6 +1,6 @@
 # @despokd/kd-design-system-vue
 
-Vue 3 components of the KD design system. Alpha: names and looks can still change.
+Vue 3 components of the KD design system. It follows semantic versioning.
 
 ```vue
 <script setup>
