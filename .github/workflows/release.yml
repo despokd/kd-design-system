@@ -41,13 +41,11 @@ jobs:
           fi
           npm stage publish --workspaces --tag "$tag" --dry-run="$DRY_RUN"
 
-  # A version gets its tag and release once it can be installed, so a rejected
-  # upload leaves no trace. Took the approval longer? Re-run this job.
+  # Runs right after the upload, without waiting for the approval on npm
   github-release:
     if: ${{ !inputs.dry-run }}
     needs: stage
     runs-on: ubuntu-latest
-    timeout-minutes: 65
     permissions:
       contents: write
     steps:
@@ -55,8 +53,6 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - name: Wait for the approval on npm
-        run: node scripts/wait-for-npm.mjs 60
       - name: Create tag and release
         env:
           GH_TOKEN: ${{ github.token }}

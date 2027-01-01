@@ -259,7 +259,7 @@ Later, `@despokd/kd-design-system` ships a short guide that each website's `AGEN
 - **Major:** a new design, or a breaking change to the API. A new design gets a name, and the release includes migration notes.
 - **Minor:** new components, variants, slots. **Patch:** fixes.
 - A GitHub Action, started by hand, uploads to npm's review queue, and a maintainer approves the version there. It uses trusted publishing instead of a stored token, except for the first version: [release.md](release.md).
-- Each version on npm gets the git tag `v<version>` and a GitHub release, created by the same Action after the approval.
+- Each version on npm gets the git tag `v<version>` and a GitHub release, created by the same Action right after the upload.
 
 ## Order of work
 
