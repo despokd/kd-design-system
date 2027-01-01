@@ -205,7 +205,7 @@ Code, comments, docs, stories, tests and default texts such as "Close" are Engli
 - Sections: Foundations, Primitives, Patterns, Recipes. The toolbar switches between dark and light with `addon-themes`, which sets `data-theme` as a website does.
 - Each story shows one state. The `a11y` add-on checks accessibility during development.
 - Svelte stories use `defineMeta` from `@storybook/svelte-vite`. The former add-on `addon-svelte-csf` breaks the build in version 11.
-- Published later as static pages, for example `kd.kdomaratius.de/svelte` and `/vue`.
+- Published as static pages at `components.kdomaratius.de`, with the Storybooks under `/svelte/` and `/vue/`. Each works on its own under its path. `.github/workflows/deploy.yml` builds and uploads them on every push to `main`; `npm run build:site` produces the same folder locally, in `dist/site`. The web server has to serve `index.html` for folders and must not fall back to the start page for unknown paths.
 
 ## e2e tests
 

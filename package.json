@@ -10,6 +10,7 @@
   },
   "scripts": {
     "build": "npm run build -w @despokd/kd-design-system && npm run build -w @despokd/kd-design-system-svelte -w @despokd/kd-design-system-vue",
+    "build:site": "npm run build:storybook && node scripts/build-site.mjs",
     "build:storybook": "npm run build:storybook --workspaces --if-present",
     "check": "npm run check --workspaces --if-present && tsc -p tsconfig.tools.json",
     "format": "prettier --write .",
