@@ -1,0 +1,22 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import Guide from "../../../stories/Button.mdx";
+import * as ButtonStories from "./Button.stories.svelte";
+
+<Meta of={ButtonStories} />
+
+<Guide stories={ButtonStories}>
+
+```svelte
+<script>
+  import { Button } from "@despokd/kd-design-system-svelte";
+</script>
+
+<Button onclick={send}>Send message</Button>
+
+<Button variant="secondary" href="/projects">
+  {#snippet leading()}01{/snippet}
+  View projects
+</Button>
+```
+
+</Guide>

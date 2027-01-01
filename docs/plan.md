@@ -200,6 +200,7 @@ Code, comments, docs, stories, tests and default texts such as "Close" are Engli
 
 - Storybook 11, one for Svelte and one for Vue, because a Storybook renders a single framework.
 - Titles, story names and example data are the same in both. The data lives in `stories/`, the story files in `packages/*/stories/`, outside `src/` so that they are not published. A script compares the story lists of both Storybooks and fails on differences.
+- Each component has a docs page made with `addon-docs`. The text lives once in `stories/<Component>.mdx`; each package adds its own usage code. "Show code" prints what a website writes, with the current controls.
 - Sections: Foundations, Primitives, Patterns, Recipes. The toolbar switches between dark and light.
 - Each story shows one state. The `a11y` add-on checks accessibility during development.
 - Svelte stories use `defineMeta` from `@storybook/svelte-vite`. The former add-on `addon-svelte-csf` breaks the build in version 11.

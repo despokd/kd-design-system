@@ -2,7 +2,7 @@ import type { StorybookConfig } from "@storybook/vue3-vite";
 
 const config: StorybookConfig = {
   framework: "@storybook/vue3-vite",
-  stories: ["../stories/**/*.stories.ts"],
+  stories: ["../stories/**/*.mdx", "../stories/**/*.stories.ts"],
   core: { disableTelemetry: true },
   addons: [
     "@storybook/addon-docs",

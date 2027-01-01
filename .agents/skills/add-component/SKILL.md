@@ -11,7 +11,8 @@ Read `docs/frontend.md` first, then the A11Y.md rules linked in `AGENTS.md` incl
 2. **Search for overlap.** Look for an existing component that covers the need with one more variant or slot, and extend it if so.
 3. **Core.** Write the prop types, the class builder and the CSS in `packages/core`: layout and states in `css/structure`, the look in `css/theme`. Put logic here as plain functions, with a unit test if it calculates something.
 4. **Svelte and Vue.** Write both templates from the same markup, and import the component's stylesheet in each. Done when the rendered HTML matches: same elements, classes and attributes.
-5. **Stories.** One story per state: every variant, disabled, error, empty, very long text. Put the data in `stories/` and use the same title and story names in both Storybooks.
+5. **Stories.** One story per state: every variant, disabled, error, empty, very long text. Put the data in `stories/` and use the same title and story names in both Storybooks. Give each story `storySource()`, so "Show code" prints what a website writes.
+   **Docs page.** Write `stories/<Component>.mdx` once: when to use the component and each variant, with its stories. A short `<Component>.mdx` in each package passes in the stories and the usage code. Button is the example.
 6. **Tests.** Follow the `write-e2e-test` skill.
 7. **Look at it.** Open the stories in both Storybooks, in dark and light, at 320px and at desktop width. Done when you have seen every story, not only the default one.
 8. **Verify.** Type checks, lint and the e2e tests of this component pass for `svelte` and `vue`. Update the component table in `docs/plan.md` if you added, renamed or moved one.

@@ -4,12 +4,12 @@ import {
   buttonStories as stories,
   type ButtonStory,
 } from "../../../stories/button.js";
+import { storySource } from "../../../stories/source.js";
 import Button from "../src/Button.vue";
 
 const meta = {
   title: "Primitives/Button",
   component: Button,
-  tags: ["autodocs"],
   argTypes: buttonArgTypes,
 } satisfies Meta<typeof Button>;
 
@@ -19,6 +19,7 @@ type Story = StoryObj<typeof meta>;
 
 const story = ({ args, label, leading }: ButtonStory): Story => ({
   args,
+  parameters: storySource("vue", "Button", { label, leading }),
   render: (args) => ({
     components: { Button },
     setup: () => ({ args, label, leading }),

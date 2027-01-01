@@ -1,20 +1,31 @@
 import type { ButtonProps } from "@despokd/kd-design-system";
+import type { StoryContent } from "./source.js";
 
-export interface ButtonStory {
+export interface ButtonStory extends StoryContent {
   args: ButtonProps;
-  label: string;
-  leading?: string;
 }
 
 export const buttonArgTypes = {
   variant: {
     control: "select",
     options: ["primary", "secondary", "quiet", "danger"],
+    table: { defaultValue: { summary: "primary" } },
   },
-  size: { control: "select", options: ["medium", "large"] },
-  type: { control: "select", options: ["button", "submit", "reset"] },
+  size: {
+    control: "select",
+    options: ["medium", "large"],
+    table: { defaultValue: { summary: "medium" } },
+  },
+  type: {
+    control: "select",
+    options: ["button", "submit", "reset"],
+    table: { defaultValue: { summary: "button" } },
+  },
   href: { control: "text" },
-  disabled: { control: "boolean" },
+  disabled: {
+    control: "boolean",
+    table: { defaultValue: { summary: "false" } },
+  },
 } as const;
 
 export const buttonStories = {

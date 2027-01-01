@@ -80,6 +80,6 @@ N/A, no time-based media and no motion.
 ## Assessment Notes
 
 - **Danger variant:** axe reports its label contrast as "needs review" because of the striped background. The stripes end 28px from the edge and the label starts at 44px, so the label sits on the plain surface; the computed pair is in section 4.
-- **Storybook itself** (sidebar, toolbar) is third-party software and was not assessed.
+- **Storybook itself** (sidebar, toolbar, table of props) is third-party software and was not assessed. On a 320px screen its table of props scrolls sideways.
 - **Disabled buttons** cannot receive focus. A site that needs to explain why an action is unavailable should show that text next to the button.
 - No exceptions and no decisions between equal alternatives were needed, so `EXCEPTIONS.md` and `A11Y-DECISIONS.md` do not exist yet.
