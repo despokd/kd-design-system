@@ -40,6 +40,8 @@ These follow from how one website or tool works today. Keep them while the reaso
 
 `npm run lint`, `check` and `test:parity` are fast. `npm run test:a11y` checks every story with Storybook's `addon-a11y`, in dark and light; it needs `npm run build` first. `npm run test:e2e` tests the built Storybooks: run `build` and `build:storybook` first.
 
+With a Storybook running, its MCP server (`addon-mcp`, see `README.md`) runs the tests of single stories, in dark only.
+
 Update `REPORT.md` when a component or its contrast changes.
 
 ## Where to look

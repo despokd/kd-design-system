@@ -202,6 +202,11 @@ Code, comments, docs, stories, tests and default texts such as "Close" are Engli
 - Storybook 11, one for Svelte and one for Vue, because a Storybook renders a single framework.
 - Titles, story names and example data are the same in both. The data lives in `stories/`, the story files in `packages/*/stories/`, outside `src/` so that they are not published. A script compares the story lists of both Storybooks and fails on differences.
 - Each component has a docs page made with `addon-docs`. The text lives once in `stories/<Component>.mdx`; each package adds its own usage code. "Show code" prints what a website writes, with the current controls.
+- `addon-mcp` lets coding agents list components, read props, preview stories and run story tests. It works for Svelte and Vue, with these limits:
+  - It needs the running dev server. The published static pages have no `/mcp`.
+  - Agents see the usage code of a docs page, but not the shared text from `stories/<Component>.mdx`.
+  - Story code is the internal helper code in Svelte and missing in Vue, because the stories are built from shared data.
+  - Tests started by an agent run in dark only. `npm run test:a11y` covers both themes.
 - Sections: Foundations, Primitives, Patterns, Recipes. The toolbar switches between dark and light with `addon-themes`, which sets `data-theme` as a website does.
 - Each story shows one state. The `a11y` add-on checks accessibility during development.
 - Svelte stories use `defineMeta` from `@storybook/svelte-vite`. The former add-on `addon-svelte-csf` breaks the build in version 11.
