@@ -3,7 +3,7 @@ export { default as Article } from "./Article.vue";
 export { default as Avatar } from "./Avatar.vue";
 export { default as Button } from "./Button.vue";
 export { default as Footer } from "./Footer.vue";
-export { default as Readout } from "./Readout.vue";
+export { default as Alert } from "./Alert.vue";
 export { default as LinkHub } from "./LinkHub.vue";
 export { default as Switch } from "./Switch.vue";
 export { default as Link } from "./Link.vue";

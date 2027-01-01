@@ -3,7 +3,7 @@ export { default as Article } from "./Article.svelte";
 export { default as Avatar } from "./Avatar.svelte";
 export { default as Button } from "./Button.svelte";
 export { default as Footer } from "./Footer.svelte";
-export { default as Readout } from "./Readout.svelte";
+export { default as Alert } from "./Alert.svelte";
 export { default as LinkHub } from "./LinkHub.svelte";
 export { default as Switch } from "./Switch.svelte";
 export { default as Link } from "./Link.svelte";

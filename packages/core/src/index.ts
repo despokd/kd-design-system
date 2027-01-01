@@ -5,7 +5,7 @@ export * from "./elements/article.js";
 export * from "./elements/avatar.js";
 export * from "./elements/button.js";
 export * from "./elements/footer.js";
-export * from "./elements/readout.js";
+export * from "./elements/alert.js";
 export * from "./elements/link.js";
 export * from "./elements/link-hub.js";
 export * from "./elements/switch.js";

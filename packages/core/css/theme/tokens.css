@@ -18,7 +18,6 @@
   --kd-inactive: light-dark(#ddd5c3, #2b1705);
   --kd-inverse: light-dark(#050505, #f6f3ec);
   --kd-inverse-border: light-dark(#3b3833, #d9d4c8);
-  --kd-frame: #2f6b1e;
   --kd-focus: light-dark(#14663a, #6fe39a);
 
   --kd-code-keyword: light-dark(#9c3f00, #ff9a3c);

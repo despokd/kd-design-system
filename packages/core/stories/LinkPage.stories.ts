@@ -31,8 +31,8 @@ export const Start: StoryObj = {
     <main id="main" tabindex="-1" class="link-page__start">
       <div class="link-page__intro">
         <kd-title level="1">Alex Example</kd-title>
-        <div class="link-page__readout">
-          <kd-readout label="Motto"><span slot="leading">★</span>Builds small things for the web.</kd-readout>
+        <div class="link-page__alert">
+          <kd-alert>Builds small things for the web.</kd-alert>
         </div>
       </div>
       <kd-link-hub links='${JSON.stringify(links)}'>

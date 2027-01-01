@@ -11,7 +11,7 @@
     Avatar,
     Footer,
     LinkHub,
-    Readout,
+    Alert,
     Switch,
     ThemeSwitch,
     Title,
@@ -44,10 +44,7 @@
     <main id="main" tabindex="-1" class="link-page__start">
       <div class="link-page__intro">
         <Title level={1}>Alex Example</Title>
-        <Readout label="Motto" class="link-page__readout">
-          {#snippet leading()}★{/snippet}
-          Builds small things for the web.
-        </Readout>
+        <Alert class="link-page__alert">Builds small things for the web.</Alert>
       </div>
       <LinkHub {links}>
         {#snippet media()}<Avatar src={person} alt="" size="fill" />{/snippet}

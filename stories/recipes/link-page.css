@@ -34,7 +34,8 @@
   padding-inline: var(--kd-link-hub-inset);
 }
 
-.link-page__readout {
+.link-page__alert {
+  flex: 1 1 24rem;
   max-width: 30rem;
 }
 

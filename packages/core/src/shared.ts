@@ -5,7 +5,7 @@ export type { ButtonProps, ButtonSize, ButtonVariant } from "./button.js";
 export * from "./footer.js";
 export * from "./link.js";
 export * from "./link-hub.js";
-export * from "./readout.js";
+export * from "./alert.js";
 export * from "./switch.js";
 export * from "./theme.js";
 export * from "./title.js";

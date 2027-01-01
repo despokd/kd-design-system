@@ -11,7 +11,7 @@ import {
   Avatar,
   Footer,
   LinkHub,
-  Readout,
+  Alert,
   Switch,
   ThemeSwitch,
   Title,
@@ -43,10 +43,9 @@ defineProps<{ text?: boolean }>();
     <main v-else id="main" tabindex="-1" class="link-page__start">
       <div class="link-page__intro">
         <Title :level="1">Alex Example</Title>
-        <Readout label="Motto" class="link-page__readout">
-          <template #leading>★</template>
+        <Alert class="link-page__alert">
           Builds small things for the web.
-        </Readout>
+        </Alert>
       </div>
       <LinkHub :links="links">
         <template #media><Avatar :src="person" alt="" size="fill" /></template>

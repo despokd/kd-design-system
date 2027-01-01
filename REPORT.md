@@ -4,9 +4,9 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
 
 ## Validation Context
 
-- **Feature/Epic:** AppHeader, Article, Avatar, Button, Footer, Link, LinkHub, Readout, Switch, ThemeSwitch and Title as web components, for Svelte and for Vue, and their stories, including the recipe LinkPage
+- **Feature/Epic:** Alert, AppHeader, Article, Avatar, Button, Footer, Link, LinkHub, Switch, ThemeSwitch and Title as web components, for Svelte and for Vue, and their stories, including the recipe LinkPage
 - **Test Date:** 01/01/2027
-- **Covers interface as of:** 1.1.0, which adds LinkHub, Readout and Switch to the components of 1.0.0, and the start page of components.kdomaratius.de
+- **Covers interface as of:** 1.1.0, which adds Alert, LinkHub and Switch to the components of 1.0.0, and the start page of components.kdomaratius.de
 - **Standard version:** 2.5.0
 - **Compliance Status:** ⚠️ CONDITIONAL (screen reader, voice control and independent verification are open)
 - **Verification Independence:** self-reported, by the coding agent that wrote the components
@@ -15,7 +15,7 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
 ## 1. Technical Verification
 
 - [x] **Axe-Core:** no findings of any severity, in all 45 stories of all three Storybooks, each in dark and light, through Storybook's `addon-a11y`. Includes `label-content-name-mismatch`. Command: `npm run test:a11y`. The start page had no findings either, in dark and light at 900px and in dark at 360px.
-- [x] **HTML Semantics:** Button is a `button`, or `a` when `href` is set. Switch is a `fieldset` with a `legend` and radio buttons, or with `variant="dropdown"` a `select` inside its `label`. ThemeSwitch is a Switch with three options. LinkHub is a `ul` of links; its lines, board and numbers are hidden from assistive technology, asserted in `e2e/link-hub.spec.ts`. Readout is made of `p`, and its sign is hidden. Link and the links of Footer are `a`, the latter in a `ul`. AppHeader is a `header`, Footer a `footer`, Title an `h1` to `h6`. ARIA is used in one place: `role="img"` with a name for an Avatar made of initials. Landmarks, lists and names are asserted in `e2e/link-page.spec.ts`.
+- [x] **HTML Semantics:** Button is a `button`, or `a` when `href` is set. Switch is a `fieldset` with a `legend` and radio buttons, or with `variant="dropdown"` a `select` inside its `label`. ThemeSwitch is a Switch with three options. LinkHub is a `ul` of links; its lines, board and numbers are hidden from assistive technology, asserted in `e2e/link-hub.spec.ts`. Alert is plain text, and with `announce` a `status`, or an `alert` for errors, asserted in `e2e/alert.spec.ts`; its Japanese word has an empty text alternative. Link and the links of Footer are `a`, the latter in a `ul`. AppHeader is a `header`, Footer a `footer`, Title an `h1` to `h6`. ARIA is used in one place: `role="img"` with a name for an Avatar made of initials. Landmarks, lists and names are asserted in `e2e/link-page.spec.ts`.
 - [x] **Heading Hierarchy:** the level of Title is a prop, independent of its size. LinkPage has one `h1` and skips no level.
 
 ## 2. Tab Order and Focus Management
@@ -33,7 +33,7 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
   - Scenarios to run (recipe LinkPage): headings, landmarks and the two lists are announced; "Source code" is announced with "opens in a new tab"; the portrait next to the name is silent; each link of LinkHub is announced with its label and address, without a number; the dropdowns in the header are announced as "Language, English" and "Theme, System" with their role, and the new choice is announced.
 - [~] **Voice Control:** names compared with visible labels by reading and by axe. Not tried with a voice control tool, because the agent has none; the maintainer has to run it.
 - [~] **Interactive states inventoried:** default, focus, disabled and link were **navigated** in tests; hover and pressed were **code-read** and their contrast computed. `guide-navigation` keyboard scenarios for LinkPage passed: `Tab` shows the skip link first, and after `Enter` the next `Tab` lands in the content; there is no menu and no route change to test. `guide-forms` does not apply, because no component is a form or field. `guide-buttons` keyboard scenarios passed: focus with a visible ring, Enter and Space run the action.
-- **Status Change:** the radio buttons and the `select` of Switch announce their own state. No live region is needed.
+- **Status Change:** the radio buttons and the `select` of Switch announce their own state. Alert becomes a live region with `announce`; a site has to add it to the page when the message appears, or change its text.
 - **Form Filling:** ThemeSwitch takes effect at once and moves neither focus nor page. Its label names it; `minimal` hides that label visually. Nothing can be filled in wrongly.
 
 ## 4. Visual Perception and Comprehension
@@ -69,7 +69,7 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
 
   ThemeSwitch uses the same pairs: an unselected option is "Secondary", its hover "Quiet hover", the selected option "Primary". One pair is new, its border next to the hover surface: 7.80:1 dark, 3.82:1 light, floor 3:1 ✅.
 
-  Switch is what ThemeSwitch is made of, so the pairs are the same; the chosen entry in the list of a dropdown is "Primary", the others "Secondary". LinkHub uses "Secondary" and "Muted text" for a link, and "Primary" for its number, a link in use and the board. Its lines only decorate, and the one in use is wider and in the colour of the "Primary border". Readout uses "Secondary" for its text and sign and body text for its label; its frame and lamps only decorate.
+  Switch is what ThemeSwitch is made of, so the pairs are the same; the chosen entry in the list of a dropdown is "Primary", the others "Secondary". LinkHub uses "Secondary" and "Muted text" for a link, and "Primary" for its number, a link in use and the board. Its lines only decorate, and the one in use is wider and in the colour of the "Primary border". Alert uses body text on the surface, or in its danger variant on the danger surface (17.23:1 dark, 15.65:1 light, floor 4.5:1 ✅). Its Japanese word only decorates.
 
   The minimal Switch uses "Muted text" for its options, "Secondary" for the selected one and "Quiet hover"; the links of the minimal Footer use "Muted text".
 
@@ -85,7 +85,7 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
   | Code in Article, light | #050505 | #e2dccb | 14.88:1 | 4.5:1 | ✅ |
 
 - [x] **Redundancy:** links are underlined, not only coloured. the selected option of ThemeSwitch also has a filled square where the others have an outline; seen in emulated forced colors. Every Switch has these squares, also in the list of a dropdown. What LinkHub shows on its board is the label of the link itself, so nothing is missing without a pointer or on a narrow screen. The danger variant adds stripes, and its label names the action. The disabled state adds a dashed border.
-- [~] **Scale / Zoom:** no sideways scrolling at 320 CSS px for the long label, a long title, ThemeSwitch, Switch, Readout, LinkHub and both pages of LinkPage, asserted in the e2e tests. Text resized to 200% without page zoom was not tried; sizes use `rem` and `min-height`.
+- [~] **Scale / Zoom:** no sideways scrolling at 320 CSS px for the long label, a long title, ThemeSwitch, Switch, Alert, LinkHub and both pages of LinkPage, asserted in the e2e tests. Text resized to 200% without page zoom was not tried; sizes use `rem` and `min-height`.
 
 ## 5. Time-Based Media and Motion
 
@@ -102,7 +102,7 @@ N/A, no time-based media and no motion.
 - **Storybook itself** (sidebar, toolbar, table of props) is third-party software and was not assessed. On a 320px screen its table of props scrolls sideways.
 - **Forced colors:** the arrow of a link that opens a new tab has its own rule. The emulation in headless Chromium did not replace the colours of the new components, so they still need a look on Windows with a contrast theme.
 - **List of a dropdown:** Chromium draws it with the CSS of KD, other browsers show the list of the system. Only Chromium was tested.
-- **Tilt of Readout:** the text is turned by two degrees and stays real text. At 320px it wraps like any other.
+- **Japanese words of Alert** need a font of the system. Where none exists, boxes may appear; the message stays complete.
 - **Alternative text:** `alt` of Avatar is a required prop in Svelte and Vue. The web component cannot enforce it and treats a missing one as decorative.
 - **Disabled buttons** cannot receive focus. A site that needs to explain why an action is unavailable should show that text next to the button.
 - No exceptions and no decisions between equal alternatives were needed, so `EXCEPTIONS.md` and `A11Y-DECISIONS.md` do not exist yet.
