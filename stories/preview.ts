@@ -1,6 +1,9 @@
+import { withThemeByDataAttribute } from "@storybook/addon-themes";
 import "@despokd/kd-design-system/base.css";
 import "@despokd/kd-design-system/fonts.css";
 import "./preview.css";
+
+document.body.classList.add("kd");
 
 /** Preview settings shared by both Storybooks. */
 export const preview = {
@@ -18,27 +21,13 @@ export const preview = {
       },
     },
   },
-  globalTypes: {
-    theme: {
-      description: "Dark or light",
-      toolbar: {
-        title: "Theme",
-        icon: "contrast" as const,
-        items: [
-          { value: "dark", title: "Dark" },
-          { value: "light", title: "Light" },
-        ],
-        dynamicTitle: true,
-      },
-    },
-  },
   // The accessibility tests run every story once per theme
   initialGlobals: { theme: import.meta.env.STORYBOOK_THEME ?? "dark" },
-  loaders: [
-    ({ globals }: { globals: Record<string, unknown> }) => {
-      document.documentElement.dataset.theme = String(globals.theme);
-      document.body.classList.add("kd");
-      return {};
-    },
+  decorators: [
+    withThemeByDataAttribute({
+      themes: { dark: "dark", light: "light" },
+      defaultTheme: "dark",
+      attributeName: "data-theme",
+    }),
   ],
 };
