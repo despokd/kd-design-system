@@ -15,6 +15,7 @@
 
 .link-page__profile {
   display: grid;
+  align-content: start;
   gap: var(--kd-space-3);
   justify-items: center;
   max-width: 48rem;

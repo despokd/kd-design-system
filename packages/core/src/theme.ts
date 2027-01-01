@@ -8,7 +8,12 @@ export interface ThemeSwitchProps {
   label?: string;
   /** Names of the three options, for translation. */
   labels?: Record<Theme, string>;
+  /** Shows icons only, for narrow places such as a minimal AppHeader. The names stay for screen readers and as tooltips. */
+  minimal?: boolean;
 }
+
+export const themeSwitchClass = ({ minimal }: { minimal?: boolean }): string =>
+  minimal ? "kd-theme-switch kd-theme-switch--minimal" : "kd-theme-switch";
 
 export const themeLabels: Record<Theme, string> = {
   system: "System",

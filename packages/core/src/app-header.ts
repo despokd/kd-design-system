@@ -5,10 +5,16 @@ export interface AppHeaderProps {
   skipLabel?: string;
   /** The main content: `<main id="main" tabindex="-1">`. */
   skipHref?: string;
+  /** One small centred line, for a site with few pages. Use `minimal` on the ThemeSwitch inside as well. */
+  minimal?: boolean;
 }
 
 export const appHeaderDefaults: Required<AppHeaderProps> = {
   homeHref: "/",
   skipLabel: "Skip to content",
   skipHref: "#main",
+  minimal: false,
 };
+
+export const appHeaderClass = ({ minimal }: { minimal?: boolean }): string =>
+  minimal ? "kd-app-header kd-app-header--minimal" : "kd-app-header";

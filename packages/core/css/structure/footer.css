@@ -21,3 +21,13 @@ kd-footer {
   /* With `none`, Safari would no longer announce a list */
   list-style: "";
 }
+
+.kd-footer--minimal {
+  justify-content: center;
+  padding-block: var(--kd-space-1);
+  font-size: 1rem;
+}
+
+.kd-footer--minimal .kd-footer__links {
+  justify-content: center;
+}

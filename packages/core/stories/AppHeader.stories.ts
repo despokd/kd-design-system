@@ -23,3 +23,10 @@ export const WithActions: Story = {
     "actions-slot": "<kd-theme-switch></kd-theme-switch>",
   },
 };
+export const Minimal: Story = {
+  args: {
+    minimal: true,
+    "default-slot": "Example",
+    "actions-slot": "<kd-theme-switch minimal></kd-theme-switch>",
+  },
+};

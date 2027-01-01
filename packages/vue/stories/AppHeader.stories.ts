@@ -17,3 +17,10 @@ export const Default: Story = { args: { default: "Example" } };
 export const WithActions: Story = {
   args: { default: "Example", actions: () => h(ThemeSwitch) },
 };
+export const Minimal: Story = {
+  args: {
+    minimal: true,
+    default: "Example",
+    actions: () => h(ThemeSwitch, { minimal: true }),
+  },
+};

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import "@despokd/kd-design-system/css/app-header.css";
 import {
+  appHeaderClass,
   appHeaderDefaults,
   type AppHeaderProps,
 } from "@despokd/kd-design-system/shared";
@@ -20,7 +21,7 @@ defineSlots<{
 </script>
 
 <template>
-  <header class="kd-app-header">
+  <header :class="appHeaderClass($props)">
     <a class="kd-app-header__skip" :href="skipHref">{{ skipLabel }}</a>
     <a class="kd-app-header__home" :href="homeHref"><slot /></a>
     <div v-if="$slots.actions" class="kd-app-header__actions">

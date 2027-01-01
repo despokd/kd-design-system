@@ -1,6 +1,9 @@
 <script lang="ts">
   import "@despokd/kd-design-system/css/footer.css";
-  import type { FooterProps } from "@despokd/kd-design-system/shared";
+  import {
+    footerClass,
+    type FooterProps,
+  } from "@despokd/kd-design-system/shared";
   import type { Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
   import Link from "./Link.svelte";
@@ -14,13 +17,14 @@
   let {
     links = [],
     newTabLabel,
+    minimal = false,
     class: className,
     children,
     ...rest
   }: Props = $props();
 </script>
 
-<footer {...rest} class={["kd-footer", className]}>
+<footer {...rest} class={[footerClass({ minimal }), className]}>
   {@render children?.()}
   {#if links.length}
     <ul class="kd-footer__links">

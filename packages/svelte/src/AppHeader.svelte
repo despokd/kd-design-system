@@ -1,6 +1,7 @@
 <script lang="ts">
   import "@despokd/kd-design-system/css/app-header.css";
   import {
+    appHeaderClass,
     appHeaderDefaults,
     type AppHeaderProps,
   } from "@despokd/kd-design-system/shared";
@@ -19,6 +20,7 @@
     homeHref = appHeaderDefaults.homeHref,
     skipLabel = appHeaderDefaults.skipLabel,
     skipHref = appHeaderDefaults.skipHref,
+    minimal = false,
     class: className,
     children,
     actions,
@@ -26,7 +28,7 @@
   }: Props = $props();
 </script>
 
-<header {...rest} class={["kd-app-header", className]}>
+<header {...rest} class={[appHeaderClass({ minimal }), className]}>
   <a class="kd-app-header__skip" href={skipHref}>{skipLabel}</a>
   <a class="kd-app-header__home" href={homeHref}>{@render children?.()}</a>
   {#if actions}

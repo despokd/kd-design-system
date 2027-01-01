@@ -287,7 +287,7 @@ Each step is one pull request or several small ones. A component is done only wh
 1. **Scaffold and Button (done):** workspaces, TypeScript, lint, CI, tokens and fonts from the artifact, Storybooks. From here on the repository is the source, and the artifact only follows.
 2. **Web components (done):** the default package, with Button and ThemeSwitch.
 3. **ThemeSwitch:** the component is done. Open from the [plan](theme-switch.md): the first npm version and linky. Independent of the slice, either can come first.
-4. **linky (components done):** AppHeader, Article, Avatar, Footer, Link, Title, a full-width Button and the recipe LinkPage. Open: the integration into the website, after the first npm version.
+4. **linky (components done):** AppHeader, Article, Avatar, Footer, Link, Title, a full-width Button and the recipe LinkPage. AppHeader, Footer and ThemeSwitch have a `minimal` variant that follows the small header and footer linky has today. Open: the integration into the website, after the first npm version.
 5. **Vertical slice:** Modal, Media, Tile and the recipe LinkCard, with every kind of test from the table and the throwaway theme. After this it is clear whether the structure holds.
 6. **kdomaratius.de:** all components that homepage draft D needs. `1.0.0-alpha` on npm, then integration into the website.
 7. **gather-games:** SearchResults, EmbedFrame and its remaining parts.

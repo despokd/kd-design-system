@@ -5,6 +5,7 @@ import {
   setTheme,
   themeLabels,
   themes,
+  themeSwitchClass,
   type Theme,
   type ThemeSwitchProps,
 } from "@despokd/kd-design-system/shared";
@@ -24,13 +25,14 @@ onBeforeUnmount(() => stop());
 </script>
 
 <template>
-  <fieldset class="kd-theme-switch">
+  <fieldset :class="themeSwitchClass($props)">
     <legend class="kd-theme-switch__label">{{ label }}</legend>
     <div class="kd-theme-switch__options">
       <label
         v-for="option in themes"
         :key="option"
         class="kd-theme-switch__option"
+        :title="minimal ? labels[option] : undefined"
       >
         <input
           type="radio"
@@ -39,7 +41,7 @@ onBeforeUnmount(() => stop());
           :checked="theme === option"
           @change="setTheme(option)"
         />
-        {{ labels[option] }}
+        <span class="kd-theme-switch__text">{{ labels[option] }}</span>
       </label>
     </div>
   </fieldset>

@@ -18,9 +18,9 @@ defineProps<{ text?: boolean }>();
 
 <template>
   <div class="link-page">
-    <AppHeader home-href="#">
+    <AppHeader home-href="#" minimal>
       Example
-      <template #actions><ThemeSwitch /></template>
+      <template #actions><ThemeSwitch minimal /></template>
     </AppHeader>
     <main v-if="text" id="main" tabindex="-1" class="link-page__text">
       <Title :level="1">Imprint</Title>
@@ -40,6 +40,6 @@ defineProps<{ text?: boolean }>();
         </li>
       </ul>
     </main>
-    <Footer :links="footerLinks" />
+    <Footer :links="footerLinks" minimal />
   </div>
 </template>

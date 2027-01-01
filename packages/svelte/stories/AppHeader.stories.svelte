@@ -20,3 +20,12 @@
     </AppHeader>
   {/snippet}
 </Story>
+
+<Story name="Minimal" args={{ minimal: true }}>
+  {#snippet template(args)}
+    <AppHeader {...args}>
+      Example
+      {#snippet actions()}<ThemeSwitch minimal />{/snippet}
+    </AppHeader>
+  {/snippet}
+</Story>

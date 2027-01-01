@@ -18,3 +18,4 @@ export const Default: Story = { args: { links: footerLinks } };
 export const WithText: Story = {
   args: { links: footerLinks, "default-slot": "Made by Alex Example" },
 };
+export const Minimal: Story = { args: { links: footerLinks, minimal: true } };

@@ -1,5 +1,5 @@
 import "@despokd/kd-design-system/css/footer.css";
-import type { FooterProps } from "../footer.js";
+import { footerClass, type FooterProps } from "../footer.js";
 import { newTabLabel } from "../link.js";
 import { define, h } from "./define.js";
 import { link } from "./link.js";
@@ -7,11 +7,11 @@ import { link } from "./link.js";
 /** @slot default Short text in front of the links. */
 export const FooterElement = define<Required<FooterProps>>(
   "kd-footer",
-  { links: [], newTabLabel },
-  ({ links, newTabLabel }, slot) =>
+  { links: [], newTabLabel, minimal: false },
+  ({ links, newTabLabel, minimal }, slot) =>
     h(
       "footer",
-      { class: "kd-footer" },
+      { class: footerClass({ minimal }) },
       ...slot(),
       links.length > 0 &&
         h(

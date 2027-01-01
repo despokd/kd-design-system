@@ -15,3 +15,5 @@
 <Story name="With Text" args={{ links: footerLinks }}>
   Made by Alex Example
 </Story>
+
+<Story name="Minimal" args={{ links: footerLinks, minimal: true }} />

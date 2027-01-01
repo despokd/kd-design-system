@@ -57,3 +57,19 @@ kd-theme-switch {
     display: none;
   }
 }
+
+.kd-theme-switch--minimal .kd-theme-switch__option {
+  justify-content: center;
+  width: var(--kd-control);
+  padding: 0;
+}
+
+/* Only for screen readers */
+.kd-theme-switch--minimal :is(.kd-theme-switch__label, .kd-theme-switch__text) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

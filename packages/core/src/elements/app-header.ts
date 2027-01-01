@@ -1,5 +1,9 @@
 import "@despokd/kd-design-system/css/app-header.css";
-import { appHeaderDefaults, type AppHeaderProps } from "../app-header.js";
+import {
+  appHeaderClass,
+  appHeaderDefaults,
+  type AppHeaderProps,
+} from "../app-header.js";
 import { define, h } from "./define.js";
 
 /**
@@ -9,11 +13,11 @@ import { define, h } from "./define.js";
 export const AppHeaderElement = define<Required<AppHeaderProps>>(
   "kd-app-header",
   appHeaderDefaults,
-  ({ homeHref, skipLabel, skipHref }, slot) => {
+  ({ homeHref, skipLabel, skipHref, minimal }, slot) => {
     const actions = slot("actions");
     return h(
       "header",
-      { class: "kd-app-header" },
+      { class: appHeaderClass({ minimal }) },
       h("a", { class: "kd-app-header__skip", href: skipHref }, skipLabel),
       h("a", { class: "kd-app-header__home", href: homeHref }, ...slot()),
       actions.length > 0 &&

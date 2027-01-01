@@ -17,9 +17,9 @@
 </script>
 
 <div class="link-page">
-  <AppHeader homeHref="#">
+  <AppHeader homeHref="#" minimal>
     Example
-    {#snippet actions()}<ThemeSwitch />{/snippet}
+    {#snippet actions()}<ThemeSwitch minimal />{/snippet}
   </AppHeader>
   {#if text}
     <main id="main" tabindex="-1" class="link-page__text">
@@ -44,5 +44,5 @@
       </ul>
     </main>
   {/if}
-  <Footer links={footerLinks} />
+  <Footer links={footerLinks} minimal />
 </div>

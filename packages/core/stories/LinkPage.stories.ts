@@ -13,12 +13,12 @@ export default meta;
 
 const page = (main: string) => `
   <div class="link-page">
-    <kd-app-header home-href="#">
+    <kd-app-header home-href="#" minimal>
       Example
-      <kd-theme-switch slot="actions"></kd-theme-switch>
+      <kd-theme-switch minimal slot="actions"></kd-theme-switch>
     </kd-app-header>
     ${main}
-    <kd-footer links='${JSON.stringify(footerLinks)}'></kd-footer>
+    <kd-footer minimal links='${JSON.stringify(footerLinks)}'></kd-footer>
   </div>`;
 
 export const Start: StoryObj = {

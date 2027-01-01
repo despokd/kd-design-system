@@ -48,3 +48,8 @@ kd-app-header {
   outline: 3px solid var(--kd-focus);
   outline-offset: 3px;
 }
+
+.kd-app-header--minimal {
+  justify-content: center;
+  gap: 0 var(--kd-space-1);
+}

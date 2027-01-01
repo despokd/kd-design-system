@@ -11,6 +11,8 @@
 
 <Story name="Default" />
 
+<Story name="Minimal" args={{ minimal: true }} />
+
 <Story
   name="Translated"
   args={{
