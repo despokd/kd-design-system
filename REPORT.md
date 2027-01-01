@@ -4,9 +4,9 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
 
 ## Validation Context
 
-- **Feature/Epic:** Button for Svelte and Vue, and its stories
+- **Feature/Epic:** Button and ThemeSwitch for Svelte and Vue, and their stories
 - **Test Date:** 01/01/2027
-- **Covers interface as of:** 1.0.0-alpha.0, first implementation of Button
+- **Covers interface as of:** 1.0.0-alpha.0, first implementation of Button and ThemeSwitch
 - **Standard version:** 2.5.0
 - **Compliance Status:** ⚠️ CONDITIONAL (screen reader, voice control and independent verification are open)
 - **Verification Independence:** self-reported, by the coding agent that wrote the component
@@ -14,14 +14,14 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
 
 ## 1. Technical Verification
 
-- [x] **Axe-Core:** no findings of any severity, in all 9 stories of both Storybooks, each in dark and light, through Storybook's `addon-a11y`. Includes `label-content-name-mismatch`. Command: `npm run test:a11y`.
-- [x] **HTML Semantics:** `button`, or `a` when `href` is set. No ARIA roles.
-- **Heading Hierarchy:** N/A, Button renders no heading.
+- [x] **Axe-Core:** no findings of any severity, in all 11 stories of both Storybooks, each in dark and light, through Storybook's `addon-a11y`. Includes `label-content-name-mismatch`. Command: `npm run test:a11y`.
+- [x] **HTML Semantics:** Button is a `button`, or `a` when `href` is set. ThemeSwitch is a `fieldset` with a `legend` and three radio buttons. No ARIA roles.
+- **Heading Hierarchy:** N/A, no component renders a heading.
 
 ## 2. Tab Order and Focus Management
 
-- [x] **Focus Indicator:** 3px outline with 3px offset, asserted in `e2e/button.spec.ts`. Its contrast is in section 4.
-- [x] **Logical Navigation:** DOM order equals visual order, no `tabindex`. `Tab` reaches the button and skips a disabled one, asserted in `e2e/button.spec.ts`.
+- [x] **Focus Indicator:** 3px outline with 3px offset, asserted in the e2e tests of both components. Its contrast is in section 4.
+- [x] **Logical Navigation:** DOM order equals visual order, no `tabindex`. `Tab` reaches the button and skips a disabled one. ThemeSwitch is one tab stop that starts at the selected option, and arrow keys move within it. Both asserted in the e2e tests.
 - **Captured Focus:** N/A, no overlay.
 
 ## 3. Behavior and Task Return
@@ -29,10 +29,11 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
 - [ ] **Screen Reader Test:** not verified, because the agent has no screen reader. The maintainer has to run it before the first npm release.
   - Pair(s) used: none yet
   - Scenarios to run (`guide-buttons`, `guide-links`): each button is announced with its name and "button", the story "As Link" with its name and "link"; double-tap runs the action on a phone.
+  - Scenarios to run (`guide-form-controls`): ThemeSwitch is announced as the group "Theme" with "Dark, radio button, selected, 2 of 3"; arrow keys and double-tap change the theme, and the new option is announced.
 - [~] **Voice Control:** names compared with visible labels by reading and by axe. Not tried with a voice control tool, because the agent has none; the maintainer has to run it.
 - [~] **Interactive states inventoried:** default, focus, disabled and link were **navigated** in tests; hover and pressed were **code-read** and their contrast computed. `guide-buttons` keyboard scenarios passed: focus with a visible ring, Enter and Space run the action.
-- **Status Change:** N/A, Button announces nothing itself.
-- **Form Filling:** N/A, no fields.
+- **Status Change:** the radio buttons of ThemeSwitch announce their own state. No live region is needed.
+- **Form Filling:** ThemeSwitch takes effect at once and moves neither focus nor page. Its visible legend names the group. Nothing can be filled in wrongly.
 
 ## 4. Visual Perception and Comprehension
 
@@ -65,8 +66,10 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
   | Primary and secondary border, light | #b84a00 | #f6f3ec | 4.72:1 | 3:1 | ✅ |
   | Focus ring, light | #14663a | #f6f3ec | 6.33:1 | 3:1 | ✅ |
 
-- [x] **Redundancy:** the danger variant adds stripes, and its label names the action. The disabled state adds a dashed border.
-- [~] **Scale / Zoom:** no sideways scrolling at 320 CSS px for the long label, asserted in the e2e tests. Text resized to 200% without page zoom was not tried; sizes use `rem` and `min-height`.
+  ThemeSwitch uses the same pairs: an unselected option is "Secondary", its hover "Quiet hover", the selected option "Primary". One pair is new, its border next to the hover surface: 7.80:1 dark, 3.82:1 light, floor 3:1 ✅.
+
+- [x] **Redundancy:** the selected option of ThemeSwitch also has a filled square where the others have an outline; seen in emulated forced colors. The danger variant adds stripes, and its label names the action. The disabled state adds a dashed border.
+- [~] **Scale / Zoom:** no sideways scrolling at 320 CSS px for the long label and for ThemeSwitch, asserted in the e2e tests. Text resized to 200% without page zoom was not tried; sizes use `rem` and `min-height`.
 
 ## 5. Time-Based Media and Motion
 

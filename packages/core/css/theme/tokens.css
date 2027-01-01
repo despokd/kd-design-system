@@ -46,3 +46,10 @@
 [data-theme="dark"] {
   color-scheme: dark;
 }
+
+@media print {
+  :root,
+  [data-theme] {
+    color-scheme: light;
+  }
+}

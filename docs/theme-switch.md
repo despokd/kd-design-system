@@ -1,6 +1,6 @@
 # Plan: theme switch for all websites
 
-**Status:** agreed, including one choice per website. Nothing is built yet.
+**Status:** agreed, including one choice per website. `theme.ts`, `theme-init.js` and `ThemeSwitch` are built. No website uses them yet.
 
 Every website gets the same switch with three choices: **System**, **Dark**, **Light**. System is the default and follows the device. The switch is a package component, because all websites need it.
 
@@ -9,9 +9,9 @@ Every website gets the same switch with three choices: **System**, **Dark**, **L
 | Part | Package | Job |
 | --- | --- | --- |
 | `css/theme/tokens.css` | core | done: `light-dark()` colours, `data-theme` on `html` forces one theme |
-| `theme.ts` | core | `getTheme()`, `setTheme()`, `onThemeChange()` |
-| `theme-init.js` | core | tiny classic script for the `head`, sets the stored theme before the first paint |
-| `ThemeSwitch` | svelte, vue | the visible control |
+| `theme.ts` | core | done: `getTheme()`, `setTheme()`, `onThemeChange()` |
+| `theme-init.js` | core | done: tiny classic script for the `head`, sets the stored theme before the first paint |
+| `ThemeSwitch` | svelte, vue | done: the visible control |
 
 ## Behaviour
 
@@ -19,7 +19,7 @@ Every website gets the same switch with three choices: **System**, **Dark**, **L
 - **Storage:** `localStorage`, key `kd-theme`, only for Dark and Light. Choosing System deletes the key. If storage is blocked or holds an unknown value, the page uses System and the switch still works until the page is closed.
 - **Several tabs:** a `storage` listener keeps open tabs of one website in step.
 - **No flash:** prerendered HTML cannot know the choice. `theme-init.js` runs in the `head` before the stylesheets, inline or as a blocking file. Both known Content-Security-Policies allow either.
-- **Browser bar:** `setTheme()` also updates `<meta name="theme-color">`, which otherwise only follows the device.
+- **Browser bar:** a site has two `<meta name="theme-color">` tags, one with `media="(prefers-color-scheme: light)"` and one for dark. `setTheme()` switches between them. A single tag without `media` is left alone.
 - **Printing** is always light.
 - **Other libraries:** `onThemeChange()` reports the choice and the resulting theme, so a site can pass it on to Carbon or Vuetify while it still uses them.
 
@@ -73,7 +73,7 @@ Websites with a privacy page mention the stored setting there.
 
 ## Steps
 
-1. `theme.ts`, `theme-init.js` and `ThemeSwitch` with stories, docs page and tests. One pull request in this repository.
+1. Done: `theme.ts`, `theme-init.js` and `ThemeSwitch` with stories, docs page and tests.
 2. First version on npm.
 3. linky first: it already has a switch, so the exchange is small and shows whether the plan holds.
 4. kdomaratius.de, gather-games and contact-reader, one pull request each. They need only the switch and the bridge, not the full move to KD.

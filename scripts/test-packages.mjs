@@ -44,7 +44,7 @@ const sites = {
       `<script>import { Button } from "@despokd/kd-design-system-svelte";</script><Button>Send</Button>`,
     ],
     main: `import { mount } from "svelte"; import App from "./App.svelte"; mount(App, { target: document.body });`,
-    server: `import { render } from "svelte/server"; import App from "./App.svelte"; export const html = render(App).body;`,
+    server: `import { render } from "svelte/server"; import { ThemeSwitch } from "@despokd/kd-design-system-svelte"; import App from "./App.svelte"; export const html = render(App).body + render(ThemeSwitch).body;`,
   },
   vue: {
     plugin: "@vitejs/plugin-vue",
@@ -54,7 +54,7 @@ const sites = {
       `<script setup>import { Button } from "@despokd/kd-design-system-vue";</script><template><Button>Send</Button></template>`,
     ],
     main: `import { createApp } from "vue"; import App from "./App.vue"; createApp(App).mount(document.body);`,
-    server: `import { createSSRApp } from "vue"; import { renderToString } from "vue/server-renderer"; import App from "./App.vue"; export const html = await renderToString(createSSRApp(App));`,
+    server: `import { createSSRApp } from "vue"; import { renderToString } from "vue/server-renderer"; import { ThemeSwitch } from "@despokd/kd-design-system-vue"; import App from "./App.vue"; export const html = await renderToString(createSSRApp(App)) + await renderToString(createSSRApp(ThemeSwitch));`,
   },
 };
 
@@ -107,6 +107,10 @@ try {
       css.includes(".kd-button"),
       `${name}: the site's CSS holds the button`,
     );
+    expect(
+      !css.includes(".kd-theme-switch"),
+      `${name}: and no CSS of components it does not use`,
+    );
     const html = execFileSync(
       process.execPath,
       [
@@ -119,6 +123,10 @@ try {
     expect(
       /<button[^>]*class="kd-button kd-button--primary"/.test(html),
       `${name}: prerenders without a browser`,
+    );
+    expect(
+      /<input[^>]*value="system"[^>]*checked/.test(html),
+      `${name}: prerenders the theme switch with System selected`,
     );
   }
 } finally {

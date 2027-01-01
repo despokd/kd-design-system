@@ -1,0 +1,36 @@
+.kd-theme-switch {
+  color: var(--kd-text);
+}
+
+.kd-theme-switch__option {
+  border: 2px solid var(--kd-accent);
+  color: var(--kd-accent-text);
+}
+
+.kd-theme-switch__option + .kd-theme-switch__option {
+  margin-inline-start: -2px;
+}
+
+/* A lamp: an outline, or filled by its border, which forced colors keep.
+   In px, because rounded borders would leave a hole in the middle */
+.kd-theme-switch__option::before {
+  content: "";
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border: 2px solid;
+}
+
+.kd-theme-switch__option:has(:checked)::before {
+  border-width: 6px;
+}
+
+.kd-theme-switch__option:hover {
+  background: var(--kd-surface-2);
+  color: var(--kd-text);
+}
+
+.kd-theme-switch__option:has(:checked) {
+  background: var(--kd-accent);
+  color: var(--kd-on-accent);
+}
