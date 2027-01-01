@@ -1,6 +1,6 @@
 # Plan: theme switch for all websites
 
-**Status:** planned, nothing is built yet.
+**Status:** agreed, including one choice per website. Nothing is built yet.
 
 Every website gets the same switch with three choices: **System**, **Dark**, **Light**. System is the default and follows the device. The switch is a package component, because all websites need it.
 
@@ -35,7 +35,7 @@ Every website gets the same switch with three choices: **System**, **Dark**, **L
 - The selected option differs by more than colour, and stays visible in forced-colors mode. Each option is at least 44px high.
 - It renders with System selected on the server and reads the stored choice on mount. It is hidden where scripting is off: `@media (scripting: none)`.
 - `label` and `labels` are props with English defaults, like all texts.
-- Place it where every page has it: in the footer, or in the navigation if there is room.
+- Place it where every page has it: in the footer, the navigation, or a floating bar.
 
 ## Websites
 
@@ -45,7 +45,17 @@ Every website gets the same switch with three choices: **System**, **Dark**, **L
 | gather-games | Carbon with `theme="system"`, no switch | Same bridge. Embedded games keep their own colours. |
 | linky | Flowbite button for dark and light, stored as `THEME_PREFERENCE_KEY`. There is no way back to the device setting. | Replace the button. Take over a stored choice once, then delete the old key. Point Tailwind's `dark` variant at `data-theme` and at the device setting for System. |
 | contact-reader | Vuetify with `defaultTheme: "system"`, no switch | Pass the choice to Vuetify's theme until it is replaced. |
-| tequilian.de | Only imprint and privacy follow the device. The start page and the design pages have one fixed look each. | **Does not fit everywhere.** Offer the switch on imprint and privacy only, and change `base.scss` from `prefers-color-scheme` to tokens. The start page would need a light version first. |
+| tequilian.de | The floating bar has fixed dark colours on every page. Imprint and privacy follow the device. The start page and the archived designs have one fixed look each. | The switch goes into the floating bar, next to the languages. Details below. |
+
+Websites that are not on KD yet load only `base.css` and the switch. `base.css` sets variables and styles nothing outside `.kd`. To match its own colours, a site overrides the `--kd-*` variables on the element around the switch.
+
+### tequilian.de
+
+- The bar appears on every page, so the switch does too. The bar itself gets a light version and changes with the choice. Without that, pressing the switch on a page with a fixed look would show no effect.
+- Imprint and privacy change completely. `base.scss` moves from `prefers-color-scheme` to `light-dark()`.
+- The archived designs under `/design/` are rebuilt from old screenshots and keep their look.
+- The start page is dark only. Whether it gets a light version is an open design question; the switch does not wait for it.
+- The bar becomes one row taller on phones, so `--bar-space` grows with it.
 
 Code that asks `prefers-color-scheme` ignores the switch. Each integration therefore searches for it in CSS, scripts and `<picture>`.
 
@@ -67,4 +77,4 @@ Websites with a privacy page mention the stored setting there.
 2. First version on npm.
 3. linky first: it already has a switch, so the exchange is small and shows whether the plan holds.
 4. kdomaratius.de, gather-games and contact-reader, one pull request each. They need only the switch and the bridge, not the full move to KD.
-5. tequilian.de, imprint and privacy.
+5. tequilian.de: floating bar, imprint and privacy.
