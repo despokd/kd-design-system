@@ -11,7 +11,11 @@
 
 <Story name="Default" />
 
+<Story name="Dropdown" args={{ variant: "dropdown" }} />
+
 <Story name="Minimal" args={{ minimal: true }} />
+
+<Story name="Minimal Dropdown" args={{ variant: "dropdown", minimal: true }} />
 
 <Story
   name="Translated"

@@ -5,7 +5,7 @@ export interface AppHeaderProps {
   skipLabel?: string;
   /** The main content: `<main id="main" tabindex="-1">`. */
   skipHref?: string;
-  /** One small centred line, for a site with few pages. Use `minimal` on the ThemeSwitch inside as well. */
+  /** One small centred line, for a site with few pages. A ThemeSwitch inside fits with `variant="dropdown"` and `minimal`. */
   minimal?: boolean;
 }
 

@@ -1,18 +1,19 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
-import Lead from "../src/Lead.vue";
+import Readout from "../src/Readout.vue";
 
 const meta = {
-  title: "Primitives/Lead",
-  component: Lead,
+  title: "Primitives/Readout",
+  component: Readout,
   tags: ["autodocs"],
-  args: { default: "Builds small things for the web." },
-} satisfies Meta<typeof Lead>;
+  args: { label: "Motto", default: "Builds small things for the web." },
+} satisfies Meta<typeof Readout>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+export const WithoutLabel: Story = { args: { label: undefined } };
 export const WithLeading: Story = { args: { leading: "★" } };
 export const LongText: Story = {
   args: {

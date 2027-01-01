@@ -54,30 +54,34 @@ test("options are 44px high and fit a 320px screen", async ({ page }) => {
   await expectNoSidewaysScroll(page);
 });
 
-test("minimal: icons keep their names, size and keyboard", async ({ page }) => {
-  await openStory(page, "patterns-themeswitch--minimal");
-  await expect(page.getByRole("group", { name: "Theme" })).toBeVisible();
-  for (const name of ["System", "Dark", "Light"]) {
-    await expect(option(page, name)).toBeVisible();
-    await expect(page.getByTitle(name)).toBeVisible();
-    const box = await page.getByTitle(name).boundingBox();
-    expect(box?.width).toBeGreaterThanOrEqual(44);
-    expect(box?.height).toBeGreaterThanOrEqual(44);
-  }
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("ArrowRight");
-  await expect(option(page, "Light")).toBeFocused();
+test("dropdown: applies, stores and follows the choice", async ({
+  page,
+  context,
+}) => {
+  const dropdown = "patterns-themeswitch--minimal-dropdown";
+  await openStory(page, dropdown);
+  const theme = page.getByRole("combobox", { name: "Theme", exact: true });
+  await expect(theme).toHaveValue("dark");
+  await theme.selectOption("Light");
   await expect(html(page)).toHaveAttribute("data-theme", "light");
+  expect(await stored(page)).toBe("light");
+
+  const other = await context.newPage();
+  await openStory(other, id);
+  await option(other, "System").click();
+  await expect(theme).toHaveValue("system");
 });
 
 test("several switches on a page stay independent and in step", async ({
   page,
 }) => {
   await page.goto("/iframe.html?id=patterns-themeswitch--docs&viewMode=docs");
-  const groups = page.locator("fieldset.kd-theme-switch");
+  const groups = page.locator("fieldset.kd-switch");
   await expect(groups).toHaveCount(4);
   for (const group of await groups.all())
     await expect(group.locator("input:checked")).toHaveValue("dark");
+  for (const select of await page.locator("select.kd-switch__select").all())
+    await expect(select).toHaveValue("dark");
 });
 
 test("follows a change in another tab", async ({ page, context }) => {

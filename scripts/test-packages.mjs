@@ -120,7 +120,7 @@ try {
       `${name}: the site's CSS holds the button`,
     );
     expect(
-      !css.includes(".kd-theme-switch"),
+      !css.includes(".kd-switch"),
       `${name}: and no CSS of components it does not use`,
     );
     const html = execFileSync(

@@ -21,6 +21,6 @@ export const Minimal: Story = {
   args: {
     minimal: true,
     default: "Example",
-    actions: () => h(ThemeSwitch, { minimal: true }),
+    actions: () => h(ThemeSwitch, { variant: "dropdown", minimal: true }),
   },
 };

@@ -3,16 +3,16 @@
   import person from "../../../stories/person.svg";
   import { links } from "../../../stories/link-hub.js";
   import { footerLinks } from "../../../stories/recipes/link-page.js";
-  import { languages } from "../../../stories/segmented-control.js";
+  import { languages } from "../../../stories/switch.js";
   import "../../../stories/recipes/link-page.css";
   import {
     AppHeader,
     Article,
     Avatar,
     Footer,
-    Lead,
     LinkHub,
-    SegmentedControl,
+    Readout,
+    Switch,
     ThemeSwitch,
     Title,
   } from "../src/index.js";
@@ -24,13 +24,14 @@
   <AppHeader homeHref="#" minimal>
     Example
     {#snippet actions()}
-      <SegmentedControl
+      <Switch
         label="Language"
         options={languages}
         value="en"
+        variant="dropdown"
         minimal
       />
-      <ThemeSwitch minimal />
+      <ThemeSwitch variant="dropdown" minimal />
     {/snippet}
   </AppHeader>
   {#if text}
@@ -43,10 +44,10 @@
     <main id="main" tabindex="-1" class="link-page__start">
       <div class="link-page__intro">
         <Title level={1}>Alex Example</Title>
-        <Lead class="link-page__lead">
+        <Readout label="Motto" class="link-page__readout">
           {#snippet leading()}★{/snippet}
           Builds small things for the web.
-        </Lead>
+        </Readout>
       </div>
       <LinkHub {links}>
         {#snippet media()}<Avatar src={person} alt="" size="fill" />{/snippet}

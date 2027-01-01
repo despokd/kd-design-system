@@ -27,6 +27,7 @@ export const Minimal: Story = {
   args: {
     minimal: true,
     "default-slot": "Example",
-    "actions-slot": "<kd-theme-switch minimal></kd-theme-switch>",
+    "actions-slot":
+      '<kd-theme-switch variant="dropdown" minimal></kd-theme-switch>',
   },
 };

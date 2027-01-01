@@ -3,16 +3,16 @@ import html from "../../../stories/article.html?raw";
 import person from "../../../stories/person.svg";
 import { links } from "../../../stories/link-hub.js";
 import { footerLinks } from "../../../stories/recipes/link-page.js";
-import { languages } from "../../../stories/segmented-control.js";
+import { languages } from "../../../stories/switch.js";
 import "../../../stories/recipes/link-page.css";
 import {
   AppHeader,
   Article,
   Avatar,
   Footer,
-  Lead,
   LinkHub,
-  SegmentedControl,
+  Readout,
+  Switch,
   ThemeSwitch,
   Title,
 } from "../src/index.js";
@@ -25,13 +25,14 @@ defineProps<{ text?: boolean }>();
     <AppHeader home-href="#" minimal>
       Example
       <template #actions>
-        <SegmentedControl
+        <Switch
           label="Language"
           :options="languages"
           value="en"
+          variant="dropdown"
           minimal
         />
-        <ThemeSwitch minimal />
+        <ThemeSwitch variant="dropdown" minimal />
       </template>
     </AppHeader>
     <main v-if="text" id="main" tabindex="-1" class="link-page__text">
@@ -42,10 +43,10 @@ defineProps<{ text?: boolean }>();
     <main v-else id="main" tabindex="-1" class="link-page__start">
       <div class="link-page__intro">
         <Title :level="1">Alex Example</Title>
-        <Lead class="link-page__lead">
+        <Readout label="Motto" class="link-page__readout">
           <template #leading>★</template>
           Builds small things for the web.
-        </Lead>
+        </Readout>
       </div>
       <LinkHub :links="links">
         <template #media><Avatar :src="person" alt="" size="fill" /></template>

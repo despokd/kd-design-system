@@ -1,0 +1,129 @@
+.kd-switch {
+  color: var(--kd-text);
+}
+
+.kd-switch__option,
+.kd-switch__select {
+  border: 2px solid var(--kd-accent);
+  border-radius: 0;
+  background: none;
+  color: var(--kd-accent-text);
+}
+
+.kd-switch__option + .kd-switch__option {
+  margin-inline-start: -2px;
+}
+
+/* A lamp: an outline, or filled by its border, which forced colors keep.
+   In px, because rounded borders would leave a hole in the middle */
+.kd-switch__option::before,
+.kd-switch__field::before {
+  content: "";
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border: 2px solid;
+}
+
+/* A dropdown shows only the chosen option, so its lamp is always on */
+.kd-switch__option:has(:checked)::before,
+.kd-switch__field::before {
+  border-width: 6px;
+}
+
+.kd-switch__field {
+  color: var(--kd-accent-text);
+}
+
+/* An arrow down, drawn by borders for the same reason */
+.kd-switch__field::after {
+  content: "";
+  border: 5px solid transparent;
+  border-block: 7px solid currentColor;
+  border-block-end: 0;
+}
+
+.kd-switch__option:hover,
+.kd-switch__select:hover {
+  background: var(--kd-surface-2);
+  color: var(--kd-text);
+}
+
+.kd-switch__option:has(:checked) {
+  background: var(--kd-accent);
+  color: var(--kd-on-accent);
+}
+
+.kd-switch__select option {
+  background: var(--kd-surface);
+  color: var(--kd-text);
+}
+
+.kd-switch--minimal :is(.kd-switch__option, .kd-switch__select) {
+  border-color: transparent;
+}
+
+.kd-switch--minimal .kd-switch__option:not(:hover) {
+  background: none;
+  color: var(--kd-text-muted);
+}
+
+.kd-switch--minimal .kd-switch__option:has(:checked):not(:hover) {
+  color: var(--kd-accent-text);
+}
+
+.kd-switch--minimal .kd-switch__option:has(:checked):hover {
+  background: var(--kd-surface-2);
+  color: var(--kd-text);
+}
+
+/* Browsers that let CSS draw the list. The others show the one of the system. */
+@supports (appearance: base-select) {
+  .kd-switch__select,
+  .kd-switch__select::picker(select) {
+    appearance: base-select;
+  }
+
+  .kd-switch__select::picker-icon {
+    display: none;
+  }
+
+  .kd-switch__select::picker(select) {
+    border: 2px solid var(--kd-accent);
+    border-radius: 0;
+    background: var(--kd-surface);
+    font: inherit;
+  }
+
+  .kd-switch__select option {
+    min-height: var(--kd-control);
+    padding: 0.35em 0.7em;
+    color: var(--kd-accent-text);
+  }
+
+  .kd-switch__select option::checkmark {
+    display: none;
+  }
+
+  .kd-switch__select option::before {
+    content: "";
+    box-sizing: border-box;
+    width: 12px;
+    height: 12px;
+    border: 2px solid;
+  }
+
+  .kd-switch__select option:checked::before {
+    border-width: 6px;
+  }
+
+  .kd-switch__select option:checked {
+    background: var(--kd-accent);
+    color: var(--kd-on-accent);
+  }
+
+  .kd-switch__select option:is(:hover, :focus-visible) {
+    outline: 3px solid var(--kd-focus);
+    outline-offset: -3px;
+  }
+}
