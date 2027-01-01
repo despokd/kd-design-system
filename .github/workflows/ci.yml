@@ -66,6 +66,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: sites
+          path: packages
       - run: npx playwright test --project ${{ matrix.project }}
         env:
           HOME: /root
