@@ -16,7 +16,8 @@
     "dist"
   ],
   "sideEffects": [
-    "**/*.css"
+    "**/*.css",
+    "**/theme-init.js"
   ],
   "exports": {
     ".": {
@@ -38,6 +39,10 @@
     "./css/*.css": {
       "types": "./dist/css.d.ts",
       "default": "./dist/css/*.css"
+    },
+    "./theme-init.js": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/theme-init.js"
     }
   },
   "scripts": {

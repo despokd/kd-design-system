@@ -31,7 +31,9 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: sites
-          path: packages/*/storybook-static
+          path: |
+            packages/*/storybook-static
+            packages/core/dist
 
   accessibility:
     runs-on: ubuntu-latest

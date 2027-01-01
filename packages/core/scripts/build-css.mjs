@@ -18,6 +18,8 @@ await cp(new URL("theme/fonts/", css), new URL("fonts/", dist), {
   recursive: true,
 });
 
+await cp(new URL("../src/theme-init.js", css), new URL("theme-init.js", dist));
+
 const structure = await readdir(new URL("structure/", css));
 const theme = await readdir(new URL("theme/components/", css));
 if (structure.join() !== theme.join())

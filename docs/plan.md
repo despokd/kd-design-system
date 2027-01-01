@@ -266,7 +266,7 @@ Later, `@despokd/kd-design-system` ships a short guide that each website's `AGEN
 Each step is one pull request or several small ones. A component is done only when Svelte, Vue, stories and tests exist.
 
 1. **Scaffold and Button (done):** workspaces, TypeScript, lint, CI, tokens and fonts from the artifact, two Storybooks. From here on the repository is the source, and the artifact only follows.
-2. **ThemeSwitch:** the [plan](theme-switch.md), including the first npm version and linky. Independent of the slice, either can come first.
+2. **ThemeSwitch:** the component is done. Open from the [plan](theme-switch.md): the first npm version and linky. Independent of the slice, either can come first.
 3. **Vertical slice:** Modal, Media, Tile and the recipe LinkCard, with every kind of test from the table and the throwaway theme. After this it is clear whether the structure holds.
 4. **kdomaratius.de:** all components that homepage draft D needs. `1.0.0-alpha` on npm, then integration into the website.
 5. **gather-games and linky:** SearchResults, EmbedFrame and the remaining parts of these sites.
