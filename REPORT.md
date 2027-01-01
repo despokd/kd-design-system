@@ -4,7 +4,7 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
 
 ## Validation Context
 
-- **Feature/Epic:** Button and ThemeSwitch for Svelte and Vue, and their stories
+- **Feature/Epic:** Button and ThemeSwitch as web components, for Svelte and for Vue, and their stories
 - **Test Date:** 01/01/2027
 - **Covers interface as of:** 1.0.0-alpha.0, first implementation of Button and ThemeSwitch
 - **Standard version:** 2.5.0
@@ -14,7 +14,7 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
 
 ## 1. Technical Verification
 
-- [x] **Axe-Core:** no findings of any severity, in all 11 stories of both Storybooks, each in dark and light, through Storybook's `addon-a11y`. Includes `label-content-name-mismatch`. Command: `npm run test:a11y`.
+- [x] **Axe-Core:** no findings of any severity, in all 11 stories of all three Storybooks, each in dark and light, through Storybook's `addon-a11y`. Includes `label-content-name-mismatch`. Command: `npm run test:a11y`.
 - [x] **HTML Semantics:** Button is a `button`, or `a` when `href` is set. ThemeSwitch is a `fieldset` with a `legend` and three radio buttons. No ARIA roles.
 - **Heading Hierarchy:** N/A, no component renders a heading.
 

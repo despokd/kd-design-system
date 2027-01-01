@@ -1,0 +1,108 @@
+// What only the web components can get wrong. Runs on a page without a build
+// step: kd.js and kd.css are all it loads.
+import { readFileSync } from "node:fs";
+import { expect, test, type Page } from "@playwright/test";
+
+const dist = (file: string) =>
+  readFileSync(
+    new URL(`../packages/core/dist/${file}`, import.meta.url),
+    "utf8",
+  );
+
+async function open(page: Page, body: string) {
+  await page.route("**/kd.js", (route) =>
+    route.fulfill({ contentType: "text/javascript", body: dist("kd.js") }),
+  );
+  await page.route("**/page", (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: `<!doctype html><html lang="en"><head><title>Page</title><style>${dist("kd.css")}</style>
+        <script type="module" src="./kd.js"></script></head><body class="kd">${body}</body></html>`,
+    }),
+  );
+  await page.goto("/page");
+  await expect(page.locator(".kd-button").first()).toBeVisible();
+}
+
+const kdButton = (page: Page) => page.locator("kd-button");
+
+test("a button submits its form with name and value", async ({ page }) => {
+  await open(
+    page,
+    `<form action="/page"><kd-button type="submit" name="answer" value="yes">Send</kd-button></form>`,
+  );
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect(page).toHaveURL(/\?answer=yes$/);
+});
+
+test("a click is heard on the element, and only while enabled", async ({
+  page,
+}) => {
+  await open(page, `<kd-button>Count</kd-button>`);
+  await kdButton(page).evaluate((element) =>
+    element.addEventListener("click", () => (document.title += "!")),
+  );
+  await page.getByRole("button").click();
+  await kdButton(page).evaluate((element: HTMLElement) => element.click());
+  await expect(page).toHaveTitle("Page!!");
+  await kdButton(page).evaluate((element) =>
+    element.setAttribute("disabled", ""),
+  );
+  await page.getByRole("button").click({ force: true });
+  await expect(page).toHaveTitle("Page!!");
+});
+
+test("changing a property keeps the focus", async ({ page }) => {
+  await open(page, `<kd-button>Save</kd-button>`);
+  const button = page.getByRole("button");
+  await kdButton(page).evaluate((element) => element.focus());
+  await expect(button).toBeFocused();
+  await kdButton(page).evaluate((element) =>
+    Object.assign(element, { variant: "danger" }),
+  );
+  await expect(button).toHaveClass("kd-button kd-button--danger");
+  await expect(button).toBeFocused();
+});
+
+test("text can be replaced and added later", async ({ page }) => {
+  await open(page, `<kd-button>Old</kd-button>`);
+  await kdButton(page).evaluate((element) => (element.textContent = "New"));
+  await expect(page.getByRole("button", { name: /^New$/ })).toBeVisible();
+  await kdButton(page).evaluate((element) => element.append(" text"));
+  await expect(page.getByRole("button", { name: /^New text$/ })).toBeVisible();
+});
+
+test("moving an element keeps it intact", async ({ page }) => {
+  await open(page, `<kd-button>Move</kd-button><main></main>`);
+  await kdButton(page).evaluate((element) =>
+    document.querySelector("main")!.append(element),
+  );
+  await expect(page.locator("main button")).toHaveCount(1);
+  await expect(page.getByRole("button", { name: /^Move$/ })).toBeVisible();
+});
+
+test("an element made by a script works, whatever comes first", async ({
+  page,
+}) => {
+  await open(page, `<kd-button>First</kd-button>`);
+  await page.evaluate(() => {
+    const button = document.createElement("kd-button");
+    document.body.append(button);
+    Object.assign(button, { href: "#end" });
+    button.textContent = "To the end";
+  });
+  await expect(page.getByRole("link", { name: "To the end" })).toHaveAttribute(
+    "href",
+    "#end",
+  );
+});
+
+test("the theme switch takes translated labels as JSON", async ({ page }) => {
+  await open(
+    page,
+    `<kd-button>x</kd-button><kd-theme-switch label="Farbschema" labels='{"system":"System","dark":"Dunkel","light":"Hell"}'></kd-theme-switch>`,
+  );
+  await expect(page.getByRole("group", { name: "Farbschema" })).toBeVisible();
+  await page.getByRole("radio", { name: "Dunkel" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});

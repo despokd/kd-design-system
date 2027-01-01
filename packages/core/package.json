@@ -1,7 +1,7 @@
 {
   "name": "@despokd/kd-design-system",
   "version": "1.0.0-alpha.0",
-  "description": "KD design system: CSS, tokens, fonts and shared TypeScript",
+  "description": "KD design system: web components, CSS, tokens and fonts",
   "license": "MIT",
   "type": "module",
   "repository": {
@@ -17,12 +17,23 @@
   ],
   "sideEffects": [
     "**/*.css",
-    "**/theme-init.js"
+    "**/theme-init.js",
+    "**/kd.js",
+    "**/index.*",
+    "**/elements/*"
   ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./shared": {
+      "types": "./dist/shared.d.ts",
+      "default": "./dist/shared.js"
+    },
+    "./kd.js": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/kd.js"
     },
     "./base.css": {
       "types": "./dist/css.d.ts",
@@ -43,12 +54,25 @@
     "./theme-init.js": {
       "types": "./dist/css.d.ts",
       "default": "./dist/theme-init.js"
+    },
+    "./custom-elements.json": "./dist/custom-elements.json",
+    "./*": {
+      "types": "./dist/elements/*.d.ts",
+      "default": "./dist/elements/*.js"
     }
   },
+  "customElements": "./dist/custom-elements.json",
   "scripts": {
     "prepack": "cp ../../LICENSE .",
-    "build": "tsc -p . && node scripts/build-css.mjs",
-    "check": "tsc -p . --noEmit"
+    "build": "node scripts/build-css.mjs && tsc -p tsconfig.build.json && node scripts/build-manifest.mjs && node scripts/build-bundle.mjs",
+    "build:storybook": "storybook build --disable-telemetry -o storybook-static",
+    "check": "tsc -p .",
+    "storybook": "storybook dev -p 6005 --disable-telemetry --no-open"
   },
-  "homepage": "https://components.kdomaratius.de/"
+  "homepage": "https://components.kdomaratius.de/web-components/",
+  "keywords": [
+    "web-components",
+    "custom-elements",
+    "design-system"
+  ]
 }

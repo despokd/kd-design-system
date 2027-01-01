@@ -37,8 +37,8 @@ The A11Y.md file linked in `AGENTS.md` comes first, at its default profile Stand
 
 ## Component API
 
-- Prop types live in `core` and are imported by both packages. Variants are string unions: `variant="primary" | "secondary" | "quiet" | "danger"`.
-- Unknown attributes pass through to the main element, `class` is merged.
+- Prop types live in `core` and are imported by all packages. Variants are string unions: `variant="primary" | "secondary" | "quiet" | "danger"`.
+- In Svelte and Vue, unknown attributes pass through to the main element, and `class` is merged.
 - Content goes into slots with neutral names: `media`, `title`, `meta`, `actions`, `leading`.
 - Texts such as "Close" are props with an English default, so sites can translate them.
 
@@ -52,3 +52,13 @@ The A11Y.md file linked in `AGENTS.md` comes first, at its default profile Stand
 | Unique ids | `$props.id()` | `useId()` |
 
 Use runes only in Svelte and `<script setup lang="ts">` only in Vue.
+
+## Web components
+
+`packages/core/src/elements` holds one file per component, built with `define()` from `define.ts`. The component is a tag, default values and a function that returns the markup.
+
+- The markup is the same as in Svelte and Vue, rendered into the element's own children. There is no shadow root, so page CSS, labels and forms work as with plain HTML.
+- Every prop is a property and an attribute with the same name. Objects such as `labels` are JSON in the attribute.
+- Slots are children with a `slot` attribute; everything else is the default slot. Document both with `@slot` in the JSDoc comment.
+- The element itself has `display: contents`. `class`, `id` and ARIA attributes set on it do not reach the inner button. For those, write the plain markup with KD's classes: `<button class="kd-button kd-button--quiet" aria-expanded="false">`.
+- Import shared logic from a relative path. Svelte and Vue import it from `@despokd/kd-design-system/shared`, because the default entry registers all tags.

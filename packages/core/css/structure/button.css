@@ -1,3 +1,8 @@
+/* The web component itself takes no part in the layout */
+kd-button {
+  display: contents;
+}
+
 .kd-button {
   box-sizing: border-box;
   display: inline-flex;

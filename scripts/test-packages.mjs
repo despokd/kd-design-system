@@ -36,6 +36,13 @@ const pack = (name) =>
   );
 
 const sites = {
+  core: {
+    config: `export default { ssr: { noExternal: [/^@despokd\\//] } };`,
+    body: "<kd-button>Send</kd-button>",
+    main: `import "@despokd/kd-design-system/button";`,
+    // The HTML is the page itself; the import must not need a browser
+    server: `import "@despokd/kd-design-system"; export const html = "";`,
+  },
   svelte: {
     plugin: "@sveltejs/vite-plugin-svelte",
     config: `import { svelte } from "@sveltejs/vite-plugin-svelte"; export default { plugins: [svelte()] };`,
@@ -76,22 +83,27 @@ try {
         type: "module",
         dependencies: {
           "@despokd/kd-design-system": `file:${core}`,
-          [`@despokd/kd-design-system-${name}`]: `file:${pack(name)}`,
-          [name]: versions[name],
+          ...(name !== "core" && {
+            [`@despokd/kd-design-system-${name}`]: `file:${pack(name)}`,
+            [name]: versions[name],
+            [site.plugin]: versions[site.plugin],
+          }),
           vite: versions.vite,
-          [site.plugin]: versions[site.plugin],
         },
         overrides: { "@despokd/kd-design-system": `file:${core}` },
       }),
     );
     write("vite.config.js", site.config);
-    write("index.html", `<script type="module" src="./main.js"></script>`);
+    write(
+      "index.html",
+      `<body>${site.body ?? ""}<script type="module" src="./main.js"></script></body>`,
+    );
     write(
       "main.js",
       `import "@despokd/kd-design-system/base.css"; ${site.main}`,
     );
     write("server.js", site.server);
-    write(...site.app);
+    if (site.app) write(...site.app);
     npm(["install", "--no-audit", "--no-fund"], dir);
     const vite = (...args) =>
       npm(["exec", "--", "vite", "build", "--logLevel", "warn", ...args], dir);
@@ -120,6 +132,10 @@ try {
       ],
       { cwd: dir, encoding: "utf8" },
     );
+    if (name === "core") {
+      console.log("ok  core: imports without a browser");
+      continue;
+    }
     expect(
       /<button[^>]*class="kd-button kd-button--primary"/.test(html),
       `${name}: prerenders without a browser`,

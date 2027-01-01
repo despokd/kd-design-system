@@ -7,7 +7,7 @@
     themes,
     type Theme,
     type ThemeSwitchProps,
-  } from "@despokd/kd-design-system";
+  } from "@despokd/kd-design-system/shared";
   import { onMount } from "svelte";
   import type { HTMLFieldsetAttributes } from "svelte/elements";
 

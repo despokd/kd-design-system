@@ -1,5 +1,7 @@
-// Both Storybooks must offer the same stories under the same ids.
+// All Storybooks must offer the same stories under the same ids.
 import { readFile } from "node:fs/promises";
+
+const packages = ["core", "svelte", "vue"];
 
 const stories = async (name) => {
   const path = new URL(
@@ -7,19 +9,23 @@ const stories = async (name) => {
     import.meta.url,
   );
   const { entries } = JSON.parse(await readFile(path, "utf8"));
-  return Object.values(entries).map(({ id, title, name }) =>
-    [id, title, name].join(" | "),
+  return new Set(
+    Object.values(entries).map(({ id, title, name }) =>
+      [id, title, name].join(" | "),
+    ),
   );
 };
 
-const [svelte, vue] = await Promise.all([stories("svelte"), stories("vue")]);
-const missing = [
-  ...svelte.filter((s) => !vue.includes(s)).map((s) => `only Svelte: ${s}`),
-  ...vue.filter((s) => !svelte.includes(s)).map((s) => `only Vue: ${s}`),
-];
+const lists = await Promise.all(packages.map(stories));
+const all = [...new Set(lists.flatMap((list) => [...list]))];
+const missing = lists.flatMap((list, index) =>
+  all
+    .filter((story) => !list.has(story))
+    .map((story) => `missing in ${packages[index]}: ${story}`),
+);
 
-if (missing.length || !svelte.length) {
+if (missing.length || !all.length) {
   console.error(missing.join("\n") || "No stories found");
   process.exit(1);
 }
-console.log(`${svelte.length} entries match`);
+console.log(`${all.length} entries match`);
