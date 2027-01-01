@@ -54,7 +54,7 @@ Websites that are not on KD yet load only `base.css` and the switch. `base.css` 
 - The bar appears on every page, so the switch does too. The bar itself gets a light version and changes with the choice. Without that, pressing the switch on a page with a fixed look would show no effect.
 - Imprint and privacy change completely. `base.scss` moves from `prefers-color-scheme` to `light-dark()`.
 - The archived designs under `/design/` are rebuilt from old screenshots and keep their look.
-- The start page is dark only. Whether it gets a light version is an open design question; the switch does not wait for it.
+- The start page stays dark only. There the switch changes the bar and nothing else.
 - The bar becomes one row taller on phones, so `--bar-space` grows with it.
 
 Code that asks `prefers-color-scheme` ignores the switch. Each integration therefore searches for it in CSS, scripts and `<picture>`.

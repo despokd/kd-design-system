@@ -1,0 +1,42 @@
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Only show what would be uploaded
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency: release
+
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # Node 24 may ship an npm without `npm stage`
+      - run: npm install --global npm@11.21.3
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:packages
+      # Uploads for review. A maintainer approves each version on npm.
+      - name: Stage
+        env:
+          DRY_RUN: ${{ inputs.dry-run }}
+          # Only for the first version, later ones use trusted publishing
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          tag=$(node scripts/release-tag.mjs)
+          if [ -n "$NPM_TOKEN" ]; then
+            npm config set "//registry.npmjs.org/:_authToken" "$NPM_TOKEN"
+          fi
+          npm stage publish --workspaces --tag "$tag" --dry-run="$DRY_RUN"

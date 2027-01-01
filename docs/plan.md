@@ -258,8 +258,7 @@ Later, `@despokd/kd-design-system` ships a short guide that each website's `AGEN
 - All three packages always share one version. 1.0.0 is named "Neon Genesis Evangelion"; `1.0.0-alpha.N` comes before it.
 - **Major:** a new design, or a breaking change to the API. A new design gets a name, and the release includes migration notes.
 - **Minor:** new components, variants, slots. **Patch:** fixes.
-- A GitHub Action publishes to npm on a version tag, using trusted publishing instead of a stored token.
-- The very first version probably has to be uploaded by hand, because npm manages trusted publishing in the settings of an existing package.
+- A GitHub Action, started by hand, uploads to npm's review queue, and a maintainer approves the version there. It uses trusted publishing instead of a stored token, except for the first version: [release.md](release.md).
 
 ## Order of work
 
@@ -286,7 +285,7 @@ With the real Button in this repository:
 
 - The accessibility tests fail as intended: a contrast fault planted in the light theme and a wrong `aria-label` were reported for both frameworks.
 - The packed packages install into a small Vite site for Svelte and one for Vue, build, and prerender without a browser. Vue needs `ssr.noExternal` for that, see the README.
-- The CSS size check waits for a second component; with one there is nothing to leave out.
+- A site that imports only Button contains no CSS of ThemeSwitch, in Vite for Svelte and Vue.
 
 Still open: building in the real websites, packed packages in Rollup and SvelteKit, CSS tree shaking in SvelteKit and gather-games, Firefox and WebKit, swapping the theme, publishing to npm.
 
