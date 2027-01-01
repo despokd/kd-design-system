@@ -29,6 +29,7 @@
     }
   },
   "scripts": {
+    "prepack": "cp ../../LICENSE .",
     "build": "vite build && vue-tsc -p tsconfig.build.json",
     "build:storybook": "storybook build --disable-telemetry -o storybook-static",
     "check": "vue-tsc -p tsconfig.json --noEmit",
@@ -39,5 +40,6 @@
   },
   "peerDependencies": {
     "vue": "^3.5.0"
-  }
+  },
+  "homepage": "https://components.kdomaratius.de/vue/"
 }

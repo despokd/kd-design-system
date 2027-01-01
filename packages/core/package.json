@@ -46,7 +46,9 @@
     }
   },
   "scripts": {
+    "prepack": "cp ../../LICENSE .",
     "build": "tsc -p . && node scripts/build-css.mjs",
     "check": "tsc -p . --noEmit"
-  }
+  },
+  "homepage": "https://components.kdomaratius.de/"
 }

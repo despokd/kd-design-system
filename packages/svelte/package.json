@@ -30,6 +30,7 @@
     }
   },
   "scripts": {
+    "prepack": "cp ../../LICENSE .",
     "build": "svelte-package -i src",
     "build:storybook": "storybook build --disable-telemetry -o storybook-static",
     "check": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
@@ -40,5 +41,6 @@
   },
   "peerDependencies": {
     "svelte": "^5.20.0"
-  }
+  },
+  "homepage": "https://components.kdomaratius.de/svelte/"
 }
