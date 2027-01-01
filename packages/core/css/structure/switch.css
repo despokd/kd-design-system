@@ -1,0 +1,109 @@
+/* The web components themselves take no part in the layout */
+kd-switch,
+kd-theme-switch {
+  display: contents;
+}
+
+.kd-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kd-space-1) var(--kd-space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: 600 1.0625rem/1.2 var(--kd-font);
+}
+
+/* Floating takes the legend out of the border, into the row */
+.kd-switch__label {
+  float: left;
+  padding: 0;
+}
+
+.kd-switch__options {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.kd-switch__option {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: var(--kd-control);
+  padding: 0.35em 0.7em;
+}
+
+/* Covers the option: the whole area is clickable and shows the focus */
+.kd-switch__option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  appearance: none;
+  cursor: pointer;
+}
+
+.kd-switch__option input:focus-visible,
+.kd-switch__select:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--kd-focus);
+  outline-offset: 3px;
+}
+
+.kd-switch__field {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+}
+
+/* As wide as the chosen option, where browsers support it */
+.kd-switch__select {
+  box-sizing: border-box;
+  field-sizing: content;
+  align-items: center;
+  max-width: 100%;
+  min-height: var(--kd-control);
+  margin: 0;
+  padding: 0.35em 1.9em;
+  appearance: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Signs of the theme, at the start and the end of the field */
+.kd-switch__field::before,
+.kd-switch__field::after {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+.kd-switch__field::before {
+  inset-inline-start: 0.7em;
+}
+
+.kd-switch__field::after {
+  inset-inline-end: 0.7em;
+}
+
+/* Only for screen readers */
+.kd-switch--minimal .kd-switch__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A choice takes effect through JavaScript */
+@media (scripting: none) {
+  .kd-switch {
+    display: none;
+  }
+}

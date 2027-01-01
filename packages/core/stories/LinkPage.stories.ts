@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/web-components-vite";
 import html from "../../../stories/article.html?raw";
 import person from "../../../stories/person.svg";
-import { footerLinks, links } from "../../../stories/recipes/link-page.js";
+import { links } from "../../../stories/link-hub.js";
+import { footerLinks } from "../../../stories/recipes/link-page.js";
+import { languages } from "../../../stories/switch.js";
 import "../../../stories/recipes/link-page.css";
 
 const meta = {
@@ -15,7 +17,9 @@ const page = (main: string) => `
   <div class="link-page">
     <kd-app-header home-href="#" minimal>
       Example
-      <kd-theme-switch minimal slot="actions"></kd-theme-switch>
+      <kd-switch slot="actions" label="Language" value="en" variant="dropdown" minimal
+        options='${JSON.stringify(languages)}'></kd-switch>
+      <kd-theme-switch variant="dropdown" minimal slot="actions"></kd-theme-switch>
     </kd-app-header>
     ${main}
     <kd-footer minimal links='${JSON.stringify(footerLinks)}'></kd-footer>
@@ -24,22 +28,16 @@ const page = (main: string) => `
 export const Start: StoryObj = {
   render: () =>
     page(`
-    <main id="main" tabindex="-1" class="link-page__profile">
-      <kd-avatar src="${person}" alt="" size="large"></kd-avatar>
-      <kd-title level="1">Alex Example</kd-title>
-      <p>Builds small things for the web.</p>
-      <ul class="link-page__links">
-        ${links
-          .map(
-            ({ name, url, number }) => `
-        <li>
-          <kd-button href="${url}" variant="secondary" size="large" full-width>
-            <span slot="leading">${number}</span>${name}
-          </kd-button>
-        </li>`,
-          )
-          .join("")}
-      </ul>
+    <main id="main" tabindex="-1" class="link-page__start">
+      <div class="link-page__intro">
+        <kd-title level="1">Alex Example</kd-title>
+        <div class="link-page__alert">
+          <kd-alert>Builds small things for the web.</kd-alert>
+        </div>
+      </div>
+      <kd-link-hub links='${JSON.stringify(links)}'>
+        <kd-avatar slot="media" src="${person}" alt="" size="fill"></kd-avatar>
+      </kd-link-hub>
     </main>`),
 };
 

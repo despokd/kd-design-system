@@ -1,0 +1,104 @@
+.kd-link-hub__list {
+  counter-reset: kd-link-hub;
+}
+
+.kd-link-hub__link {
+  border: 2px solid var(--kd-accent);
+  color: var(--kd-accent-text);
+  counter-increment: kd-link-hub;
+}
+
+/* The number is decoration, so its text alternative is empty */
+.kd-link-hub__link::before {
+  content: counter(kd-link-hub, decimal-leading-zero);
+  content: counter(kd-link-hub, decimal-leading-zero) / "";
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.6em;
+  background: var(--kd-accent);
+  color: var(--kd-on-accent);
+  font: 600 1.25rem/1 var(--kd-font);
+}
+
+.kd-link-hub__label {
+  font: 600 1.375rem/1.15 var(--kd-font);
+}
+
+.kd-link-hub__description {
+  color: var(--kd-text-muted);
+  font: 400 1rem/1.3 var(--kd-font);
+}
+
+.kd-link-hub__link:hover,
+.kd-link-hub__link:focus-visible {
+  background: var(--kd-accent);
+  color: var(--kd-on-accent);
+}
+
+.kd-link-hub__link:hover .kd-link-hub__description,
+.kd-link-hub__link:focus-visible .kd-link-hub__description {
+  color: inherit;
+}
+
+.kd-link-hub__link:active {
+  border-color: var(--kd-accent-text);
+  background: var(--kd-accent-text);
+}
+
+/* Narrow: a trunk from the media with a branch to each link */
+.kd-link-hub__item::before,
+.kd-link-hub__item::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  background: var(--kd-accent);
+}
+
+.kd-link-hub__item::before {
+  top: calc(50% - 1.5px);
+  width: 1.75rem;
+  height: 3px;
+}
+
+.kd-link-hub__item::after {
+  inset-block: 0;
+  width: 3px;
+}
+
+/* Reaches up behind the lower corner of the media */
+.kd-link-hub__item:first-child::after {
+  top: -6px;
+}
+
+.kd-link-hub__item:last-child::after {
+  bottom: calc(50% - 1.5px);
+}
+
+@container (min-width: 52rem) {
+  .kd-link-hub__item::before,
+  .kd-link-hub__item::after {
+    content: none;
+  }
+
+  .kd-link-hub__line {
+    stroke: var(--kd-border);
+    stroke-width: 3px;
+  }
+
+  .kd-link-hub__link:hover ~ .kd-link-hub__line,
+  .kd-link-hub__link:focus-visible ~ .kd-link-hub__line {
+    stroke: var(--kd-accent);
+    stroke-width: 8px;
+  }
+
+  .kd-link-hub__board,
+  .kd-link-hub__name {
+    background: var(--kd-accent);
+    color: var(--kd-on-accent);
+    font-family: var(--kd-font-title);
+    font-weight: 900;
+    letter-spacing: -0.027em;
+  }
+}

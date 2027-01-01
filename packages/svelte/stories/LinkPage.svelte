@@ -1,14 +1,18 @@
 <script lang="ts">
   import html from "../../../stories/article.html?raw";
   import person from "../../../stories/person.svg";
-  import { footerLinks, links } from "../../../stories/recipes/link-page.js";
+  import { links } from "../../../stories/link-hub.js";
+  import { footerLinks } from "../../../stories/recipes/link-page.js";
+  import { languages } from "../../../stories/switch.js";
   import "../../../stories/recipes/link-page.css";
   import {
     AppHeader,
     Article,
     Avatar,
-    Button,
     Footer,
+    LinkHub,
+    Alert,
+    Switch,
     ThemeSwitch,
     Title,
   } from "../src/index.js";
@@ -19,7 +23,16 @@
 <div class="link-page">
   <AppHeader homeHref="#" minimal>
     Example
-    {#snippet actions()}<ThemeSwitch minimal />{/snippet}
+    {#snippet actions()}
+      <Switch
+        label="Language"
+        options={languages}
+        value="en"
+        variant="dropdown"
+        minimal
+      />
+      <ThemeSwitch variant="dropdown" minimal />
+    {/snippet}
   </AppHeader>
   {#if text}
     <main id="main" tabindex="-1" class="link-page__text">
@@ -28,20 +41,14 @@
       <Article>{@html html}</Article>
     </main>
   {:else}
-    <main id="main" tabindex="-1" class="link-page__profile">
-      <Avatar src={person} alt="" size="large" />
-      <Title level={1}>Alex Example</Title>
-      <p>Builds small things for the web.</p>
-      <ul class="link-page__links">
-        {#each links as { name, url, number } (url)}
-          <li>
-            <Button href={url} variant="secondary" size="large" fullWidth>
-              {#snippet leading()}{number}{/snippet}
-              {name}
-            </Button>
-          </li>
-        {/each}
-      </ul>
+    <main id="main" tabindex="-1" class="link-page__start">
+      <div class="link-page__intro">
+        <Title level={1}>Alex Example</Title>
+        <Alert class="link-page__alert">Builds small things for the web.</Alert>
+      </div>
+      <LinkHub {links}>
+        {#snippet media()}<Avatar src={person} alt="" size="fill" />{/snippet}
+      </LinkHub>
     </main>
   {/if}
   <Footer links={footerLinks} minimal />

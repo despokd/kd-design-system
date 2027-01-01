@@ -25,7 +25,7 @@
   {#snippet template(args)}
     <AppHeader {...args}>
       Example
-      {#snippet actions()}<ThemeSwitch minimal />{/snippet}
+      {#snippet actions()}<ThemeSwitch variant="dropdown" minimal />{/snippet}
     </AppHeader>
   {/snippet}
 </Story>

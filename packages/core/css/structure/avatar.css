@@ -23,9 +23,17 @@ kd-avatar {
   --kd-avatar-size: 9.5rem;
 }
 
+.kd-avatar--fill {
+  --kd-avatar-size: 100%;
+
+  font-size: 4rem;
+}
+
 .kd-avatar__image {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* Faces sit in the upper part of a portrait */
+  object-position: 50% 20%;
 }

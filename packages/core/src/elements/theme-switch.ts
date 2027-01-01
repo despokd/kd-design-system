@@ -1,44 +1,36 @@
-import "@despokd/kd-design-system/css/theme-switch.css";
 import {
   getTheme,
   onThemeChange,
   setTheme,
   themeLabels,
-  themes,
-  themeSwitchClass,
+  themeOptions,
+  type Theme,
   type ThemeSwitchProps,
 } from "../theme.js";
-import { define, h } from "./define.js";
-
-let count = 0;
+import { define } from "./define.js";
+import { renderSwitch } from "./switch.js";
 
 export const ThemeSwitchElement = define<Required<ThemeSwitchProps>>(
   "kd-theme-switch",
-  { label: "Theme", labels: themeLabels, minimal: false },
-  ({ label, labels, minimal }) => {
-    const name = `kd-theme-${++count}`;
-    const options = themes.map((option) => {
-      const checked = option === getTheme();
-      const input = h("input", { type: "radio", name, value: option, checked });
-      input.addEventListener("change", () => setTheme(option));
-      return h(
-        "label",
-        { class: "kd-theme-switch__option", title: minimal && labels[option] },
-        input,
-        h("span", { class: "kd-theme-switch__text" }, labels[option]),
-      );
+  { label: "Theme", labels: themeLabels, variant: "inline", minimal: false },
+  ({ labels, ...props }) => {
+    const root = renderSwitch({
+      ...props,
+      options: themeOptions(labels),
+      value: getTheme(),
     });
-    return h(
-      "fieldset",
-      { class: themeSwitchClass({ minimal }) },
-      h("legend", { class: "kd-theme-switch__label" }, label),
-      h("div", { class: "kd-theme-switch__options" }, ...options),
-    );
+    for (const field of root.querySelectorAll<
+      HTMLInputElement | HTMLSelectElement
+    >("input, select"))
+      field.addEventListener("change", () => setTheme(field.value as Theme));
+    return root;
   },
   (host) =>
     onThemeChange((theme) => {
       for (const input of host.querySelectorAll("input"))
         input.checked = input.value === theme;
+      for (const select of host.querySelectorAll("select"))
+        select.value = theme;
     }),
 );
 

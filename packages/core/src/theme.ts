@@ -1,25 +1,25 @@
+import type { SwitchLook, SwitchOption } from "./switch.js";
+
 export const themes = ["system", "dark", "light"] as const;
 
 /** `system` follows the device. */
 export type Theme = (typeof themes)[number];
 
-export interface ThemeSwitchProps {
+export interface ThemeSwitchProps extends SwitchLook {
   /** Names the group of options. */
   label?: string;
   /** Names of the three options, for translation. */
   labels?: Record<Theme, string>;
-  /** Shows icons only, for narrow places such as a minimal AppHeader. The names stay for screen readers and as tooltips. */
-  minimal?: boolean;
 }
-
-export const themeSwitchClass = ({ minimal }: { minimal?: boolean }): string =>
-  minimal ? "kd-theme-switch kd-theme-switch--minimal" : "kd-theme-switch";
 
 export const themeLabels: Record<Theme, string> = {
   system: "System",
   dark: "Dark",
   light: "Light",
 };
+
+export const themeOptions = (labels: Record<Theme, string>): SwitchOption[] =>
+  themes.map((value) => ({ value, label: labels[value] }));
 
 // theme-init.js uses the same key
 const key = "kd-theme";

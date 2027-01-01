@@ -5,7 +5,8 @@ export interface AvatarProps {
   alt: string;
   /** Two letters at most, shown when there is no picture. */
   initials?: string;
-  size?: "small" | "medium" | "large";
+  /** `fill` is as wide as its container. */
+  size?: "small" | "medium" | "large" | "fill";
 }
 
 export const avatarClass = ({ size = "medium" }: Partial<AvatarProps>) =>

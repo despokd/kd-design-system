@@ -19,6 +19,10 @@
   clip-path: var(--kd-avatar-shape);
 }
 
+.kd-avatar--fill {
+  padding: 3px;
+}
+
 .kd-avatar__image {
   clip-path: var(--kd-avatar-shape);
 }

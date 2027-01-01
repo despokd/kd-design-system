@@ -30,9 +30,11 @@ Every website gets the same switch with three choices: **System**, **Dark**, **L
 <ThemeSwitch label="Farbschema" labels={{ system: "System", dark: "Dunkel", light: "Hell" }} />
 ```
 
-- Three native radio buttons in a `fieldset` with a `legend`, drawn as one row of segments. This gives arrow keys, one tab stop and the announcement "Dark, 2 of 3" without ARIA.
-- All three words are visible. An icon that toggles cannot show System, and does not say whether it names the state or the action.
-- `minimal` shows three icons instead, for a small header such as linky's. All three choices stay visible, the words stay for screen readers and as tooltips, and the selected icon has a line below it.
+- It is a Switch with the three themes as options, so both look and work the same.
+- By default three native radio buttons in a `fieldset` with a `legend`, drawn as one row of segments. This gives arrow keys, one tab stop and the announcement "Dark, 2 of 3" without ARIA.
+- All three words are visible in the default variant. An icon that toggles cannot show System, and does not say whether it names the state or the action.
+- `variant="dropdown"` shows only the current choice as a word and lists the others on demand, for a small header such as linky's. It is a native `select`, so the keyboard, phones and screen readers know it. Browsers that support `appearance: base-select` draw the list in the look of the theme.
+- `minimal` hides the label and the frame, in both variants. The label stays for screen readers.
 - The selected option differs by more than colour, and stays visible in forced-colors mode. Each option is at least 44px high.
 - It renders with System selected on the server and reads the stored choice on mount. It is hidden where scripting is off: `@media (scripting: none)`.
 - `label` and `labels` are props with English defaults, like all texts.

@@ -1,0 +1,164 @@
+/* The web component itself takes no part in the layout */
+kd-link-hub {
+  display: contents;
+}
+
+/*
+ * Narrow: the media on top, the links below it, indented to its middle.
+ * Wide: media, lines and links side by side above the board.
+ * `--kd-link-hub-inset` is the space at both sides. The board ignores it, so a
+ * page can run the board from edge to edge.
+ */
+.kd-link-hub {
+  container-type: inline-size;
+}
+
+.kd-link-hub__body {
+  --kd-link-hub-media: 8.25rem;
+
+  position: relative;
+  padding-inline: var(--kd-link-hub-inset, 0px);
+}
+
+.kd-link-hub__media {
+  width: var(--kd-link-hub-media);
+}
+
+.kd-link-hub__list {
+  margin: 0;
+  margin-inline-start: calc(var(--kd-link-hub-media) / 2);
+  padding: 0;
+  /* With `none`, Safari would no longer announce a list */
+  list-style: "";
+}
+
+.kd-link-hub__item {
+  position: relative;
+  padding: 6px 0;
+  padding-inline-start: 1.75rem;
+}
+
+.kd-link-hub__link {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  min-height: calc(var(--kd-control) + 14px);
+  text-decoration: none;
+}
+
+.kd-link-hub__link:focus-visible {
+  outline: 3px solid var(--kd-focus);
+  outline-offset: 3px;
+}
+
+.kd-link-hub__text {
+  align-self: center;
+  min-width: 0;
+  padding: 4px 14px;
+}
+
+.kd-link-hub__label,
+.kd-link-hub__description {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.kd-link-hub__line,
+.kd-link-hub__name,
+.kd-link-hub__board {
+  display: none;
+}
+
+@container (min-width: 52rem) {
+  .kd-link-hub__body {
+    --kd-link-hub-media: min(25cqw, 20rem);
+    --kd-link-hub-list: min(40cqw, 29rem);
+    --kd-link-hub-edge: max(var(--kd-link-hub-inset, 0px), var(--kd-space-3));
+    /* A character of the title font is about 0.42em wide */
+    --kd-link-hub-size: min(
+      12.5rem,
+      (100cqw - 2 * var(--kd-link-hub-edge)) / var(--kd-link-hub-length) / 0.42
+    );
+    --kd-link-hub-height: calc(var(--kd-link-hub-size) * 1.25);
+
+    display: grid;
+    grid-template:
+      "media . list" 1fr
+      "board board board" var(--kd-link-hub-height)
+      / var(--kd-link-hub-media) minmax(0, 1fr) var(--kd-link-hub-list);
+    row-gap: var(--kd-space-3);
+  }
+
+  .kd-link-hub__media {
+    grid-area: media;
+    align-self: center;
+  }
+
+  /* Rows of equal height, because the lines end in the middle of each */
+  .kd-link-hub__list {
+    display: grid;
+    grid-area: list;
+    grid-auto-rows: 1fr;
+    margin: 0;
+  }
+
+  /* The lines and names are placed in the body */
+  .kd-link-hub__item {
+    position: static;
+    display: flex;
+    align-items: center;
+    padding: 6px 0;
+  }
+
+  .kd-link-hub__line {
+    position: absolute;
+    top: 0;
+    left: calc(var(--kd-link-hub-inset, 0px) + var(--kd-link-hub-media));
+    display: block;
+    width: calc(
+      100% - 2 * var(--kd-link-hub-inset, 0px) - var(--kd-link-hub-media) -
+        var(--kd-link-hub-list)
+    );
+    height: calc(100% - var(--kd-link-hub-height) - var(--kd-space-3));
+    fill: none;
+    pointer-events: none;
+  }
+
+  .kd-link-hub__line path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .kd-link-hub__board,
+  .kd-link-hub__name {
+    box-sizing: border-box;
+    display: block;
+    height: var(--kd-link-hub-height);
+    padding-inline: var(--kd-link-hub-edge);
+    overflow: hidden;
+    font-size: var(--kd-link-hub-size);
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .kd-link-hub__board {
+    grid-area: board;
+    margin-inline: calc(-1 * var(--kd-link-hub-inset, 0px));
+  }
+
+  .kd-link-hub__name {
+    position: absolute;
+    inset: auto 0 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .kd-link-hub__link:focus-visible ~ .kd-link-hub__name,
+  .kd-link-hub__link:hover ~ .kd-link-hub__name {
+    visibility: visible;
+  }
+
+  /* The pointer wins over the focus */
+  .kd-link-hub__link:hover ~ :is(.kd-link-hub__name, .kd-link-hub__line) {
+    z-index: 1;
+  }
+}
