@@ -9,11 +9,16 @@ import {
 withDefaults(defineProps<LinkProps>(), {
   newTabLabel: defaultLabel,
   standalone: false,
+  current: false,
 });
 </script>
 
 <template>
-  <a :href="href" :target="target" :class="linkClass($props)"
+  <a
+    :href="href"
+    :target="target"
+    :aria-current="current ? 'page' : undefined"
+    :class="linkClass($props)"
     ><slot /><span v-if="target === '_blank'" class="kd-link__hint">{{
       ` ${newTabLabel}`
     }}</span></a

@@ -4,6 +4,7 @@ export * from "./elements/app-header.js";
 export * from "./elements/article.js";
 export * from "./elements/avatar.js";
 export * from "./elements/button.js";
+export * from "./elements/floating-bar.js";
 export * from "./elements/footer.js";
 export * from "./elements/alert.js";
 export * from "./elements/link.js";

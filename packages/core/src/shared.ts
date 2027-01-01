@@ -2,6 +2,7 @@ export * from "./app-header.js";
 export * from "./avatar.js";
 export { buttonClass } from "./button.js";
 export type { ButtonProps, ButtonSize, ButtonVariant } from "./button.js";
+export * from "./floating-bar.js";
 export * from "./footer.js";
 export * from "./link.js";
 export * from "./link-hub.js";

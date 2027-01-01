@@ -2,6 +2,7 @@ export { default as AppHeader } from "./AppHeader.svelte";
 export { default as Article } from "./Article.svelte";
 export { default as Avatar } from "./Avatar.svelte";
 export { default as Button } from "./Button.svelte";
+export { default as FloatingBar } from "./FloatingBar.svelte";
 export { default as Footer } from "./Footer.svelte";
 export { default as Alert } from "./Alert.svelte";
 export { default as LinkHub } from "./LinkHub.svelte";

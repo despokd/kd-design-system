@@ -18,3 +18,10 @@
 <Story name="Standalone" args={{ href: "#imprint", standalone: true }}>
   Imprint
 </Story>
+
+<Story
+  name="Current"
+  args={{ href: "#imprint", standalone: true, current: true }}
+>
+  Imprint
+</Story>

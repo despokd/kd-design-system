@@ -6,6 +6,8 @@ export interface LinkProps {
   newTabLabel?: string;
   /** For a link outside running text, such as in a list or footer: as high as a button, so it is easy to hit. */
   standalone?: boolean;
+  /** Marks the page the visitor is on, for a link in a navigation. */
+  current?: boolean;
 }
 
 export const newTabLabel = "(opens in a new tab)";

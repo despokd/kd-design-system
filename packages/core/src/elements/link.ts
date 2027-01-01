@@ -12,13 +12,18 @@ export const link = (
   {
     newTabLabel: label = newTabLabel,
     standalone,
+    current,
     ...native
   }: LinkProps & NativeProps,
   ...content: (Node | string)[]
 ) =>
   h(
     "a",
-    { ...native, class: linkClass({ standalone }) },
+    {
+      ...native,
+      class: linkClass({ standalone }),
+      "aria-current": current ? "page" : undefined,
+    },
     ...content,
     native.target === "_blank" &&
       h("span", { class: "kd-link__hint" }, ` ${label}`),
@@ -32,6 +37,7 @@ export const LinkElement = define<LinkProps & NativeProps>(
     target: undefined,
     newTabLabel,
     standalone: false,
+    current: false,
     rel: undefined,
     download: undefined,
   },

@@ -1,0 +1,8 @@
+.kd-floating-bar {
+  --kd-link-color: var(--kd-text-muted);
+  --kd-link-line: 1px;
+
+  border: 2px solid var(--kd-accent);
+  background: var(--kd-surface);
+  color: var(--kd-text);
+}
