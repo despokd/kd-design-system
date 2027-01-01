@@ -4,9 +4,9 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
 
 ## Validation Context
 
-- **Feature/Epic:** Alert, AppHeader, Article, Avatar, Button, Footer, Link, LinkHub, Switch, ThemeSwitch and Title as web components, for Svelte and for Vue, and their stories, including the recipe LinkPage
+- **Feature/Epic:** Alert, AppHeader, Article, Avatar, Button, FloatingBar, Footer, Link, LinkHub, Switch, ThemeSwitch and Title as web components, for Svelte and for Vue, and their stories, including the recipe LinkPage
 - **Test Date:** 01/01/2027
-- **Covers interface as of:** 1.1.0, which adds Alert, LinkHub and Switch to the components of 1.0.0, and the start page of components.kdomaratius.de
+- **Covers interface as of:** 1.2.0, which adds FloatingBar and the prop `current` of Link to the components of 1.1.0, and the start page of components.kdomaratius.de
 - **Standard version:** 2.5.0
 - **Compliance Status:** ⚠️ CONDITIONAL (screen reader, voice control and independent verification are open)
 - **Verification Independence:** self-reported, by the coding agent that wrote the components
@@ -14,8 +14,8 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
 
 ## 1. Technical Verification
 
-- [x] **Axe-Core:** no findings of any severity, in all 48 stories of all three Storybooks, each in dark and light, through Storybook's `addon-a11y`. Includes `label-content-name-mismatch`. Command: `npm run test:a11y`. The start page had no findings either, in dark and light at 900px and in dark at 360px.
-- [x] **HTML Semantics:** Button is a `button`, or `a` when `href` is set. Switch is a `fieldset` with a `legend` and radio buttons, or with `variant="dropdown"` a `select` inside its `label`. ThemeSwitch is a Switch with three options. LinkHub is a `ul` of links; its lines, board and numbers are hidden from assistive technology, asserted in `e2e/link-hub.spec.ts`. Alert is plain text, and with `announce` a `status`, or an `alert` when critical, asserted in `e2e/alert.spec.ts`. A visually hidden word names the variant in the language of the page; the Japanese sign has an empty text alternative. Link and the links of Footer are `a`, the latter in a `ul`. AppHeader is a `header`, Footer a `footer`, Title an `h1` to `h6`. ARIA is used in one place: `role="img"` with a name for an Avatar made of initials. Landmarks, lists and names are asserted in `e2e/link-page.spec.ts`.
+- [x] **Axe-Core:** no findings of any severity, in all 50 stories of all three Storybooks, each in dark and light, through Storybook's `addon-a11y`. Includes `label-content-name-mismatch`. Command: `npm run test:a11y`. The start page had no findings either, in dark and light at 900px and in dark at 360px.
+- [x] **HTML Semantics:** Button is a `button`, or `a` when `href` is set. Switch is a `fieldset` with a `legend` and radio buttons, or with `variant="dropdown"` a `select` inside its `label`. ThemeSwitch is a Switch with three options. LinkHub is a `ul` of links; its lines, board and numbers are hidden from assistive technology, asserted in `e2e/link-hub.spec.ts`. Alert is plain text, and with `announce` a `status`, or an `alert` when critical, asserted in `e2e/alert.spec.ts`. A visually hidden word names the variant in the language of the page; the Japanese sign has an empty text alternative. Link and the links of Footer are `a`, the latter in a `ul`. AppHeader is a `header`, Footer a `footer`, FloatingBar a plain `div` whose landmarks come from the site, Title an `h1` to `h6`. ARIA is used in one place: `role="img"` with a name for an Avatar made of initials. Landmarks, lists and names are asserted in `e2e/link-page.spec.ts`.
 - [x] **Heading Hierarchy:** the level of Title is a prop, independent of its size. LinkPage has one `h1` and skips no level.
 
 ## 2. Tab Order and Focus Management
@@ -24,9 +24,11 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
 - [x] **Logical Navigation:** DOM order equals visual order, no `tabindex`. `Tab` reaches the button and skips a disabled one. ThemeSwitch is one tab stop that starts at the selected option, and arrow keys move within it. The dropdown opens with Space, arrow keys and Enter choose, and the focus stays on it. All asserted in the e2e tests. The skip link of AppHeader comes first, is visible only while focused and moves the focus to `main`, asserted in `e2e/link-page.spec.ts`.
 - **Captured Focus:** N/A, no overlay.
 
+- [x] **Focus not obscured:** FloatingBar covers the end of the window. The site keeps its height free with `scroll-padding-bottom`, as the JSDoc comment asks. Below 320px window height, such as at 400% zoom, the bar stands in the page instead, asserted in `e2e/floating-bar.spec.ts`.
+
 ## 3. Behavior and Task Return
 
-- [ ] **Screen Reader Test:** not verified, because the agent has no screen reader. The maintainer has to run it; it is still open for 1.1.0.
+- [ ] **Screen Reader Test:** not verified, because the agent has no screen reader. The maintainer has to run it; it is still open for 1.2.0.
   - Pair(s) used: none yet
   - Scenarios to run (`guide-buttons`, `guide-links`): each button is announced with its name and "button", the story "As Link" with its name and "link"; double-tap runs the action on a phone.
   - Scenarios to run (`guide-form-controls`): ThemeSwitch is announced as the group "Theme" with "Dark, radio button, selected, 2 of 3"; arrow keys and double-tap change the theme, and the new option is announced.
@@ -73,6 +75,8 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
 
   The minimal Switch uses "Muted text" for its options, "Secondary" for the selected one and "Quiet hover"; the links of the minimal Footer use "Muted text".
 
+  FloatingBar uses "Muted text" for its links, body text for the current one and the "Primary and secondary border".
+
   Link, Title, Footer and AppHeader use the pairs of body text, muted text, "Secondary", "Primary" and the focus ring. These are new:
 
   | Pair | Foreground | Background | Ratio | Floor | Result |
@@ -84,8 +88,8 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
   | Skip link, light | #ffffff | #14663a | 7.02:1 | 4.5:1 | ✅ |
   | Code in Article, light | #050505 | #e2dccb | 14.88:1 | 4.5:1 | ✅ |
 
-- [x] **Redundancy:** links are underlined, not only coloured. the selected option of ThemeSwitch also has a filled square where the others have an outline; seen in emulated forced colors. Every Switch has these squares, also in the list of a dropdown. What LinkHub shows on its board is the label of the link itself, so nothing is missing without a pointer or on a narrow screen. Alert has a different sign for each variant, and its message has to say what happened. The danger variant of Button adds stripes, and its label names the action. The disabled state adds a dashed border.
-- [~] **Scale / Zoom:** no sideways scrolling at 320 CSS px for the long label, a long title, ThemeSwitch, Switch, Alert, LinkHub and both pages of LinkPage, asserted in the e2e tests. Text resized to 200% without page zoom was not tried; sizes use `rem` and `min-height`.
+- [x] **Redundancy:** links are underlined, not only coloured. The link to the current page has a thicker line and `aria-current`, asserted in `e2e/link.spec.ts`. the selected option of ThemeSwitch also has a filled square where the others have an outline; seen in emulated forced colors. Every Switch has these squares, also in the list of a dropdown. What LinkHub shows on its board is the label of the link itself, so nothing is missing without a pointer or on a narrow screen. Alert has a different sign for each variant, and its message has to say what happened. The danger variant of Button adds stripes, and its label names the action. The disabled state adds a dashed border.
+- [~] **Scale / Zoom:** no sideways scrolling at 320 CSS px for the long label, a long title, ThemeSwitch, Switch, Alert, LinkHub, FloatingBar and both pages of LinkPage, asserted in the e2e tests. Text resized to 200% without page zoom was not tried; sizes use `rem` and `min-height`.
 
 ## 5. Time-Based Media and Motion
 

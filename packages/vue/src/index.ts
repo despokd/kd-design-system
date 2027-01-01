@@ -2,6 +2,7 @@ export { default as AppHeader } from "./AppHeader.vue";
 export { default as Article } from "./Article.vue";
 export { default as Avatar } from "./Avatar.vue";
 export { default as Button } from "./Button.vue";
+export { default as FloatingBar } from "./FloatingBar.vue";
 export { default as Footer } from "./Footer.vue";
 export { default as Alert } from "./Alert.vue";
 export { default as LinkHub } from "./LinkHub.vue";

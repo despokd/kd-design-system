@@ -25,3 +25,10 @@ test("a standalone link is at least 44px high", async ({ page }) => {
   const box = await page.getByRole("link").boundingBox();
   expect(box?.height).toBeGreaterThanOrEqual(44);
 });
+
+test("the link to the page the visitor is on says so", async ({ page }) => {
+  await openStory(page, id("current"));
+  await expect(page.getByRole("link")).toHaveAttribute("aria-current", "page");
+  await openStory(page, id("default"));
+  await expect(page.getByRole("link")).not.toHaveAttribute("aria-current");
+});

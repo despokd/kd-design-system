@@ -295,7 +295,7 @@ Each step is one pull request or several small ones. A component is done only wh
 6. **kdomaratius.de:** all components that homepage draft D needs. Then integration into the website.
 7. **gather-games:** SearchResults, EmbedFrame and its remaining parts.
 8. **contact-reader:** input patterns such as FieldGroup, DateField and ImageCrop. Vuetify is replaced view by view.
-9. **tequilian.de:** FloatingBar.
+9. **tequilian.de (component done):** FloatingBar, and `current` on Link for the navigation inside it. It has one slot; the site decides what goes in. 1.2.0 adds both.
 
 ## What was verified
 

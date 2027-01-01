@@ -26,3 +26,11 @@ export const NewTab: Story = {
 export const Standalone: Story = {
   args: { href: "#imprint", standalone: true, "default-slot": "Imprint" },
 };
+export const Current: Story = {
+  args: {
+    href: "#imprint",
+    standalone: true,
+    current: true,
+    "default-slot": "Imprint",
+  },
+};

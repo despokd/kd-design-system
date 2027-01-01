@@ -2,7 +2,7 @@
 
 KD is a shared design system for personal websites: web components as the default package, plus native Svelte and Vue packages. Version 1.0.0 is named "Neon Genesis Evangelion".
 
-**Status: 1.1.0.** Alert, AppHeader, Article, Avatar, Button, Footer, Link, LinkHub, Switch, ThemeSwitch and Title exist; the other components are planned. `docs/plan.md` holds the architecture, component list, test plan and build order. Read it before any structural work, and update it in the same pull request when a decision changes.
+**Status: 1.2.0.** Alert, AppHeader, Article, Avatar, Button, FloatingBar, Footer, Link, LinkHub, Switch, ThemeSwitch and Title exist; the other components are planned. `docs/plan.md` holds the architecture, component list, test plan and build order. Read it before any structural work, and update it in the same pull request when a decision changes.
 
 ## Architecture
 

@@ -58,6 +58,7 @@ Websites that are not on KD yet load only `base.css` and the switch. `base.css` 
 - Imprint and privacy change completely. `base.scss` moves from `prefers-color-scheme` to `light-dark()`.
 - The archived designs under `/design/` are rebuilt from old screenshots and keep their look.
 - The start page stays dark only. There the switch changes the bar and nothing else.
+- The bar is KD's FloatingBar with a ThemeSwitch as `variant="dropdown" minimal`, so it takes the theme of the rest.
 - The bar becomes one row taller on phones, so `--bar-space` grows with it.
 
 Code that asks `prefers-color-scheme` ignores the switch. Each integration therefore searches for it in CSS, scripts and `<picture>`.

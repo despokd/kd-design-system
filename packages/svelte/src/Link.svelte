@@ -12,13 +12,20 @@
     target,
     newTabLabel = defaultLabel,
     standalone = false,
+    current = false,
     class: className,
     children,
     ...rest
   }: LinkProps & Omit<HTMLAnchorAttributes, keyof LinkProps> = $props();
 </script>
 
-<a {...rest} {href} {target} class={[linkClass({ standalone }), className]}>
+<a
+  aria-current={current ? "page" : undefined}
+  {...rest}
+  {href}
+  {target}
+  class={[linkClass({ standalone }), className]}
+>
   {@render children?.()}{#if target === "_blank"}<span class="kd-link__hint">
       {` ${newTabLabel}`}
     </span>{/if}
