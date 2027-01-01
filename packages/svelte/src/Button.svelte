@@ -19,8 +19,8 @@
     };
 
   let {
-    variant,
-    size,
+    variant = "primary",
+    size = "medium",
     href,
     type = "button",
     disabled = false,
