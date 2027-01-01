@@ -1,0 +1,30 @@
+/* The web component itself takes no part in the layout */
+kd-link {
+  display: contents;
+}
+
+.kd-link {
+  overflow-wrap: anywhere;
+}
+
+.kd-link--standalone {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--kd-control);
+}
+
+.kd-link:focus-visible {
+  outline: 3px solid var(--kd-focus);
+  outline-offset: 3px;
+}
+
+/* Only for screen readers */
+.kd-link__hint {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: pre;
+}

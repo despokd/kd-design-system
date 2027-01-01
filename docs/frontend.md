@@ -16,6 +16,7 @@ These rules hold across major versions. The look of the current one is in `theme
 - Colours, spacing and fonts come from tokens (`--kd-*`). A new colour is a new token with a dark and a light value.
 - Dark and light switch through `data-theme` on `html`; component rules use tokens and never ask which one is active.
 - Style only the component's own classes. To adapt a child, use its props or set a `--kd-*` variable. Selectors that reach into another component break CSS tree shaking and depend on load order.
+- Exception: Article styles plain HTML from a CMS. Its selectors sit in `:where()`, so the class of any component inside wins.
 - Only tokens and page defaults go into `base.css`, because every site loads it.
 - Prefer the state the markup already has (`[aria-pressed=true]`, `:disabled`, `[open]`) over an `is-` class.
 - Components fill their container and set no outer margin. Grid and the page decide the position.
@@ -27,6 +28,7 @@ The A11Y.md file linked in `AGENTS.md` comes first, at its default profile Stand
 - Start from the native element: `button`, `a`, `dialog`, `details`, `input`. Add ARIA only for what it cannot express.
 - Controls are at least 44px high (`--kd-control`) and show a clear focus ring.
 - A word always accompanies a status colour.
+- Every page has a skip link, one `h1`, and `<main id="main" tabindex="-1">`. AppHeader brings the link, the page brings the rest.
 - Every field has a visible label. An icon-only button requires a `label` prop.
 - Buttons name verb and object: "Copy code".
 - Repeated actions name their target: "Delete entry 3", not "Delete".

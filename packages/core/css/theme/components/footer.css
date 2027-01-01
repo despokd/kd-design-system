@@ -1,0 +1,11 @@
+.kd-footer {
+  border-top: 2px solid var(--kd-accent);
+  color: var(--kd-text-muted);
+}
+
+.kd-footer--minimal {
+  --kd-link-color: var(--kd-text-muted);
+  --kd-link-line: 1px;
+
+  border: 0;
+}

@@ -102,7 +102,7 @@ A website ships the CSS of the components it uses, including the theme's part, a
 - Components can also be imported one by one: `import Button from "@despokd/kd-design-system-svelte/Button"`.
 - `kd.css` with everything exists for pages without a build step. Websites with a bundler do not use it.
 
-**One adjustment in the Rollup sites:** the small `css` plugin in the build of kdomaratius.de collects every stylesheet Rollup has read, including those of dropped components. In the trial, the shared import therefore shipped all CSS. Single imports work as they are; keeping only stylesheets whose importer is in the final bundle fixes the shared import too. The plugin in gather-games follows the same approach and needs the same check. Both changes belong to the integration steps 5 and 6.
+**One adjustment in the Rollup sites:** the small `css` plugin in the build of kdomaratius.de collects every stylesheet Rollup has read, including those of dropped components. In the trial, the shared import therefore shipped all CSS. Single imports work as they are; keeping only stylesheets whose importer is in the final bundle fixes the shared import too. The plugin in gather-games follows the same approach and needs the same check. Both changes belong to the integration steps 6 and 7.
 
 The packages have no runtime dependency except `@despokd/kd-design-system`. Svelte and Vue are peer dependencies.
 
@@ -126,7 +126,7 @@ Rules that make this work:
 - **One theme per major version.** Websites choose the design by choosing the major version and upgrade when they are ready. Shipping several themes at once would mean testing every component in each of them.
 - **The previous major version** gets fixes on its own branch as long as a website uses it.
 
-The vertical slice (step 4) proves the split: Button, Modal and Tile are also rendered with a deliberately different throwaway theme. If that requires a template change, the split is wrong and gets fixed before more components follow.
+The vertical slice (step 5) proves the split: Button, Modal and Tile are also rendered with a deliberately different throwaway theme. If that requires a template change, the split is wrong and gets fixed before more components follow.
 
 ### Token names
 
@@ -184,8 +184,8 @@ The [KD artifact](https://claude.ai/artifact/BcFCdETCRzAsM8dcYPeSL5) has 49 comp
 | FormDialog | Modal, TextField, DateField, FieldGroup, Button | contact-reader |
 | GameTile | Tile, Media, StatusBadge, Button | gather-games |
 | InlineForm | TextField, Button | gather-games |
-| LinkButton | Button with a slot for the number | linky |
 | LinkCard | Tile, Media | kdomaratius.de |
+| LinkPage | AppHeader, Avatar, Title, Button, Article, Footer, ThemeSwitch | linky |
 | ReferenceRow | Row, Media, Title | kdomaratius.de |
 | SnippetRow | Disclosure, Tag, CodeBlock | kdomaratius.de |
 
@@ -287,11 +287,12 @@ Each step is one pull request or several small ones. A component is done only wh
 1. **Scaffold and Button (done):** workspaces, TypeScript, lint, CI, tokens and fonts from the artifact, Storybooks. From here on the repository is the source, and the artifact only follows.
 2. **Web components (done):** the default package, with Button and ThemeSwitch.
 3. **ThemeSwitch:** the component is done. Open from the [plan](theme-switch.md): the first npm version and linky. Independent of the slice, either can come first.
-4. **Vertical slice:** Modal, Media, Tile and the recipe LinkCard, with every kind of test from the table and the throwaway theme. After this it is clear whether the structure holds.
-5. **kdomaratius.de:** all components that homepage draft D needs. `1.0.0-alpha` on npm, then integration into the website.
-6. **gather-games and linky:** SearchResults, EmbedFrame and the remaining parts of these sites.
-7. **contact-reader:** input patterns such as FieldGroup, DateField and ImageCrop. Vuetify is replaced view by view.
-8. **tequilian.de:** FloatingBar. Then 1.0.0.
+4. **linky (components done):** AppHeader, Article, Avatar, Footer, Link, Title, a full-width Button and the recipe LinkPage. AppHeader, Footer and ThemeSwitch have a `minimal` variant that follows the small header and footer linky has today. Open: the integration into the website, after the first npm version.
+5. **Vertical slice:** Modal, Media, Tile and the recipe LinkCard, with every kind of test from the table and the throwaway theme. After this it is clear whether the structure holds.
+6. **kdomaratius.de:** all components that homepage draft D needs. `1.0.0-alpha` on npm, then integration into the website.
+7. **gather-games:** SearchResults, EmbedFrame and its remaining parts.
+8. **contact-reader:** input patterns such as FieldGroup, DateField and ImageCrop. Vuetify is replaced view by view.
+9. **tequilian.de:** FloatingBar. Then 1.0.0.
 
 ## What was verified
 
@@ -313,4 +314,4 @@ Still open: building in the real websites, packed packages in Rollup and SvelteK
 ## Open points
 
 - **npm name:** `@despokd/…` requires an npm account or organisation called `despokd`. No package exists under that name yet; the account itself has not been checked.
-- **Homepage draft D** is not confirmed as the direction for kdomaratius.de. This only affects step 5.
+- **Homepage draft D** is not confirmed as the direction for kdomaratius.de. This only affects step 6.

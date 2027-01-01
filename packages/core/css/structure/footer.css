@@ -1,0 +1,33 @@
+/* The web component itself takes no part in the layout */
+kd-footer {
+  display: contents;
+}
+
+.kd-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kd-space-1) var(--kd-space-4);
+  padding: var(--kd-space-3);
+}
+
+.kd-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kd-space-1) var(--kd-space-3);
+  margin: 0;
+  padding: 0;
+  /* With `none`, Safari would no longer announce a list */
+  list-style: "";
+}
+
+.kd-footer--minimal {
+  justify-content: center;
+  padding-block: var(--kd-space-1);
+  font-size: 1rem;
+}
+
+.kd-footer--minimal .kd-footer__links {
+  justify-content: center;
+}

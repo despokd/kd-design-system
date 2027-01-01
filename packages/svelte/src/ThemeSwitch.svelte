@@ -5,6 +5,7 @@
     setTheme,
     themeLabels,
     themes,
+    themeSwitchClass,
     type Theme,
     type ThemeSwitchProps,
   } from "@despokd/kd-design-system/shared";
@@ -17,6 +18,7 @@
   let {
     label = "Theme",
     labels = themeLabels,
+    minimal = false,
     class: className,
     ...rest
   }: Props = $props();
@@ -27,11 +29,14 @@
   onMount(() => onThemeChange((next) => (theme = next)));
 </script>
 
-<fieldset {...rest} class={["kd-theme-switch", className]}>
+<fieldset {...rest} class={[themeSwitchClass({ minimal }), className]}>
   <legend class="kd-theme-switch__label">{label}</legend>
   <div class="kd-theme-switch__options">
     {#each themes as option (option)}
-      <label class="kd-theme-switch__option">
+      <label
+        class="kd-theme-switch__option"
+        title={minimal ? labels[option] : undefined}
+      >
         <input
           type="radio"
           {name}
@@ -39,7 +44,7 @@
           checked={theme === option}
           onchange={() => setTheme(option)}
         />
-        {labels[option]}
+        <span class="kd-theme-switch__text">{labels[option]}</span>
       </label>
     {/each}
   </div>

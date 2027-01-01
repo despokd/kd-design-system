@@ -1,0 +1,55 @@
+/* The web component itself takes no part in the layout */
+kd-app-header {
+  display: contents;
+}
+
+.kd-app-header {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kd-space-1) var(--kd-space-3);
+  padding: var(--kd-space-1) var(--kd-space-3);
+}
+
+.kd-app-header__home {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kd-space-1);
+  min-height: var(--kd-control);
+  overflow-wrap: anywhere;
+}
+
+.kd-app-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kd-space-1) var(--kd-space-3);
+}
+
+/* Out of sight until it gets the focus */
+.kd-app-header__skip {
+  position: absolute;
+  z-index: 1;
+  inset: var(--kd-space-1) auto auto var(--kd-space-1);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--kd-control);
+  padding: 0 1.2em;
+}
+
+.kd-app-header__skip:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.kd-app-header__home:focus-visible,
+.kd-app-header__skip:focus-visible {
+  outline: 3px solid var(--kd-focus);
+  outline-offset: 3px;
+}
+
+.kd-app-header--minimal {
+  justify-content: center;
+  gap: 0 var(--kd-space-1);
+}

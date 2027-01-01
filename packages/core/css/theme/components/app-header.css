@@ -1,0 +1,33 @@
+.kd-app-header {
+  border-bottom: 2px solid var(--kd-accent);
+  background: var(--kd-surface);
+}
+
+.kd-app-header__home {
+  color: var(--kd-text);
+  font: 900 2rem/1 var(--kd-font-title);
+  letter-spacing: -0.027em;
+  text-decoration: none;
+}
+
+.kd-app-header__home:hover {
+  color: var(--kd-accent-text);
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+}
+
+.kd-app-header__skip {
+  background: var(--kd-focus);
+  color: var(--kd-on-accent);
+  font-weight: 600;
+}
+
+.kd-app-header--minimal {
+  border: 0;
+  background: transparent;
+}
+
+.kd-app-header--minimal .kd-app-header__home {
+  font: 600 1.25rem/1.2 var(--kd-font);
+  letter-spacing: normal;
+}

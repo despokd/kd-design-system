@@ -32,6 +32,15 @@ export const Disabled: Story = {
 export const WithLeading: Story = {
   args: { variant: "secondary", leading: "01", default: "Open project" },
 };
+export const FullWidth: Story = {
+  args: {
+    variant: "secondary",
+    size: "large",
+    fullWidth: true,
+    leading: "01",
+    default: "Open project",
+  },
+};
 export const AsLink: Story = {
   args: { variant: "secondary", href: "#projects", default: "View projects" },
 };

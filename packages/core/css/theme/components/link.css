@@ -1,0 +1,44 @@
+.kd-link {
+  color: var(--kd-link-color, var(--kd-accent-text));
+  text-decoration: underline var(--kd-link-line, 2px);
+  text-underline-offset: 4px;
+}
+
+.kd-link:hover {
+  background: var(--kd-accent);
+  color: var(--kd-on-accent);
+  text-decoration-color: transparent;
+}
+
+.kd-link:active {
+  background: var(--kd-accent-text);
+}
+
+/* Arrow for links that open a new tab */
+.kd-link[target="_blank"]::after {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 0.55em;
+  height: 0.55em;
+  margin-inline-start: 0.3em;
+  background: currentColor;
+  clip-path: polygon(
+    20% 0,
+    100% 0,
+    100% 80%,
+    80% 80%,
+    80% 34%,
+    14% 100%,
+    0 86%,
+    66% 20%,
+    20% 20%
+  );
+}
+
+@media (forced-colors: active) {
+  .kd-link[target="_blank"]::after {
+    background: LinkText;
+    forced-color-adjust: none;
+  }
+}

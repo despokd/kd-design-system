@@ -49,9 +49,25 @@ test("is one tab stop, arrow keys change the theme", async ({ page }) => {
 test("options are 44px high and fit a 320px screen", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await openStory(page, "patterns-themeswitch--translated");
-  const box = await page.getByText("Dunkel", { exact: true }).boundingBox();
+  const box = await page.locator("label", { hasText: "Dunkel" }).boundingBox();
   expect(box?.height).toBeGreaterThanOrEqual(44);
   await expectNoSidewaysScroll(page);
+});
+
+test("minimal: icons keep their names, size and keyboard", async ({ page }) => {
+  await openStory(page, "patterns-themeswitch--minimal");
+  await expect(page.getByRole("group", { name: "Theme" })).toBeVisible();
+  for (const name of ["System", "Dark", "Light"]) {
+    await expect(option(page, name)).toBeVisible();
+    await expect(page.getByTitle(name)).toBeVisible();
+    const box = await page.getByTitle(name).boundingBox();
+    expect(box?.width).toBeGreaterThanOrEqual(44);
+    expect(box?.height).toBeGreaterThanOrEqual(44);
+  }
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("ArrowRight");
+  await expect(option(page, "Light")).toBeFocused();
+  await expect(html(page)).toHaveAttribute("data-theme", "light");
 });
 
 test("several switches on a page stay independent and in step", async ({
@@ -59,7 +75,7 @@ test("several switches on a page stay independent and in step", async ({
 }) => {
   await page.goto("/iframe.html?id=patterns-themeswitch--docs&viewMode=docs");
   const groups = page.locator("fieldset.kd-theme-switch");
-  await expect(groups).toHaveCount(3);
+  await expect(groups).toHaveCount(4);
   for (const group of await groups.all())
     await expect(group.locator("input:checked")).toHaveValue("dark");
 });

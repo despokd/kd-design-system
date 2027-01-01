@@ -24,6 +24,7 @@
   let {
     variant = "primary",
     size = "medium",
+    fullWidth = false,
     href,
     type = "button",
     disabled = false,
@@ -33,7 +34,10 @@
     ...rest
   }: Props = $props();
 
-  const classes = $derived([buttonClass({ variant, size }), className]);
+  const classes = $derived([
+    buttonClass({ variant, size, fullWidth }),
+    className,
+  ]);
 </script>
 
 {#snippet content()}

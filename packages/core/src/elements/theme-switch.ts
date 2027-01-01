@@ -5,6 +5,7 @@ import {
   setTheme,
   themeLabels,
   themes,
+  themeSwitchClass,
   type ThemeSwitchProps,
 } from "../theme.js";
 import { define, h } from "./define.js";
@@ -13,8 +14,8 @@ let count = 0;
 
 export const ThemeSwitchElement = define<Required<ThemeSwitchProps>>(
   "kd-theme-switch",
-  { label: "Theme", labels: themeLabels },
-  ({ label, labels }) => {
+  { label: "Theme", labels: themeLabels, minimal: false },
+  ({ label, labels, minimal }) => {
     const name = `kd-theme-${++count}`;
     const options = themes.map((option) => {
       const checked = option === getTheme();
@@ -22,14 +23,14 @@ export const ThemeSwitchElement = define<Required<ThemeSwitchProps>>(
       input.addEventListener("change", () => setTheme(option));
       return h(
         "label",
-        { class: "kd-theme-switch__option" },
+        { class: "kd-theme-switch__option", title: minimal && labels[option] },
         input,
-        labels[option],
+        h("span", { class: "kd-theme-switch__text" }, labels[option]),
       );
     });
     return h(
       "fieldset",
-      { class: "kd-theme-switch" },
+      { class: themeSwitchClass({ minimal }) },
       h("legend", { class: "kd-theme-switch__label" }, label),
       h("div", { class: "kd-theme-switch__options" }, ...options),
     );

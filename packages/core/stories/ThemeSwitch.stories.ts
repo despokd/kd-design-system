@@ -12,6 +12,7 @@ export default meta;
 type Story = StoryObj<ThemeSwitchProps>;
 
 export const Default: Story = {};
+export const Minimal: Story = { args: { minimal: true } };
 export const Translated: Story = {
   args: {
     label: "Farbschema",

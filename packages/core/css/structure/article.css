@@ -1,0 +1,57 @@
+/* The web component itself takes no part in the layout */
+kd-article {
+  display: contents;
+}
+
+/*
+ * Styles plain HTML inside. :where() keeps these rules weaker than any class,
+ * so components in the text keep their own look.
+ */
+.kd-article {
+  max-width: 68ch;
+  overflow-wrap: break-word;
+}
+
+:where(.kd-article) :where(h2, h3, h4) {
+  margin: 1.6em 0 0.5em;
+  line-height: 1.2;
+}
+
+:where(.kd-article) :where(p, ul, ol, dl, blockquote, pre, figure) {
+  margin: 0 0 2em;
+}
+
+:where(.kd-article) :where(ul, ol) {
+  padding-inline-start: 1.5em;
+}
+
+:where(.kd-article) :where(li ul, li ol) {
+  margin-bottom: 0;
+}
+
+:where(.kd-article) dd {
+  margin: 0 0 0.6em;
+}
+
+:where(.kd-article) img {
+  max-width: 100%;
+  height: auto;
+}
+
+:where(.kd-article) pre {
+  white-space: pre-wrap;
+}
+
+:where(.kd-article) :where(h2, h3, h4):where(:first-child) {
+  margin-top: 0;
+}
+
+:where(.kd-article)
+  :where(p, ul, ol, dl, blockquote, pre, figure):where(:last-child) {
+  margin-bottom: 0;
+}
+
+:where(.kd-article) a:focus-visible {
+  outline: 3px solid var(--kd-focus);
+  outline-offset: 3px;
+}
