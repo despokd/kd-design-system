@@ -2,7 +2,7 @@
 
 KD is a shared design system for personal websites: one framework-free core plus native Svelte and Vue packages. Version 1.0.0 is named "Neon Genesis Evangelion".
 
-**Status: planning.** No package code exists yet. `docs/plan.md` holds the architecture, component list, test plan and build order. Read it before any structural work, and update it in the same pull request when a decision changes.
+**Status: alpha.** Button exists; the other components are planned. `docs/plan.md` holds the architecture, component list, test plan and build order. Read it before any structural work, and update it in the same pull request when a decision changes.
 
 ## Architecture
 
@@ -36,10 +36,17 @@ These follow from how one website or tool works today. Keep them while the reaso
 - KD's CSS stays outside cascade layers.
 - Fonts are self-hosted, in a stylesheet separate from `base.css`.
 
+## Checks
+
+`npm run lint`, `check` and `test:parity` are fast. `npm run test:a11y` checks every story with Storybook's `addon-a11y`, in dark and light; it needs `npm run build` first. `npm run test:e2e` tests the built Storybooks: run `build` and `build:storybook` first.
+
+Update `REPORT.md` when a component or its contrast changes.
+
 ## Where to look
 
 - `docs/frontend.md`: CSS, accessibility, component API, Svelte and Vue rules. Read before touching a component, style or story.
 - `docs/themes/neon-genesis-evangelion.md`: the look of 1.x. Read before changing anything visible.
+- `docs/theme-switch.md`: how the switch for system, dark and light works, and how each website adopts it.
 - `.agents/skills/add-component`: building or changing a package component.
 - `.agents/skills/compose-recipe`: building something site-specific, or deciding whether it belongs in the packages.
 - `.agents/skills/write-e2e-test`: writing, updating or debugging a Playwright test.

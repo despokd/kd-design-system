@@ -1,0 +1,56 @@
+{
+  "name": "kd-design-system-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "npm run build -w @despokd/kd-design-system && npm run build -w @despokd/kd-design-system-svelte -w @despokd/kd-design-system-vue",
+    "build:storybook": "npm run build:storybook --workspaces --if-present",
+    "check": "npm run check --workspaces --if-present && tsc -p tsconfig.tools.json",
+    "format": "prettier --write .",
+    "lint": "prettier --check . && eslint .",
+    "storybook:svelte": "npm run storybook -w @despokd/kd-design-system-svelte",
+    "storybook:vue": "npm run storybook -w @despokd/kd-design-system-vue",
+    "test:a11y": "vitest run",
+    "test:e2e": "playwright test",
+    "test:packages": "node scripts/test-packages.mjs",
+    "test:parity": "node scripts/check-parity.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.63.0",
+    "@storybook/addon-a11y": "^11.1.2",
+    "@storybook/addon-docs": "^11.1.2",
+    "@storybook/addon-themes": "^11.1.2",
+    "@storybook/addon-vitest": "^11.1.2",
+    "@storybook/svelte-vite": "^11.1.2",
+    "@storybook/vue3-vite": "^11.1.2",
+    "@sveltejs/package": "^3.0.3",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@types/node": "^24.19.5",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vitest/browser-playwright": "^5.1.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-svelte": "^3.24.1",
+    "eslint-plugin-vue": "^10.14.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-svelte": "^4.2.0",
+    "sirv-cli": "^3.0.1",
+    "storybook": "^11.1.2",
+    "svelte": "^5.64.0",
+    "svelte-check": "^4.8.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.79.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.48",
+    "vue-tsc": "^3.4.5"
+  }
+}

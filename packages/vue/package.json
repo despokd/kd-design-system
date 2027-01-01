@@ -1,0 +1,43 @@
+{
+  "name": "@despokd/kd-design-system-vue",
+  "version": "1.0.0-alpha.0",
+  "description": "KD design system: Vue components",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/despokd/kd-design-system.git",
+    "directory": "packages/vue"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.vue.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "scripts": {
+    "build": "vite build && vue-tsc -p tsconfig.build.json",
+    "build:storybook": "storybook build --disable-telemetry -o storybook-static",
+    "check": "vue-tsc -p tsconfig.json --noEmit",
+    "storybook": "storybook dev -p 6007 --disable-telemetry --no-open"
+  },
+  "dependencies": {
+    "@despokd/kd-design-system": "1.0.0-alpha.0"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  }
+}

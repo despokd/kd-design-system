@@ -1,0 +1,48 @@
+/* Theme of 1.x: Neon Genesis Evangelion. Each color is light-dark(light, dark). */
+:root {
+  color-scheme: light dark;
+
+  --kd-surface: light-dark(#f6f3ec, #050505);
+  --kd-surface-1: light-dark(#ece7da, #140b03);
+  --kd-surface-2: light-dark(#e2dccb, #1d1206);
+  --kd-text: light-dark(#050505, #f6f3ec);
+  --kd-text-muted: light-dark(#4b4639, #cfc8ba);
+  --kd-border: light-dark(#b8ad97, #7a4312);
+  --kd-accent: light-dark(#b84a00, #ff8a1f);
+  --kd-accent-text: light-dark(#9c3f00, #ff9a3c);
+  --kd-on-accent: light-dark(#ffffff, #050505);
+  --kd-success: light-dark(#14663a, #6fe39a);
+  --kd-danger: light-dark(#c4200f, #ff3b2f);
+  --kd-danger-text: light-dark(#b01a0c, #ff5a4d);
+  --kd-danger-surface: light-dark(#f6dcd6, #230606);
+  --kd-inactive: light-dark(#ddd5c3, #2b1705);
+  --kd-inverse: light-dark(#050505, #f6f3ec);
+  --kd-inverse-border: light-dark(#3b3833, #d9d4c8);
+  --kd-focus: light-dark(#14663a, #6fe39a);
+
+  --kd-code-keyword: light-dark(#9c3f00, #ff9a3c);
+  --kd-code-string: light-dark(#14663a, #6fe39a);
+  --kd-code-value: light-dark(#6b5200, #ffd75e);
+  --kd-code-name: light-dark(#1a559c, #7fb8ff);
+  --kd-code-comment: light-dark(#665d4a, #b0a690);
+
+  --kd-space-1: 8px;
+  --kd-space-2: 12px;
+  --kd-space-3: 20px;
+  --kd-space-4: 36px;
+  --kd-space-5: 72px;
+  --kd-space-6: 120px;
+  --kd-control: 44px;
+
+  --kd-font: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+  --kd-font-code: "IBM Plex Mono", monospace;
+  --kd-font-title: "Noto Serif", "Times New Roman", serif;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}

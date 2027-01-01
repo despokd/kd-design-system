@@ -1,0 +1,35 @@
+.kd-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  max-width: 100%;
+  min-height: var(--kd-control);
+  margin: 0;
+  padding: 0.35em 1.2em;
+  font: 600 1.0625rem/1.2 var(--kd-font);
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.kd-button--large {
+  min-height: calc(var(--kd-control) + 16px);
+  font-size: 1.375rem;
+}
+
+.kd-button:disabled {
+  cursor: not-allowed;
+}
+
+.kd-button:focus-visible {
+  outline: 3px solid var(--kd-focus);
+  outline-offset: 3px;
+}
+
+.kd-button__leading {
+  display: inline-flex;
+  flex: none;
+}

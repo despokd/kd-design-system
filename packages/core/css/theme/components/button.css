@@ -1,0 +1,73 @@
+.kd-button {
+  border: 2px solid var(--kd-accent);
+  border-radius: 0;
+  background: var(--kd-accent);
+  color: var(--kd-on-accent);
+}
+
+.kd-button:hover {
+  border-color: var(--kd-text);
+  background: var(--kd-text);
+  color: var(--kd-surface);
+}
+
+.kd-button--secondary {
+  background: transparent;
+  color: var(--kd-accent-text);
+}
+
+.kd-button--secondary:hover {
+  border-color: var(--kd-accent);
+  background: var(--kd-accent);
+  color: var(--kd-on-accent);
+}
+
+.kd-button--quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--kd-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.kd-button--quiet:hover {
+  border-color: var(--kd-surface-2);
+  background: var(--kd-surface-2);
+  color: var(--kd-text);
+}
+
+/* Warning stripes on the leading edge */
+.kd-button--danger {
+  padding-inline-start: 44px;
+  border-color: var(--kd-danger-text);
+  background: repeating-linear-gradient(
+      -60deg,
+      var(--kd-danger) 0 8px,
+      var(--kd-surface) 8px 16px
+    )
+    0 0/28px 100% no-repeat var(--kd-surface);
+  color: var(--kd-danger-text);
+}
+
+.kd-button--danger:hover {
+  border-color: var(--kd-danger);
+  background: var(--kd-danger);
+  color: var(--kd-on-accent);
+}
+
+.kd-button:active {
+  border-color: var(--kd-accent-text);
+  background: var(--kd-accent-text);
+  color: var(--kd-on-accent);
+}
+
+.kd-button--danger:active {
+  border-color: var(--kd-danger-text);
+  background: var(--kd-danger-text);
+}
+
+.kd-button:disabled {
+  border: 2px dashed var(--kd-border);
+  background: transparent;
+  color: var(--kd-text-muted);
+}
