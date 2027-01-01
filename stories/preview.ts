@@ -32,7 +32,8 @@ export const preview = {
       },
     },
   },
-  initialGlobals: { theme: "dark" },
+  // The accessibility tests run every story once per theme
+  initialGlobals: { theme: import.meta.env.STORYBOOK_THEME ?? "dark" },
   loaders: [
     ({ globals }: { globals: Record<string, unknown> }) => {
       document.documentElement.dataset.theme = String(globals.theme);

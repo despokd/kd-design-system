@@ -1,22 +1,8 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
 
-export type Theme = "dark" | "light";
-
-export async function openStory(page: Page, id: string, theme: Theme = "dark") {
-  await page.goto(
-    `/iframe.html?id=${id}&viewMode=story&globals=theme:${theme}`,
-  );
-  await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
-}
-
-export async function expectAccessible(page: Page, include: string) {
-  // axe ships this rule disabled; A11Y.md requires it
-  const { violations } = await new AxeBuilder({ page })
-    .include(include)
-    .options({ rules: { "label-content-name-mismatch": { enabled: true } } })
-    .analyze();
-  expect(violations).toEqual([]);
+export async function openStory(page: Page, id: string) {
+  await page.goto(`/iframe.html?id=${id}&viewMode=story`);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 }
 
 export async function expectNoSidewaysScroll(page: Page) {

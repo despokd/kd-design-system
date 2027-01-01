@@ -17,12 +17,9 @@ Requires Node 22.12 or newer.
 ```sh
 npm install
 npm run build
-npm run dev                # test page
 npm run storybook:svelte   # port 6006
 npm run storybook:vue
 ```
-
-`npm run build:preview` collects the built test page and both Storybooks in `preview/`, a static folder that any web server can host. Build those three first.
 
 ## Using it
 

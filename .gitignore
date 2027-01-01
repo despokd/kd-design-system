@@ -4,4 +4,3 @@ storybook-static/
 test-results/
 playwright-report/
 *.tgz
-preview/

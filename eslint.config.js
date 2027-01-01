@@ -11,7 +11,6 @@ export default defineConfig(
     "**/dist/",
     "**/storybook-static/",
     "**/.svelte-kit/",
-    "preview/",
     "playwright-report/",
     "test-results/",
   ]),

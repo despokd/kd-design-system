@@ -4,19 +4,19 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
 
 ## Validation Context
 
-- **Feature/Epic:** Button for Svelte and Vue, its stories and the test page
-- **Test Date:** 12/31/2026
+- **Feature/Epic:** Button for Svelte and Vue, and its stories
+- **Test Date:** 01/01/2027
 - **Covers interface as of:** 1.0.0-alpha.0, first implementation of Button
 - **Standard version:** 2.5.0
 - **Compliance Status:** ⚠️ CONDITIONAL (screen reader, voice control and independent verification are open)
 - **Verification Independence:** self-reported, by the coding agent that wrote the component
-- **Static gate (`verify-a11y.py`):** PASS (0 errors, 1 warning: verification is self-reported) — run on: 2026-12-31, over the versioned files
+- **Static gate (`verify-a11y.py`):** PASS (0 errors, 1 warning: verification is self-reported) — run on: 2027-01-01, over the versioned files
 
 ## 1. Technical Verification
 
-- [x] **Axe-Core:** no findings of any severity, in all 9 stories of both Storybooks and on the test page, each in dark and light. Includes `label-content-name-mismatch`. Command: `npm run test:e2e`.
+- [x] **Axe-Core:** no findings of any severity, in all 9 stories of both Storybooks, each in dark and light, through Storybook's `addon-a11y`. Includes `label-content-name-mismatch`. Command: `npm run test:a11y`.
 - [x] **HTML Semantics:** `button`, or `a` when `href` is set. No ARIA roles.
-- [x] **Heading Hierarchy:** the test page has one `h1`, an `h2` per framework and `h3` per group. Button renders no heading.
+- **Heading Hierarchy:** N/A, Button renders no heading.
 
 ## 2. Tab Order and Focus Management
 
@@ -28,10 +28,10 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
 
 - [ ] **Screen Reader Test:** not verified, because the agent has no screen reader. The maintainer has to run it before the first npm release.
   - Pair(s) used: none yet
-  - Scenarios to run (`guide-buttons`, `guide-links`): each button is announced with its name and "button", the story "As Link" with its name and "link"; double-tap runs the action on a phone; the result line of the test page is announced after a press (`guide-toasts-notifications`); the landmarks and the "Theme" group of the test page are announced by role and name (`guide-navigation`).
+  - Scenarios to run (`guide-buttons`, `guide-links`): each button is announced with its name and "button", the story "As Link" with its name and "link"; double-tap runs the action on a phone.
 - [~] **Voice Control:** names compared with visible labels by reading and by axe. Not tried with a voice control tool, because the agent has none; the maintainer has to run it.
-- [~] **Interactive states inventoried:** default, focus, disabled and link were **navigated** in tests; hover and pressed were **code-read** and their contrast computed. `guide-buttons` keyboard scenarios passed: focus with a visible ring, Enter and Space run the action. `guide-toasts-notifications`: focus stays on the pressed button, the line never disappears (code-read). `guide-navigation`: N/A for the skip link and menu, the test page has neither.
-- [~] **Status Change:** the result line of the test page has `role="status"` and changes its text, asserted in `e2e/test-page.spec.ts`. Whether it is spoken needs the screen reader test.
+- [~] **Interactive states inventoried:** default, focus, disabled and link were **navigated** in tests; hover and pressed were **code-read** and their contrast computed. `guide-buttons` keyboard scenarios passed: focus with a visible ring, Enter and Space run the action.
+- **Status Change:** N/A, Button announces nothing itself.
 - **Form Filling:** N/A, no fields.
 
 ## 4. Visual Perception and Comprehension
@@ -42,8 +42,6 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
   | :--- | :--- | :--- | ---: | ---: | :--- |
   | Body text, dark | #f6f3ec | #050505 | 18.39:1 | 4.5:1 | ✅ |
   | Muted text, disabled label, dark | #cfc8ba | #050505 | 12.25:1 | 4.5:1 | ✅ |
-  | Result line (test page), dark | #f6f3ec | #140b03 | 17.56:1 | 4.5:1 | ✅ |
-  | Section title (test page), dark | #ff9a3c | #1d1206 | 8.71:1 | 4.5:1 | ✅ |
   | Primary label, dark | #050505 | #ff8a1f | 8.64:1 | 4.5:1 | ✅ |
   | Primary hover label, dark | #050505 | #f6f3ec | 18.39:1 | 4.5:1 | ✅ |
   | Pressed label, dark | #050505 | #ff9a3c | 9.65:1 | 4.5:1 | ✅ |
@@ -56,8 +54,6 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
   | Focus ring, dark | #6fe39a | #050505 | 12.74:1 | 3:1 | ✅ |
   | Body text, light | #050505 | #f6f3ec | 18.39:1 | 4.5:1 | ✅ |
   | Muted text, disabled label, light | #4b4639 | #f6f3ec | 8.48:1 | 4.5:1 | ✅ |
-  | Result line (test page), light | #050505 | #ece7da | 16.51:1 | 4.5:1 | ✅ |
-  | Section title (test page), light | #9c3f00 | #e2dccb | 4.91:1 | 4.5:1 | ✅ |
   | Primary label, light | #ffffff | #b84a00 | 5.23:1 | 4.5:1 | ✅ |
   | Primary hover label, light | #f6f3ec | #050505 | 18.39:1 | 4.5:1 | ✅ |
   | Pressed label, light | #ffffff | #9c3f00 | 6.72:1 | 4.5:1 | ✅ |
@@ -70,7 +66,7 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
   | Focus ring, light | #14663a | #f6f3ec | 6.33:1 | 3:1 | ✅ |
 
 - [x] **Redundancy:** the danger variant adds stripes, and its label names the action. The disabled state adds a dashed border.
-- [~] **Scale / Zoom:** no sideways scrolling at 320 CSS px for the long label and the test page, asserted in the e2e tests. Text resized to 200% without page zoom was not tried; sizes use `rem` and `min-height`.
+- [~] **Scale / Zoom:** no sideways scrolling at 320 CSS px for the long label, asserted in the e2e tests. Text resized to 200% without page zoom was not tried; sizes use `rem` and `min-height`.
 
 ## 5. Time-Based Media and Motion
 

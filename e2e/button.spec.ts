@@ -1,31 +1,7 @@
 import { expect, test } from "@playwright/test";
-import {
-  expectAccessible,
-  expectNoSidewaysScroll,
-  openStory,
-} from "./story.js";
+import { expectNoSidewaysScroll, openStory } from "./story.js";
 
 const id = (story: string) => `primitives-button--${story}`;
-
-const stories = [
-  "primary",
-  "secondary",
-  "quiet",
-  "danger",
-  "large",
-  "disabled",
-  "with-leading",
-  "as-link",
-  "long-text",
-];
-
-for (const story of stories)
-  for (const theme of ["dark", "light"] as const)
-    test(`${story} is accessible in ${theme}`, async ({ page }) => {
-      await openStory(page, id(story), theme);
-      await expect(page.locator(".kd-button")).toBeVisible();
-      await expectAccessible(page, "#storybook-root");
-    });
 
 for (const key of ["Enter", "Space"])
   test(`${key} presses the focused button`, async ({ page }) => {

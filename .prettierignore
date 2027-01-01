@@ -5,5 +5,4 @@ docs
 .agents
 package-lock.json
 *.md
-preview/
 .svelte-kit/

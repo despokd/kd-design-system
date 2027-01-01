@@ -38,7 +38,7 @@ These follow from how one website or tool works today. Keep them while the reaso
 
 ## Checks
 
-`npm run lint`, `check` and `test:parity` are fast. `npm run test:e2e` tests built files: run `build`, `build:storybook` and `build:test-page` first. Appearance tests are skipped outside CI unless `SCREENSHOTS=1` is set, because fonts render differently per system.
+`npm run lint`, `check` and `test:parity` are fast. `npm run test:a11y` checks every story with Storybook's `addon-a11y`, in dark and light; it needs `npm run build` first. `npm run test:e2e` tests the built Storybooks: run `build` and `build:storybook` first.
 
 Update `REPORT.md` when a component or its contrast changes.
 

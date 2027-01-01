@@ -34,7 +34,6 @@ kd-design-system/
 │  │  └─ src/               prop types, class names, framework-free logic
 │  ├─ svelte/               @despokd/kd-design-system-svelte, with .storybook/
 │  └─ vue/                  @despokd/kd-design-system-vue, with .storybook/
-├─ apps/test-page/          every state of the components, Svelte next to Vue
 ├─ stories/                 example data and preview settings shared by both Storybooks
 └─ e2e/                     Playwright tests, written once for both
 ```
@@ -96,11 +95,10 @@ A future major version may replace the whole look, for example with one inspired
 | --- | --- | --- |
 | Token values, fonts, shapes, borders, motion, decoration | `css/theme/` | replaced |
 | Design rules and tone | `docs/themes/<name>.md` | new file |
-| Reference screenshots | `e2e/` | recreated |
 | Text and link of the `Mention` component | theme | replaced |
 | Token names, layout, states | `css/structure/` | stay, exceptions listed in the migration notes |
 | Component names, props, slots, events | `core`, `svelte`, `vue` | stay, exceptions listed in the migration notes |
-| Behaviour and accessibility tests | `e2e/` | stay and must pass unchanged |
+| Behaviour and accessibility tests | `e2e/`, stories | stay and must pass unchanged |
 
 Rules that make this work:
 
@@ -209,25 +207,23 @@ Code, comments, docs, stories, tests and default texts such as "Close" are Engli
 
 ## e2e tests
 
-Playwright opens the built Storybooks. Each test is written once and runs as the projects `svelte` and `vue`.
+Playwright opens the built Storybooks. Each test is written once and runs as the projects `svelte` and `vue`. Accessibility is the exception: `addon-vitest` runs every story of both Storybooks in the browser, once per theme, and `addon-a11y` fails the test on a finding. New stories are covered without writing a test.
+
+There are no screenshot comparisons. Whether a component looks right, and the same in both frameworks, is checked by eye in the Storybooks.
 
 | Check | What it protects | Scope |
 | --- | --- | --- |
 | Behaviour | mouse, keyboard, focus, forms, located by role and label | every interactive component |
-| Accessibility | no axe findings, with the rule `label-content-name-mismatch` switched on because axe ships it disabled | every story, dark and light |
+| Accessibility | no findings from Storybook's `addon-a11y` (axe), with the rule `label-content-name-mismatch` switched on because axe ships it disabled | every story, dark and light |
 | Parity | same stories in both packages | all |
-| Appearance | **one** reference image for both frameworks, so any difference shows | every story in dark, foundations also in light |
 | Narrow screens | nothing scrolls sideways at 320px | patterns and recipes |
 | Reduced motion | displays stand still | Loading, Counter |
 | CSS size | a site importing only Button contains no rule of any other component, checked for shared and single imports | Rollup, SvelteKit and Vite Vue test sites |
 | Package | `npm pack`, install into a small Rollup, SvelteKit and Vite Vue site, build, open the static page without JavaScript | each package |
 
-Appearance tests are kept in their own files. A new major version replaces their images, while all other tests must pass unchanged.
-
-- **Browsers:** Chromium on every pull request. Firefox and WebKit as well on `main` and before each release. Screenshots in Chromium only.
-- **Reference images** are created on Linux with the pinned Playwright version and font hinting switched off. Between Linux machines the edges of letters still differ by up to 40 pixels, so 60 are tolerated. On other systems the comparison is skipped.
+- **Browsers:** Chromium on every pull request. Firefox and WebKit as well on `main` and before each release.
 - **Server:** `sirv` serves the Storybooks. In the trial, `vite preview` kept its lock when runs followed each other quickly.
-- **Unit tests** with Vitest only for calculations in `core`, such as dates without a year or image cropping.
+- **Unit tests** only for calculations in `core`, such as dates without a year or image cropping.
 
 ### Accessibility evidence
 
@@ -242,7 +238,7 @@ A11Y.md recommends established libraries for complex widgets. KD has no runtime 
 
 ### CI
 
-One workflow per pull request: lint and types, build packages and Storybooks, then the tests for Svelte and Vue in parallel. Merging requires all of it to be green.
+One workflow per pull request: lint and types, build packages and Storybooks, next to it the accessibility tests, then the e2e tests for Svelte and Vue in parallel. Merging requires all of it to be green.
 
 ## AGENTS.md, frontend instructions and skills
 
@@ -267,7 +263,7 @@ Later, `@despokd/kd-design-system` ships a short guide that each website's `AGEN
 
 Each step is one pull request or several small ones. A component is done only when Svelte, Vue, stories and tests exist.
 
-1. **Scaffold and Button (done):** workspaces, TypeScript, lint, CI, tokens and fonts from the artifact, two Storybooks, a test page. From here on the repository is the source, and the artifact only follows.
+1. **Scaffold and Button (done):** workspaces, TypeScript, lint, CI, tokens and fonts from the artifact, two Storybooks. From here on the repository is the source, and the artifact only follows.
 2. **Vertical slice:** Modal, Media, Tile and the recipe LinkCard, with every kind of test from the table and the throwaway theme. After this it is clear whether the structure holds.
 3. **kdomaratius.de:** all components that homepage draft D needs. `1.0.0-alpha` on npm, then integration into the website.
 4. **gather-games and linky:** SearchResults, EmbedFrame and the remaining parts of these sites.
@@ -285,6 +281,7 @@ A throwaway trial with one button confirmed the setup, and nothing beyond it:
 
 With the real Button in this repository:
 
+- The accessibility tests fail as intended: a contrast fault planted in the light theme and a wrong `aria-label` were reported for both frameworks.
 - The packed packages install into a small Vite site for Svelte and one for Vue, build, and prerender without a browser. Vue needs `ssr.noExternal` for that, see the README.
 - The CSS size check waits for a second component; with one there is nothing to leave out.
 
