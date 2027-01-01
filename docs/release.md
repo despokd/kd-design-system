@@ -9,8 +9,11 @@ The workflow `release` uploads the three packages to npm's review queue. Nobody 
 3. After the merge, start the workflow `release` on `main`. It starts as a dry run that only lists the files.
 4. Start it again with "Only show what would be uploaded" switched off.
 5. Approve all three packages on npmjs.com under "Staged Packages". They can be approved together.
+6. Within an hour, the workflow sees the approved version and creates the git tag `v<version>` and a GitHub release with generated notes, at the commit the packages were built from. If the approval took longer, re-run the failed job `github-release`.
 
-Versions like `1.0.0-alpha.1` get the npm tag `alpha`, others `latest`.
+Every version on npm therefore has one tag and one GitHub release with the same number. A dry run or a rejected upload creates neither. Do not create these tags by hand.
+
+Versions like `1.0.0-alpha.1` get the npm tag `alpha` and a GitHub release marked as pre-release, others `latest`.
 
 ## Once, before the first release
 
