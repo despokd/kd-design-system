@@ -1,6 +1,6 @@
 # @despokd/kd-design-system
 
-Web components, CSS, tokens and fonts of the KD design system. Alpha: names and looks can still change.
+Web components, CSS, tokens and fonts of the KD design system. It follows semantic versioning.
 
 ```js
 import "@despokd/kd-design-system/base.css";

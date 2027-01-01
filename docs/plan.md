@@ -224,7 +224,7 @@ Code, comments, docs, stories, tests and default texts such as "Close" are Engli
 - Sections: Foundations, Primitives, Patterns, Recipes. The toolbar switches between dark and light with `addon-themes`, which sets `data-theme` as a website does.
 - Each story shows one state. The `a11y` add-on checks accessibility during development.
 - Svelte stories use `defineMeta` from `@storybook/svelte-vite`. The former add-on `addon-svelte-csf` breaks the build in version 11.
-- Published as static pages at `components.kdomaratius.de`, with the Storybooks under `/web-components/`, `/svelte/` and `/vue/`. Each works on its own under its path. `.github/workflows/deploy.yml` builds and uploads them on every push to `main`; `npm run build:site` produces the same folder locally, in `dist/site`. The web server has to serve `index.html` for folders and must not fall back to the start page for unknown paths.
+- Published as static pages at `components.kdomaratius.de`, with a start page in `site/`, made of KD's own web components, and the Storybooks under `/web-components/`, `/svelte/` and `/vue/`. Each works on its own under its path. `.github/workflows/deploy.yml` builds and uploads them on every push to `main`; `npm run build:site` produces the same folder locally, in `dist/site`. The web server has to serve `index.html` for folders and must not fall back to the start page for unknown paths.
 
 ## e2e tests
 
@@ -268,13 +268,13 @@ These files come with this plan:
 - `AGENTS.md`: what every session needs to know. `CLAUDE.md` only imports it.
 - `docs/frontend.md`: CSS, accessibility, component API, web components, Svelte and Vue. Holds across major versions.
 - `docs/themes/neon-genesis-evangelion.md`: design rules of 1.x.
-- `.agents/skills/`: `add-component`, `compose-recipe`, `write-e2e-test`. `.claude/skills` is a symlink to this folder.
+- `.agents/skills/`: `add-component`, `compose-recipe`, `release`, `write-e2e-test`. `.claude/skills` is a symlink to this folder.
 
 Later, `@despokd/kd-design-system` ships a short guide that each website's `AGENTS.md` points to, so agents there know the components and how to compose recipes.
 
 ## Versions and publishing
 
-- All three packages always share one version. 1.0.0 is named "Neon Genesis Evangelion"; `1.0.0-alpha.N` comes before it.
+- All three packages always share one version. 1.0.0 is named "Neon Genesis Evangelion"; `1.0.0-alpha.0` came before it. The skill `release` raises the version.
 - **Major:** a new design, or a breaking change to the API. A new design gets a name, and the release includes migration notes.
 - **Minor:** new components, variants, slots. **Patch:** fixes.
 - A GitHub Action, started by hand, uploads to npm's review queue, and a maintainer approves the version there. It uses trusted publishing instead of a stored token, except for the first version: [release.md](release.md).
@@ -282,17 +282,19 @@ Later, `@despokd/kd-design-system` ships a short guide that each website's `AGEN
 
 ## Order of work
 
+1.0.0 contains the components linky needs. The steps after that bring minor versions.
+
 Each step is one pull request or several small ones. A component is done only when web component, Svelte, Vue, stories and tests exist.
 
 1. **Scaffold and Button (done):** workspaces, TypeScript, lint, CI, tokens and fonts from the artifact, Storybooks. From here on the repository is the source, and the artifact only follows.
 2. **Web components (done):** the default package, with Button and ThemeSwitch.
-3. **ThemeSwitch:** the component is done. Open from the [plan](theme-switch.md): the first npm version and linky. Independent of the slice, either can come first.
-4. **linky (components done):** AppHeader, Article, Avatar, Footer, Link, Title, a full-width Button and the recipe LinkPage. AppHeader, Footer and ThemeSwitch have a `minimal` variant that follows the small header and footer linky has today. Open: the integration into the website, after the first npm version.
+3. **ThemeSwitch:** the component is done. Open from the [plan](theme-switch.md): linky. Independent of the slice, either can come first.
+4. **linky (components done):** AppHeader, Article, Avatar, Footer, Link, Title, a full-width Button and the recipe LinkPage. AppHeader, Footer and ThemeSwitch have a `minimal` variant that follows the small header and footer linky has today. Open: the integration into the website, once 1.0.0 is on npm.
 5. **Vertical slice:** Modal, Media, Tile and the recipe LinkCard, with every kind of test from the table and the throwaway theme. After this it is clear whether the structure holds.
-6. **kdomaratius.de:** all components that homepage draft D needs. `1.0.0-alpha` on npm, then integration into the website.
+6. **kdomaratius.de:** all components that homepage draft D needs. Then integration into the website.
 7. **gather-games:** SearchResults, EmbedFrame and its remaining parts.
 8. **contact-reader:** input patterns such as FieldGroup, DateField and ImageCrop. Vuetify is replaced view by view.
-9. **tequilian.de:** FloatingBar. Then 1.0.0.
+9. **tequilian.de:** FloatingBar.
 
 ## What was verified
 
@@ -309,9 +311,8 @@ With the real Button in this repository:
 - The packed packages install into a small Vite site for Svelte and one for Vue, build, and prerender without a browser. Vue needs `ssr.noExternal` for that, see the README.
 - A site that imports only Button contains no CSS of ThemeSwitch, in Vite for Svelte and Vue.
 
-Still open: building in the real websites, packed packages in Rollup and SvelteKit, CSS tree shaking in SvelteKit and gather-games, Firefox and WebKit, swapping the theme, publishing to npm.
+Still open: building in the real websites, packed packages in Rollup and SvelteKit, CSS tree shaking in SvelteKit and gather-games, Firefox and WebKit, swapping the theme.
 
 ## Open points
 
-- **npm name:** `@despokd/…` requires an npm account or organisation called `despokd`. No package exists under that name yet; the account itself has not been checked.
 - **Homepage draft D** is not confirmed as the direction for kdomaratius.de. This only affects step 6.

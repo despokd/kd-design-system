@@ -1,6 +1,6 @@
 # @despokd/kd-design-system-svelte
 
-Svelte 5 components of the KD design system. Alpha: names and looks can still change.
+Svelte 5 components of the KD design system. It follows semantic versioning.
 
 ```svelte
 <script>
