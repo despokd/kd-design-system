@@ -4,7 +4,7 @@ The workflow `release` uploads the three packages to npm's review queue. Nobody 
 
 ## Each release
 
-1. In a pull request, set the new version in all three `packages/*/package.json` and in the dependency on `@despokd/kd-design-system`, then run `npm install`.
+1. In a pull request, set the new version with `npm run set-version -- <major|minor|patch|x.y.z>`. The skill `release` in `.agents/skills` guides an agent through this and the choice of the version.
 2. Bring `REPORT.md` up to date, including the tests only a person can do.
 3. After the merge, start the workflow `release` on `main`. It starts as a dry run that only lists the files.
 4. Start it again with "Only show what would be uploaded" switched off.
