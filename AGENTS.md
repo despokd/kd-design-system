@@ -46,6 +46,7 @@ Update `REPORT.md` when a component or its contrast changes.
 
 - `docs/frontend.md`: CSS, accessibility, component API, Svelte and Vue rules. Read before touching a component, style or story.
 - `docs/themes/neon-genesis-evangelion.md`: the look of 1.x. Read before changing anything visible.
+- `docs/theme-switch.md`: how the switch for system, dark and light works, and how each website adopts it.
 - `.agents/skills/add-component`: building or changing a package component.
 - `.agents/skills/compose-recipe`: building something site-specific, or deciding whether it belongs in the packages.
 - `.agents/skills/write-e2e-test`: writing, updating or debugging a Playwright test.

@@ -83,7 +83,7 @@ A website ships the CSS of the components it uses, including the theme's part, a
 - Components can also be imported one by one: `import Button from "@despokd/kd-design-system-svelte/Button"`.
 - `kd.css` with everything exists for pages without a build step. Websites with a bundler do not use it.
 
-**One adjustment in the Rollup sites:** the small `css` plugin in the build of kdomaratius.de collects every stylesheet Rollup has read, including those of dropped components. In the trial, the shared import therefore shipped all CSS. Single imports work as they are; keeping only stylesheets whose importer is in the final bundle fixes the shared import too. The plugin in gather-games follows the same approach and needs the same check. Both changes belong to the integration steps 3 and 4.
+**One adjustment in the Rollup sites:** the small `css` plugin in the build of kdomaratius.de collects every stylesheet Rollup has read, including those of dropped components. In the trial, the shared import therefore shipped all CSS. Single imports work as they are; keeping only stylesheets whose importer is in the final bundle fixes the shared import too. The plugin in gather-games follows the same approach and needs the same check. Both changes belong to the integration steps 4 and 5.
 
 The packages have no runtime dependency except `@despokd/kd-design-system`. Svelte and Vue are peer dependencies.
 
@@ -107,7 +107,7 @@ Rules that make this work:
 - **One theme per major version.** Websites choose the design by choosing the major version and upgrade when they are ready. Shipping several themes at once would mean testing every component in each of them.
 - **The previous major version** gets fixes on its own branch as long as a website uses it.
 
-The step 2 slice proves the split: Button, Modal and Tile are also rendered with a deliberately different throwaway theme. If that requires a template change, the split is wrong and gets fixed before more components follow.
+The vertical slice (step 3) proves the split: Button, Modal and Tile are also rendered with a deliberately different throwaway theme. If that requires a template change, the split is wrong and gets fixed before more components follow.
 
 ### Token names
 
@@ -138,13 +138,13 @@ Rules:
 
 ### Mapping of the current components
 
-The [KD artifact](https://claude.ai/artifact/BcFCdETCRzAsM8dcYPeSL5) has 49 components. 40 move into the packages and 9 become recipes. Four generic ones are added because the recipes need them, which makes 44 package components.
+The [KD artifact](https://claude.ai/artifact/BcFCdETCRzAsM8dcYPeSL5) has 49 components. 41 move into the packages and 8 become recipes. Four generic ones are added because the recipes need them, which makes 45 package components.
 
 | Level | Components |
 | --- | --- |
 | Primitives | Button, IconButton, Link, Title, Tag, StatusBadge, Loading, Avatar, Media, TextField, Switch, **Checkbox**, **Slider**, Grid |
 | Patterns, content | Tile, **Row**, **Disclosure**, Panel, FeatureTile, CodeBlock, Article, EmptyState, EmbedFrame, Mention |
-| Patterns, input | FilterGroup, MultiSelect, DateField, FieldGroup, FileUpload, SearchResults, ImageCrop, OptionGrid |
+| Patterns, input | FilterGroup, MultiSelect, DateField, FieldGroup, FileUpload, SearchResults, ImageCrop, OptionGrid, ThemeSwitch |
 | Patterns, feedback | Alert, Toast, Modal, Steps, Counter, StatusGroup |
 | Patterns, navigation | AppHeader, Navigation, SideNav, Footer, FloatingBar, ActionMenu |
 
@@ -169,7 +169,8 @@ The [KD artifact](https://claude.ai/artifact/BcFCdETCRzAsM8dcYPeSL5) has 49 comp
 | LinkCard | Tile, Media | kdomaratius.de |
 | ReferenceRow | Row, Media, Title | kdomaratius.de |
 | SnippetRow | Disclosure, Tag, CodeBlock | kdomaratius.de |
-| ThemeSwitch | FilterGroup, dark and light logic from `core` | linky, kdomaratius.de |
+
+ThemeSwitch offers System, Dark and Light on every website. Behaviour and adoption per website: [theme-switch.md](theme-switch.md).
 
 Carbon components that the artifact only lists as planned get built once a website needs them.
 
@@ -201,7 +202,7 @@ Code, comments, docs, stories, tests and default texts such as "Close" are Engli
 - Storybook 11, one for Svelte and one for Vue, because a Storybook renders a single framework.
 - Titles, story names and example data are the same in both. The data lives in `stories/`, the story files in `packages/*/stories/`, outside `src/` so that they are not published. A script compares the story lists of both Storybooks and fails on differences.
 - Each component has a docs page made with `addon-docs`. The text lives once in `stories/<Component>.mdx`; each package adds its own usage code. "Show code" prints what a website writes, with the current controls.
-- Sections: Foundations, Primitives, Patterns, Recipes. The toolbar switches between dark and light.
+- Sections: Foundations, Primitives, Patterns, Recipes. The toolbar switches between dark and light with `addon-themes`, which sets `data-theme` as a website does.
 - Each story shows one state. The `a11y` add-on checks accessibility during development.
 - Svelte stories use `defineMeta` from `@storybook/svelte-vite`. The former add-on `addon-svelte-csf` breaks the build in version 11.
 - Published later as static pages, for example `kd.kdomaratius.de/svelte` and `/vue`.
@@ -265,11 +266,12 @@ Later, `@despokd/kd-design-system` ships a short guide that each website's `AGEN
 Each step is one pull request or several small ones. A component is done only when Svelte, Vue, stories and tests exist.
 
 1. **Scaffold and Button (done):** workspaces, TypeScript, lint, CI, tokens and fonts from the artifact, two Storybooks. From here on the repository is the source, and the artifact only follows.
-2. **Vertical slice:** Modal, Media, Tile and the recipe LinkCard, with every kind of test from the table and the throwaway theme. After this it is clear whether the structure holds.
-3. **kdomaratius.de:** all components that homepage draft D needs. `1.0.0-alpha` on npm, then integration into the website.
-4. **gather-games and linky:** SearchResults, EmbedFrame and the remaining parts of these sites.
-5. **contact-reader:** input patterns such as FieldGroup, DateField and ImageCrop. Vuetify is replaced view by view.
-6. **tequilian.de:** FloatingBar. Then 1.0.0.
+2. **ThemeSwitch:** the [plan](theme-switch.md), including the first npm version and linky. Independent of the slice, either can come first.
+3. **Vertical slice:** Modal, Media, Tile and the recipe LinkCard, with every kind of test from the table and the throwaway theme. After this it is clear whether the structure holds.
+4. **kdomaratius.de:** all components that homepage draft D needs. `1.0.0-alpha` on npm, then integration into the website.
+5. **gather-games and linky:** SearchResults, EmbedFrame and the remaining parts of these sites.
+6. **contact-reader:** input patterns such as FieldGroup, DateField and ImageCrop. Vuetify is replaced view by view.
+7. **tequilian.de:** FloatingBar. Then 1.0.0.
 
 ## What was verified
 
@@ -291,4 +293,4 @@ Still open: building in the real websites, packed packages in Rollup and SvelteK
 ## Open points
 
 - **npm name:** `@despokd/…` requires an npm account or organisation called `despokd`. No package exists under that name yet; the account itself has not been checked.
-- **Homepage draft D** is not confirmed as the direction for kdomaratius.de. This only affects step 3.
+- **Homepage draft D** is not confirmed as the direction for kdomaratius.de. This only affects step 4.
