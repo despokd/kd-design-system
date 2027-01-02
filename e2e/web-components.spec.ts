@@ -160,3 +160,26 @@ test("a dialog can refuse to close, and says when it has closed", async ({
   await expect(dialog).toBeHidden();
   await expect(page).toHaveTitle("Closed");
 });
+
+test("Modal: a question of the site lands on top when the browser closes it", async ({
+  page,
+}) => {
+  await open(
+    page,
+    `<kd-button>x</kd-button><kd-modal heading="Draft">Text</kd-modal><kd-modal heading="Discard?"><kd-button slot="actions">Keep</kd-button></kd-modal>`,
+  );
+  const draft = page.locator("kd-modal").first();
+  await draft.evaluate((element) => {
+    element.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      Object.assign(element.nextElementSibling!, { open: true });
+    });
+    Object.assign(element, { open: true });
+  });
+  // What a browser does on a second Escape, without asking the page
+  await draft.locator("dialog").evaluate((dialog: HTMLDialogElement) => {
+    dialog.close();
+  });
+  await page.getByRole("button", { name: "Keep" }).click();
+  await expect(draft.locator("dialog")).toBeVisible();
+});

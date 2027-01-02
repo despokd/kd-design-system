@@ -43,13 +43,12 @@ export function dismissModal(
     event.preventDefault();
     dismiss();
   };
-  // Browsers let a page refuse only once, then they close the dialog
+  // Browsers let a page refuse only once, then they close the dialog. It opens
+  // again before the site answers, so a question of the site lands on top.
   const onClose = (event: Event) => {
-    if (event.target !== dialog || !isOpen()) return;
+    if (event.target !== dialog || dialog.open || !isOpen()) return;
+    syncModal(dialog, true);
     dismiss();
-    setTimeout(() => {
-      if (dialog.isConnected) syncModal(dialog, isOpen());
-    });
   };
   dialog.addEventListener("pointerdown", onPress);
   dialog.addEventListener("click", onClick);
