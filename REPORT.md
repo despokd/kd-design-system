@@ -10,7 +10,7 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
 - **Standard version:** 2.5.0
 - **Compliance Status:** ⚠️ CONDITIONAL (screen reader, voice control and independent verification are open)
 - **Verification Independence:** self-reported, by the coding agent that wrote the components
-- **Static gate (`verify-a11y.py`):** PASS (0 errors, 30 warnings) on 2027-01-02, for 1.4.0. Most warnings come from Storybook's own built files. Those in KD's source: `outline: none` in `reset.css`, only on `main`, which is a target and not a control, and in MultiSelect; and the options of SearchResults, which are in another file than its list. It was not run for 1.3.0
+- **Static gate (`verify-a11y.py`):** PASS (0 errors, 31 warnings) on 2027-01-02, for 1.4.0. Most warnings come from Storybook's own built files. Those in KD's source: `outline: none` in `reset.css`, only on `main`, which is a target and not a control, and in MultiSelect; and the options of SearchResults, which are in another file than its list. It was not run for 1.3.0
 
 ## 1. Technical Verification
 
