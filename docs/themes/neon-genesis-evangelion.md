@@ -6,7 +6,7 @@ The look is a control room: black surface, orange light, large condensed titles.
 
 Until the tokens and CSS are imported (step 1 in `../plan.md`), the visual source is the [KD artifact](https://claude.ai/artifact/BcFCdETCRzAsM8dcYPeSL5), which still uses the old token names. After that, `packages/core/css/theme` is.
 
-- `accent` is orange and marks controls. `success` is green and means done or fact, `danger` is red and means error, `info` is blue and only points something out.
+- `accent` is orange and marks controls. `success` is green and means done or fact, `danger` is red and means error, `info` is the light blue of the terminals and only points something out. It follows the "bright blue" that the [Magi theme](https://github.com/lotap/magi-theme) took from the screens of the series; the light theme uses a darker tone of it.
 - Orange text uses `accent-text`; orange surfaces use `accent` with text in `on-accent`.
 - Dark is the primary version, light is equal in function.
 - One loud element per view: a counter, a hexagon field or a panel with a filled head. Everything else is text and hairlines.
