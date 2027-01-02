@@ -28,7 +28,7 @@ kd-filter-group {
   position: relative;
   display: flex;
   justify-content: space-between;
-  gap: 6px;
+  gap: 2px;
   overflow-x: auto;
   scrollbar-width: thin;
 }
@@ -65,7 +65,7 @@ kd-filter-group {
   align-items: center;
   min-height: var(--kd-control);
   margin-block-start: 5px;
-  padding-inline: 8px;
+  padding-inline: 5px;
 }
 
 .kd-filter-group__bar {
