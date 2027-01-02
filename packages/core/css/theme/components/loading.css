@@ -1,0 +1,25 @@
+.kd-loading {
+  color: var(--kd-accent-text);
+}
+
+/* Without motion, all cells are lit */
+.kd-loading__cell {
+  background: var(--kd-accent);
+  forced-color-adjust: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kd-loading__cell {
+    animation: kd-loading 1.6s steps(1) calc(var(--kd-cell) * 0.1s) infinite;
+  }
+}
+
+@keyframes kd-loading {
+  0% {
+    background: var(--kd-accent);
+  }
+
+  50% {
+    background: var(--kd-inactive);
+  }
+}

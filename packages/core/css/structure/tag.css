@@ -1,0 +1,17 @@
+/* The web component itself takes no part in the layout */
+kd-tag {
+  display: contents;
+}
+
+.kd-tag {
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 4px 18px 4px 10px;
+  font: 400 1rem/1.3 var(--kd-font);
+  overflow-wrap: anywhere;
+}
+
+.kd-tag--strong {
+  font-weight: 600;
+}

@@ -4,9 +4,9 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
 
 ## Validation Context
 
-- **Feature/Epic:** Alert, AppHeader, Article, Avatar, Button, FloatingBar, Footer, Link, LinkHub, Switch, ThemeSwitch and Title as web components, for Svelte and for Vue, and their stories, including the recipe LinkPage
-- **Test Date:** 01/01/2027
-- **Covers interface as of:** 1.2.0, which adds FloatingBar and the prop `current` of Link to the components of 1.1.0, and the start page of components.kdomaratius.de
+- **Feature/Epic:** Alert, AppHeader, Article, Avatar, Button, EmbedFrame, FloatingBar, Footer, Link, LinkHub, Loading, SearchResults, Switch, Tag, ThemeSwitch, Tile and Title as web components, for Svelte and for Vue, and their stories, including the recipes LinkPage and GameTile
+- **Test Date:** 02/01/2027
+- **Covers interface as of:** 1.2.0, which adds FloatingBar and the prop `current` of Link to the components of 1.1.0, and the start page of components.kdomaratius.de, and EmbedFrame, Loading, SearchResults, Tag and Tile, which the next version publishes
 - **Standard version:** 2.5.0
 - **Compliance Status:** ⚠️ CONDITIONAL (screen reader, voice control and independent verification are open)
 - **Verification Independence:** self-reported, by the coding agent that wrote the components
@@ -14,8 +14,8 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
 
 ## 1. Technical Verification
 
-- [x] **Axe-Core:** no findings of any severity, in all 50 stories of all three Storybooks, each in dark and light, through Storybook's `addon-a11y`. Includes `label-content-name-mismatch`. Command: `npm run test:a11y`. The start page had no findings either, in dark and light at 900px and in dark at 360px.
-- [x] **HTML Semantics:** Button is a `button`, or `a` when `href` is set. Switch is a `fieldset` with a `legend` and radio buttons, or with `variant="dropdown"` a `select` inside its `label`. ThemeSwitch is a Switch with three options. LinkHub is a `ul` of links; its lines, board and numbers are hidden from assistive technology, asserted in `e2e/link-hub.spec.ts`. Alert is plain text, and with `announce` a `status`, or an `alert` when critical, asserted in `e2e/alert.spec.ts`. A visually hidden word names the variant in the language of the page; the Japanese sign has an empty text alternative. Link and the links of Footer are `a`, the latter in a `ul`. AppHeader is a `header`, Footer a `footer`, FloatingBar a plain `div` whose landmarks come from the site, Title an `h1` to `h6`. ARIA is used in one place: `role="img"` with a name for an Avatar made of initials. Landmarks, lists and names are asserted in `e2e/link-page.spec.ts`.
+- [x] **Axe-Core:** no findings of any severity, in all 66 stories of all three Storybooks, each in dark and light, through Storybook's `addon-a11y`. Includes `label-content-name-mismatch`. Command: `npm run test:a11y`. The start page had no findings either, in dark and light at 900px and in dark at 360px.
+- [x] **HTML Semantics:** Button is a `button`, or `a` when `href` is set. Switch is a `fieldset` with a `legend` and radio buttons, or with `variant="dropdown"` a `select` inside its `label`. ThemeSwitch is a Switch with three options. LinkHub is a `ul` of links; its lines, board and numbers are hidden from assistive technology, asserted in `e2e/link-hub.spec.ts`. Alert is plain text, and with `announce` a `status`, or an `alert` when critical, asserted in `e2e/alert.spec.ts`. A visually hidden word names the variant in the language of the page; the Japanese sign has an empty text alternative. Link and the links of Footer are `a`, the latter in a `ul`. AppHeader is a `header`, Footer a `footer`, FloatingBar a plain `div` whose landmarks come from the site, Title an `h1` to `h6`. Tile is a `div` with a heading whose level is a prop. Loading is a `status` with its label; its cells are hidden. EmbedFrame is an `iframe` with a `title`, and a `status` that says when it has loaded. SearchResults is an `input` with the role `combobox` and a `listbox`, following the WAI-ARIA pattern with `aria-activedescendant`; the number of results is a `status`, asserted in `e2e/search-results.spec.ts`. Otherwise ARIA is used in one place: `role="img"` with a name for an Avatar made of initials. Landmarks, lists and names are asserted in `e2e/link-page.spec.ts`.
 - [x] **Heading Hierarchy:** the level of Title is a prop, independent of its size. LinkPage has one `h1` and skips no level.
 
 ## 2. Tab Order and Focus Management
@@ -26,6 +26,8 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
 
 - [x] **Focus not obscured:** FloatingBar covers the end of the window. The site keeps its height free with `scroll-padding-bottom`, as the JSDoc comment asks. Below 320px window height, such as at 400% zoom, the bar stands in the page instead, asserted in `e2e/floating-bar.spec.ts`.
 
+- [x] **Keyboard in SearchResults:** typing opens the list, arrow keys move through it while the focus stays in the field, Enter chooses, Escape closes the list and then empties the field, `Tab` closes it. Asserted in `e2e/search-results.spec.ts`.
+
 ## 3. Behavior and Task Return
 
 - [ ] **Screen Reader Test:** not verified, because the agent has no screen reader. The maintainer has to run it; it is still open for 1.2.0.
@@ -33,6 +35,7 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
   - Scenarios to run (`guide-buttons`, `guide-links`): each button is announced with its name and "button", the story "As Link" with its name and "link"; double-tap runs the action on a phone.
   - Scenarios to run (`guide-form-controls`): ThemeSwitch is announced as the group "Theme" with "Dark, radio button, selected, 2 of 3"; arrow keys and double-tap change the theme, and the new option is announced.
   - Scenarios to run (recipe LinkPage): headings, landmarks and the two lists are announced; "Source code" is announced with "opens in a new tab"; the portrait next to the name is silent; each link of LinkHub is announced with its label and address, without a number; the dropdowns in the header are announced as "Language, English" and "Theme, System" with their role, and the new choice is announced.
+  - Scenarios to run (`guide-autocomplete`, `guide-loading-skeleton`): the field of SearchResults is announced with its label, "combobox" and "collapsed"; while typing, the number of results is announced; arrow keys announce each result with its position; on a phone, swiping reaches the results and double-tap chooses one. EmbedFrame announces "Loading" once and "Loaded" once.
 - [~] **Voice Control:** names compared with visible labels by reading and by axe. Not tried with a voice control tool, because the agent has none; the maintainer has to run it.
 - [~] **Interactive states inventoried:** default, focus, disabled and link were **navigated** in tests; hover and pressed were **code-read** and their contrast computed. `guide-navigation` keyboard scenarios for LinkPage passed: `Tab` shows the skip link first, and after `Enter` the next `Tab` lands in the content; there is no menu and no route change to test. `guide-forms` does not apply, because no component is a form or field. `guide-buttons` keyboard scenarios passed: focus with a visible ring, Enter and Space run the action.
 - **Status Change:** the radio buttons and the `select` of Switch announce their own state. Alert becomes a live region with `announce`; a site has to add it to the page when the message appears, or change its text.
@@ -88,12 +91,29 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
   | Skip link, light | #ffffff | #14663a | 7.02:1 | 4.5:1 | ✅ |
   | Code in Article, light | #050505 | #e2dccb | 14.88:1 | 4.5:1 | ✅ |
 
+  Tag uses the pair of Avatar's initials, and "Primary" when strong; the chosen result in SearchResults is "Primary" too. The others are new:
+
+  | Pair | Foreground | Background | Ratio | Floor | Result |
+  | :--- | :--- | :--- | ---: | ---: | :--- |
+  | Text of Tile, EmbedFrame and SearchResults, dark | #f6f3ec | #140b03 | 17.56:1 | 4.5:1 | ✅ |
+  | Muted text on the same surface, dark | #cfc8ba | #140b03 | 11.70:1 | 4.5:1 | ✅ |
+  | Title and secondary buttons of EmbedFrame, and buttons in a Tile, dark | #ff9a3c | #140b03 | 9.21:1 | 4.5:1 | ✅ |
+  | Placeholder and description on hover, dark | #cfc8ba | #1d1206 | 11.06:1 | 4.5:1 | ✅ |
+  | Border of EmbedFrame, SearchResults and a highlighted Tile, dark | #ff8a1f | #140b03 | 8.26:1 | 3:1 | ✅ |
+  | Focus ring inside a Tile or EmbedFrame, dark | #6fe39a | #140b03 | 12.17:1 | 3:1 | ✅ |
+  | Text of Tile, EmbedFrame and SearchResults, light | #050505 | #ece7da | 16.51:1 | 4.5:1 | ✅ |
+  | Muted text on the same surface, light | #4b4639 | #ece7da | 7.61:1 | 4.5:1 | ✅ |
+  | Title and secondary buttons of EmbedFrame, and buttons in a Tile, light | #9c3f00 | #ece7da | 5.44:1 | 4.5:1 | ✅ |
+  | Placeholder and description on hover, light | #4b4639 | #e2dccb | 6.86:1 | 4.5:1 | ✅ |
+  | Border of EmbedFrame, SearchResults and a highlighted Tile, light | #b84a00 | #ece7da | 4.23:1 | 3:1 | ✅ |
+  | Focus ring inside a Tile or EmbedFrame, light | #14663a | #ece7da | 5.69:1 | 3:1 | ✅ |
+
 - [x] **Redundancy:** links are underlined, not only coloured. The link to the current page has a thicker line and `aria-current`, asserted in `e2e/link.spec.ts`. the selected option of ThemeSwitch also has a filled square where the others have an outline; seen in emulated forced colors. Every Switch has these squares, also in the list of a dropdown. What LinkHub shows on its board is the label of the link itself, so nothing is missing without a pointer or on a narrow screen. Alert has a different sign for each variant, and its message has to say what happened. The danger variant of Button adds stripes, and its label names the action. The disabled state adds a dashed border.
-- [~] **Scale / Zoom:** no sideways scrolling at 320 CSS px for the long label, a long title, ThemeSwitch, Switch, Alert, LinkHub, FloatingBar and both pages of LinkPage, asserted in the e2e tests. Text resized to 200% without page zoom was not tried; sizes use `rem` and `min-height`.
+- [~] **Scale / Zoom:** no sideways scrolling at 320 CSS px for the long label, a long title, ThemeSwitch, Switch, Alert, LinkHub, FloatingBar, Tile, EmbedFrame, SearchResults and both pages of LinkPage, asserted in the e2e tests. Text resized to 200% without page zoom was not tried; sizes use `rem` and `min-height`.
 
 ## 5. Time-Based Media and Motion
 
-N/A, no time-based media and no motion.
+Loading is the only motion. Its cells stand still, all lit, unless the system allows motion, asserted in `e2e/loading.spec.ts`. No time-based media.
 
 ## 6. Cognitive Load and Flow
 

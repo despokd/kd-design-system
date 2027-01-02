@@ -12,3 +12,8 @@ export * from "./elements/link-hub.js";
 export * from "./elements/switch.js";
 export * from "./elements/theme-switch.js";
 export * from "./elements/title.js";
+export * from "./elements/embed-frame.js";
+export * from "./elements/loading.js";
+export * from "./elements/search-results.js";
+export * from "./elements/tag.js";
+export * from "./elements/tile.js";

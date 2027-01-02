@@ -1,0 +1,100 @@
+/* The web component itself takes no part in the layout */
+kd-search-results {
+  display: contents;
+}
+
+/* The label stands next to the field, or above it where there is no room */
+.kd-search-results {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px var(--kd-space-2);
+  font: 400 1.125rem/1.4 var(--kd-font);
+}
+
+.kd-search-results__name {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.kd-search-results__field {
+  position: relative;
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.kd-search-results__input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: var(--kd-control);
+  margin: 0;
+  padding: 0.35em 0.8em;
+  font: inherit;
+}
+
+.kd-search-results__input:focus-visible {
+  outline: 3px solid var(--kd-focus);
+  outline-offset: 3px;
+}
+
+.kd-search-results__list,
+.kd-search-results__status--empty {
+  box-sizing: border-box;
+  position: absolute;
+  z-index: 20;
+  inset: 100% 0 auto;
+  margin: 0;
+}
+
+.kd-search-results__list {
+  max-height: min(26rem, 60vh);
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.kd-search-results__option {
+  box-sizing: border-box;
+  min-height: var(--kd-control);
+  padding: 10px 14px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.kd-search-results__label,
+.kd-search-results__description {
+  display: block;
+}
+
+.kd-search-results__label {
+  font-weight: 600;
+}
+
+.kd-search-results__description {
+  font-size: 1rem;
+}
+
+.kd-search-results__status--empty {
+  padding: 10px 14px;
+  overflow-wrap: anywhere;
+}
+
+/* The number of results, only for screen readers */
+.kd-search-results__status:not(.kd-search-results__status--empty) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Searching needs JavaScript */
+@media (scripting: none) {
+  .kd-search-results {
+    display: none;
+  }
+}

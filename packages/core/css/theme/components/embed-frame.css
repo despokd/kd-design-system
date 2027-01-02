@@ -1,0 +1,27 @@
+.kd-embed-frame {
+  border: 2px solid var(--kd-accent);
+  background: var(--kd-surface-1);
+  color: var(--kd-text);
+}
+
+/* Pages without a background of their own expect white, whatever the theme */
+.kd-embed-frame__frame {
+  background: #ffffff;
+  color-scheme: light;
+}
+
+.kd-embed-frame__bar {
+  border-bottom: 2px solid var(--kd-accent);
+}
+
+.kd-embed-frame__title {
+  color: var(--kd-accent-text);
+}
+
+.kd-embed-frame__cover {
+  background: var(--kd-surface-1);
+}
+
+.kd-embed-frame__note {
+  color: var(--kd-text-muted);
+}

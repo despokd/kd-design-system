@@ -10,3 +10,8 @@ export { default as Switch } from "./Switch.vue";
 export { default as Link } from "./Link.vue";
 export { default as ThemeSwitch } from "./ThemeSwitch.vue";
 export { default as Title } from "./Title.vue";
+export { default as EmbedFrame } from "./EmbedFrame.vue";
+export { default as Loading } from "./Loading.vue";
+export { default as SearchResults } from "./SearchResults.vue";
+export { default as Tag } from "./Tag.vue";
+export { default as Tile } from "./Tile.vue";
