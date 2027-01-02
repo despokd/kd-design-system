@@ -181,8 +181,8 @@ The [KD artifact](https://claude.ai/artifact/BcFCdETCRzAsM8dcYPeSL5) has 49 comp
 
 | Recipe | Composed of | Website |
 | --- | --- | --- |
-| ContactRow | Row, Avatar, Link, IconButton | contact-reader |
-| FormDialog | Modal, TextField, DateField, FieldGroup, Button | contact-reader |
+| ContactRow | Row, Avatar, Link, IconButton, Modal (question before deleting) | contact-reader |
+| FormDialog | Modal, TextField, MultiSelect, DateField, FieldGroup, IconButton, Button | contact-reader |
 | GameTile | Tile, Tag, Button | gather-games |
 | InlineForm | TextField, Button | gather-games |
 | LinkCard | Tile, Media | kdomaratius.de |
@@ -294,7 +294,7 @@ Each step is one pull request or several small ones. A component is done only wh
 5. **Vertical slice:** Modal, Media, Tile and the recipe LinkCard, with every kind of test from the table and the throwaway theme. After this it is clear whether the structure holds.
 6. **kdomaratius.de:** all components that homepage draft D needs. Then integration into the website.
 7. **gather-games (components done):** Tile, Tag, Loading, SearchResults, EmbedFrame and the recipe GameTile. The website also needs TextField and Modal, which come with the components of contact-reader.
-8. **contact-reader:** input patterns such as FieldGroup, DateField and ImageCrop. Vuetify is replaced view by view.
+8. **contact-reader (components done):** IconButton, TextField, MultiSelect, DateField, FieldGroup, Modal, Row, Toast, ActionMenu, a navigation slot for AppHeader and the recipes ContactRow and FormDialog. 1.3.0 contains them together with those of step 7. ImageCrop is not built: the site keeps its cropper, inside a Modal.
 9. **tequilian.de (component done):** FloatingBar, and `current` on Link for the navigation inside it. It has one slot; the site decides what goes in. 1.2.0 adds both.
 
 ## What was verified
