@@ -19,3 +19,8 @@ export { default as Modal } from "./Modal.vue";
 export { default as Row } from "./Row.vue";
 export { default as Toast } from "./Toast.vue";
 export { default as ActionMenu } from "./ActionMenu.vue";
+export { default as EmbedFrame } from "./EmbedFrame.vue";
+export { default as Loading } from "./Loading.vue";
+export { default as SearchResults } from "./SearchResults.vue";
+export { default as Tag } from "./Tag.vue";
+export { default as Tile } from "./Tile.vue";

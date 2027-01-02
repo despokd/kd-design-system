@@ -1,0 +1,17 @@
+/* A plate with an arrow tip */
+.kd-tag {
+  background: var(--kd-surface-2);
+  color: var(--kd-accent-text);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 9px) 0,
+    100% 50%,
+    calc(100% - 9px) 100%,
+    0 100%
+  );
+}
+
+.kd-tag--strong {
+  background: var(--kd-accent);
+  color: var(--kd-on-accent);
+}

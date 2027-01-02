@@ -21,3 +21,8 @@ export * from "./elements/modal.js";
 export * from "./elements/row.js";
 export * from "./elements/toast.js";
 export * from "./elements/action-menu.js";
+export * from "./elements/embed-frame.js";
+export * from "./elements/loading.js";
+export * from "./elements/search-results.js";
+export * from "./elements/tag.js";
+export * from "./elements/tile.js";

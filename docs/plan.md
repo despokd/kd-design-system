@@ -183,7 +183,7 @@ The [KD artifact](https://claude.ai/artifact/BcFCdETCRzAsM8dcYPeSL5) has 49 comp
 | --- | --- | --- |
 | ContactRow | Row, Avatar, Link, IconButton | contact-reader |
 | FormDialog | Modal, TextField, DateField, FieldGroup, Button | contact-reader |
-| GameTile | Tile, Media, StatusBadge, Button | gather-games |
+| GameTile | Tile, Tag, Button | gather-games |
 | InlineForm | TextField, Button | gather-games |
 | LinkCard | Tile, Media | kdomaratius.de |
 | LinkPage | AppHeader, Title, Alert, LinkHub, Avatar, Article, Footer, Switch (language), ThemeSwitch | linky |
@@ -293,7 +293,7 @@ Each step is one pull request or several small ones. A component is done only wh
 4. **linky (components done):** AppHeader, Article, Avatar, Footer, Link, Title, a full-width Button and the recipe LinkPage. AppHeader, Footer and ThemeSwitch have a `minimal` variant that follows the small header and footer linky has today. The website runs on 1.0.0. 1.1.0 adds Alert, LinkHub and Switch for its new start page.
 5. **Vertical slice:** Modal, Media, Tile and the recipe LinkCard, with every kind of test from the table and the throwaway theme. After this it is clear whether the structure holds.
 6. **kdomaratius.de:** all components that homepage draft D needs. Then integration into the website.
-7. **gather-games:** SearchResults, EmbedFrame and its remaining parts.
+7. **gather-games (components done):** Tile, Tag, Loading, SearchResults, EmbedFrame and the recipe GameTile. The website also needs TextField and Modal, which come with the components of contact-reader.
 8. **contact-reader:** input patterns such as FieldGroup, DateField and ImageCrop. Vuetify is replaced view by view.
 9. **tequilian.de (component done):** FloatingBar, and `current` on Link for the navigation inside it. It has one slot; the site decides what goes in. 1.2.0 adds both.
 

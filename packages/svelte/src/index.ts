@@ -19,3 +19,8 @@ export { default as Modal } from "./Modal.svelte";
 export { default as Row } from "./Row.svelte";
 export { default as Toast } from "./Toast.svelte";
 export { default as ActionMenu } from "./ActionMenu.svelte";
+export { default as EmbedFrame } from "./EmbedFrame.svelte";
+export { default as Loading } from "./Loading.svelte";
+export { default as SearchResults } from "./SearchResults.svelte";
+export { default as Tag } from "./Tag.svelte";
+export { default as Tile } from "./Tile.svelte";
