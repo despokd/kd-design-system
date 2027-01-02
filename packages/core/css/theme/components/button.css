@@ -89,3 +89,10 @@
 .kd-button--danger.kd-button--full-width .kd-button__leading {
   background: var(--kd-danger);
 }
+
+/* Browsers print no backgrounds, which would leave pale text */
+@media print {
+  .kd-button {
+    print-color-adjust: exact;
+  }
+}

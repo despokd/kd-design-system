@@ -55,3 +55,16 @@ for (const [id, role] of [
     expect(label.width).toBeLessThanOrEqual(1);
     await expectNoSidewaysScroll(page);
   });
+
+test("links: options with an address need no JavaScript", async ({ page }) => {
+  await openStory(page, "patterns-switch--links");
+  await expect(page.getByRole("group", { name: "Language" })).toBeVisible();
+  const english = page.getByRole("link", { name: "EN English", exact: true });
+  await expect(english).toHaveAttribute("aria-current", "true");
+  const german = page.getByRole("link", { name: "DE Deutsch", exact: true });
+  await expect(german).toHaveAttribute("href", "#de");
+  await expect(german).not.toHaveAttribute("aria-current");
+  await page.keyboard.press("Tab");
+  await expect(english).toBeFocused();
+  await expect(english).toHaveCSS("outline-width", "3px");
+});

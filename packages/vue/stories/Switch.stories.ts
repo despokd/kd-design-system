@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
-import { views } from "../../../stories/switch.js";
+import { languageLinks, views } from "../../../stories/switch.js";
 import Switch from "../src/Switch.vue";
 
 const meta = {
@@ -18,4 +18,8 @@ export const Dropdown: Story = { args: { variant: "dropdown" } };
 export const Minimal: Story = { args: { minimal: true } };
 export const MinimalDropdown: Story = {
   args: { variant: "dropdown", minimal: true },
+};
+export const HideLabel: Story = { args: { hideLabel: true } };
+export const Links: Story = {
+  args: { label: "Language", options: languageLinks, value: "en" },
 };

@@ -1,6 +1,7 @@
 <script lang="ts">
   import "@despokd/kd-design-system/css/switch.css";
   import {
+    isLinkSwitch,
     switchClass,
     type SwitchProps,
   } from "@despokd/kd-design-system/shared";
@@ -18,15 +19,46 @@
     value = $bindable(),
     variant = "inline",
     minimal = false,
+    hideLabel = false,
     class: className,
     ...rest
   }: Props = $props();
 
   const name = $props.id();
-  const classes = $derived([switchClass({ variant, minimal }), className]);
+  const classes = $derived([
+    switchClass({ variant, minimal, hideLabel }),
+    className,
+  ]);
 </script>
 
-{#if variant === "dropdown"}
+{#snippet hintText(hint?: string)}
+  {#if hint}<span class="kd-switch__hint">{` ${hint}`}</span>{/if}
+{/snippet}
+
+{#if isLinkSwitch({ options, variant })}
+  <div
+    {...rest}
+    class={[classes, "kd-switch--links"]}
+    role="group"
+    aria-labelledby={name}
+  >
+    <span class="kd-switch__label" id={name}>{label}</span>
+    <div class="kd-switch__options">
+      {#each options as option (option.value)}
+        <a
+          class="kd-switch__option"
+          href={option.href}
+          hreflang={option.lang}
+          lang={option.lang}
+          title={option.hint}
+          aria-current={option.value === value ? "true" : undefined}
+        >
+          <span>{option.label}{@render hintText(option.hint)}</span>
+        </a>
+      {/each}
+    </div>
+  </div>
+{:else if variant === "dropdown"}
   <label {...rest} class={classes}>
     <span class="kd-switch__label">{label}</span>
     <span class="kd-switch__field">
@@ -51,7 +83,7 @@
     <legend class="kd-switch__label">{label}</legend>
     <div class="kd-switch__options">
       {#each options as option (option.value)}
-        <label class="kd-switch__option" lang={option.lang}>
+        <label class="kd-switch__option" lang={option.lang} title={option.hint}>
           <input
             type="radio"
             {name}
@@ -59,7 +91,7 @@
             checked={option.value === value}
             onchange={() => (value = option.value)}
           />
-          <span>{option.label}</span>
+          <span>{option.label}{@render hintText(option.hint)}</span>
         </label>
       {/each}
     </div>

@@ -102,3 +102,10 @@
     letter-spacing: -0.027em;
   }
 }
+
+/* Browsers print no backgrounds, which would leave pale text */
+@media print {
+  .kd-link-hub {
+    print-color-adjust: exact;
+  }
+}

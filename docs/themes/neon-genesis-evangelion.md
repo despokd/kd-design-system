@@ -15,4 +15,5 @@ Until the tokens and CSS are imported (step 1 in `../plan.md`), the visual sourc
 - Titles: Noto Serif, weight 900, condensed and stretched vertically. The stretch is built into the font file `KD Title` (latin only), because a CSS transform would not let titles wrap. Interface: IBM Plex Sans Condensed. Code: IBM Plex Mono.
 - Three values of the artifact change on import to meet A11Y.md: line height of running text from 1.45 to at least 1.5, spacing after paragraphs from 1em to 2em, and the gap between neighbouring buttons from 6px to 8px.
 - Icons are own line icons on a 20px grid. Services such as GitHub are written as words.
-- Japanese text is decoration. The theme adds it, hidden from screen readers.
+- Japanese text is decoration. The theme adds it, hidden from screen readers. `--kd-font-sign` is the font for it, a subset with the characters listed in `fonts.css`.
+- ErrorPage shows a wall of alarm cells in which the cells of the code are out. It is an own drawing, like everything here.

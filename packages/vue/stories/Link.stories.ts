@@ -32,3 +32,11 @@ export const Current: Story = {
     default: "Imprint",
   },
 };
+export const Plain: Story = {
+  args: {
+    href: "#articles",
+    standalone: true,
+    plain: true,
+    default: "Articles",
+  },
+};

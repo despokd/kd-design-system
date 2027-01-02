@@ -1,0 +1,6 @@
+.kd-mention {
+  --kd-link-color: currentColor;
+  --kd-link-line: 1px;
+
+  color: var(--kd-text-muted);
+}

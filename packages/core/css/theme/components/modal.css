@@ -51,3 +51,10 @@
   border-block-start: 2px solid var(--kd-accent);
   background: var(--kd-surface);
 }
+
+/* Browsers print no backgrounds, which would leave pale text */
+@media print {
+  .kd-modal__head {
+    print-color-adjust: exact;
+  }
+}

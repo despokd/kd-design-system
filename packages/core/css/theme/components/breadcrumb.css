@@ -1,0 +1,17 @@
+.kd-breadcrumb {
+  color: var(--kd-text);
+}
+
+/* An arrow, drawn by borders, which forced colors keep */
+.kd-breadcrumb__item + .kd-breadcrumb__item::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: solid var(--kd-success);
+  border-width: 3px 3px 0 0;
+  rotate: 45deg;
+}
+
+[dir="rtl"] .kd-breadcrumb__item + .kd-breadcrumb__item::before {
+  rotate: -135deg;
+}

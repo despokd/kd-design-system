@@ -15,3 +15,10 @@
   background: var(--kd-accent);
   color: var(--kd-on-accent);
 }
+
+/* Browsers print no backgrounds, which would leave pale text */
+@media print {
+  .kd-tag--strong {
+    print-color-adjust: exact;
+  }
+}

@@ -24,3 +24,6 @@ export const LongText: Story = {
     default: "Datenschutzerkl\u00e4rung und Nutzungsbedingungen",
   },
 };
+export const Section: Story = {
+  args: { size: "section", default: "Articles" },
+};

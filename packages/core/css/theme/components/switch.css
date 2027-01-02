@@ -8,6 +8,7 @@
   border-radius: 0;
   background: none;
   color: var(--kd-accent-text);
+  text-decoration: none;
 }
 
 .kd-switch__option + .kd-switch__option {
@@ -26,7 +27,7 @@
 }
 
 /* A dropdown shows only the chosen option, so its lamp is always on */
-.kd-switch__option:has(:checked)::before,
+.kd-switch__option:is(:has(:checked), [aria-current])::before,
 .kd-switch__field::before {
   border-width: 6px;
 }
@@ -49,7 +50,7 @@
   color: var(--kd-text);
 }
 
-.kd-switch__option:has(:checked) {
+.kd-switch__option:is(:has(:checked), [aria-current]) {
   background: var(--kd-accent);
   color: var(--kd-on-accent);
 }
@@ -68,11 +69,13 @@
   color: var(--kd-text-muted);
 }
 
-.kd-switch--minimal .kd-switch__option:has(:checked):not(:hover) {
+.kd-switch--minimal
+  .kd-switch__option:is(:has(:checked), [aria-current]):not(:hover) {
   color: var(--kd-accent-text);
 }
 
-.kd-switch--minimal .kd-switch__option:has(:checked):hover {
+.kd-switch--minimal
+  .kd-switch__option:is(:has(:checked), [aria-current]):hover {
   background: var(--kd-surface-2);
   color: var(--kd-text);
 }

@@ -31,3 +31,10 @@ kd-footer {
 .kd-footer--minimal .kd-footer__links {
   justify-content: center;
 }
+
+/* Of no use on paper */
+@media print {
+  .kd-footer {
+    display: none;
+  }
+}

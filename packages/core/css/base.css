@@ -4,3 +4,13 @@
   color: var(--kd-text);
   font: 400 1.125rem/1.5 var(--kd-font);
 }
+
+/* For text that only screen readers need. */
+.kd-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

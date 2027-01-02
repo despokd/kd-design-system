@@ -26,3 +26,6 @@ export const LongText: Story = {
     "default-slot": "Datenschutzerkl\u00e4rung und Nutzungsbedingungen",
   },
 };
+export const Section: Story = {
+  args: { size: "section", "default-slot": "Articles" },
+};

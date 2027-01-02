@@ -1,6 +1,6 @@
 {
   "name": "@despokd/kd-design-system",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "KD design system: web components, CSS, tokens and fonts",
   "license": "MIT",
   "type": "module",
@@ -42,6 +42,18 @@
     "./fonts.css": {
       "types": "./dist/css.d.ts",
       "default": "./dist/fonts.css"
+    },
+    "./reset.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/reset.css"
+    },
+    "./print.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/print.css"
+    },
+    "./code.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/code.css"
     },
     "./kd.css": {
       "types": "./dist/css.d.ts",

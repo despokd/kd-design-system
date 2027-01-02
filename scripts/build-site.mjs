@@ -7,7 +7,16 @@ const out = "dist/site";
 await rm(out, { recursive: true, force: true });
 await cp("site", out, { recursive: true });
 // The start page is made of KD's own web components
-for (const file of ["kd.css", "kd.js", "fonts.css", "fonts", "theme-init.js"])
+for (const file of [
+  "kd.css",
+  "kd.js",
+  "reset.css",
+  "fonts.css",
+  "fonts",
+  "theme-init.js",
+  "css/error-page.svg",
+  "css/error-page-target.svg",
+])
   await cp(`packages/core/dist/${file}`, `${out}/kd/${file}`, {
     recursive: true,
   });

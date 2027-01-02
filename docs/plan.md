@@ -89,7 +89,7 @@ import { Button } from "@despokd/kd-design-system-vue";
 <kd-button variant="secondary">Copy code</kd-button>
 ```
 
-`base.css` holds tokens and page defaults and is loaded once. Everything else arrives with the component.
+`base.css` holds tokens and page defaults and is loaded once. `reset.css`, `fonts.css`, `print.css` and `code.css` are optional, see the README. Everything else arrives with the component.
 
 ### CSS tree shaking
 
@@ -157,15 +157,15 @@ Rules:
 
 ### Mapping of the current components
 
-The [KD artifact](https://claude.ai/artifact/BcFCdETCRzAsM8dcYPeSL5) has 49 components. 41 move into the packages and 8 become recipes. Seven generic ones are added because the recipes need them, which makes 48 package components.
+The [KD artifact](https://claude.ai/artifact/BcFCdETCRzAsM8dcYPeSL5) has 49 components. 41 move into the packages and 8 become recipes. Seven generic ones are added because the recipes need them, which makes 48 package components. Breadcrumb and ErrorPage came later, so there are 50.
 
 | Level | Components |
 | --- | --- |
 | Primitives | Button, IconButton, Link, Title, Tag, StatusBadge, Loading, Avatar, Media, TextField, Toggle, **Checkbox**, **Slider**, Grid |
 | Patterns, content | Tile, **Row**, **Disclosure**, Panel, FeatureTile, CodeBlock, Article, EmptyState, EmbedFrame, Mention |
 | Patterns, input | FilterGroup, MultiSelect, DateField, FieldGroup, FileUpload, SearchResults, ImageCrop, OptionGrid, **Switch**, ThemeSwitch |
-| Patterns, feedback | Alert, Toast, Modal, Steps, Counter, StatusGroup |
-| Patterns, navigation | AppHeader, Navigation, **LinkHub**, SideNav, Footer, FloatingBar, ActionMenu |
+| Patterns, feedback | ErrorPage, Alert, Toast, Modal, Steps, Counter, StatusGroup |
+| Patterns, navigation | AppHeader, Breadcrumb, Navigation, **LinkHub**, SideNav, Footer, FloatingBar, ActionMenu |
 
 **Bold** is new. Seven are renamed because the old name describes one use or the current look:
 
@@ -178,6 +178,8 @@ The [KD artifact](https://claude.ai/artifact/BcFCdETCRzAsM8dcYPeSL5) has 49 comp
 | SegmentCounter | Counter | the segment display is the 1.x look |
 | Switch | Toggle | turns one thing on or off; Switch now chooses between named options |
 | TrioStatus | StatusGroup | the triangle layout is the 1.x look |
+
+ErrorPage is for 404 and other errors that fill a page. Its graphic belongs to the theme: an SVG file in `css/theme/graphics`, used as a mask, so that it takes the colours of the theme. Mention is one line for the footer; the theme decides which work it names. Panel has no head yet, because no website needs one.
 
 | Recipe | Composed of | Website |
 | --- | --- | --- |
@@ -203,7 +205,7 @@ These rules exist because of how one website or tool works today. They are **cha
 | `fonts.css` is separate from `base.css` | the CSS build of kdomaratius.de does not rewrite font URLs, so the files are copied to `public/` | that build handles URLs |
 | Fonts are self-hosted | the Content-Security-Policy of kdomaratius.de and gather-games blocks font CDNs | those policies change |
 | Published packages have no `engines` field | linky installs with `engine-strict` and accepts Node 22 | linky requires the same Node version as KD |
-| CSS stays outside cascade layers | Carbon's unlayered CSS would override layered rules | no website loads Carbon |
+| CSS stays outside cascade layers, except `reset.css`, which has to lose against everything | Carbon's unlayered CSS would override layered rules | no website loads Carbon |
 | Components render without `window` or `document` | linky and tequilian.de are prerendered | no website prerenders |
 | TypeScript 6.0 | `vue-tsc` 3.4 does not start with TypeScript 7.1, and `typescript-eslint` only allows versions below 6.1 | both support 7 |
 
@@ -296,6 +298,7 @@ Each step is one pull request or several small ones. A component is done only wh
 7. **gather-games (components done):** Tile, Tag, Loading, SearchResults, EmbedFrame and the recipe GameTile. The website also needs TextField and Modal, which come with the components of contact-reader.
 8. **contact-reader (components done):** IconButton, TextField, MultiSelect, DateField, FieldGroup, Modal, Row, Toast, ActionMenu, a navigation slot for AppHeader and the recipes ContactRow and FormDialog. 1.3.0 contains them together with those of step 7. ImageCrop is not built: the site keeps its cropper, inside a Modal.
 9. **tequilian.de (component done):** FloatingBar, and `current` on Link for the navigation inside it. It has one slot; the site decides what goes in. 1.2.0 adds both.
+10. **Shared base (components done):** 1.4.0 adds `reset.css`, `print.css`, `code.css`, the fonts for code and signs, Breadcrumb, Counter, EmptyState, ErrorPage, FilterGroup, Mention and Panel. Every website then uses them instead of its own rules, with ErrorPage as its 404 page, Breadcrumb on its sub-pages and Mention in its footer.
 
 ## What was verified
 

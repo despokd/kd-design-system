@@ -25,3 +25,7 @@
 >
   Imprint
 </Story>
+
+<Story name="Plain" args={{ href: "#articles", standalone: true, plain: true }}>
+  Articles
+</Story>

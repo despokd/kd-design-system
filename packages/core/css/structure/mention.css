@@ -1,0 +1,9 @@
+/* The web component itself takes no part in the layout */
+kd-mention {
+  display: contents;
+}
+
+.kd-mention {
+  margin: 0;
+  font: 400 1rem/1.5 var(--kd-font);
+}

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import code from "../../../stories/code.html?raw";
 import html from "../../../stories/article.html?raw";
 import Article from "../src/Article.vue";
 
@@ -17,5 +18,12 @@ export const Default: Story = {
     components: { Article },
     setup: () => ({ html }),
     template: `<Article><div v-html="html" /></Article>`,
+  }),
+};
+export const Code: Story = {
+  render: () => ({
+    components: { Article },
+    setup: () => ({ code }),
+    template: `<Article><div v-html="code" /></Article>`,
   }),
 };
