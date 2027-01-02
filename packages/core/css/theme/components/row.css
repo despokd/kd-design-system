@@ -1,0 +1,12 @@
+.kd-row {
+  border-block-start: 1px solid var(--kd-border);
+  color: var(--kd-text);
+}
+
+.kd-row:hover {
+  background: var(--kd-surface-1);
+}
+
+.kd-row__meta {
+  color: var(--kd-text-muted);
+}

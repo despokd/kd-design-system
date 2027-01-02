@@ -16,6 +16,52 @@ export function h(
   return element;
 }
 
+/**
+ * Brings `old` in line with `next` without replacing elements, so fields keep
+ * their text, focus and selection. `slotted` nodes come from outside and are
+ * taken as they are.
+ */
+function patch(old: Element, next: Element, slotted: Set<Node>) {
+  for (const { name } of [...old.attributes])
+    // The browser keeps the state of a dialog and a disclosure there
+    if (!next.hasAttribute(name) && name !== "open") {
+      old.removeAttribute(name);
+      if (name === "checked") (old as HTMLInputElement).checked = false;
+    }
+  for (const { name, value } of next.attributes) {
+    if (old.getAttribute(name) === value) continue;
+    old.setAttribute(name, value);
+    if (name === "value") (old as HTMLInputElement).value = value;
+    if (name === "checked") (old as HTMLInputElement).checked = true;
+  }
+  const rest = [...old.childNodes].filter((node) => !slotted.has(node));
+  const children = [...next.childNodes].map((child) => {
+    if (slotted.has(child) || !(child instanceof Element)) return child;
+    const index = rest.findIndex(
+      (node) => node instanceof Element && node.tagName === child.tagName,
+    );
+    if (index < 0) return child;
+    const [match] = rest.splice(index, 1) as [Element];
+    patch(match, child, slotted);
+    return match;
+  });
+  for (const node of [...old.childNodes])
+    if (!children.includes(node)) node.remove();
+  children.forEach((child, index) => {
+    const current = old.childNodes[index];
+    if (current !== child) old.insertBefore(child, current ?? null);
+  });
+}
+
+interface Options {
+  /** Keeps the elements inside when it renders again, for components with fields or an open state. Listeners then belong into `connect`. */
+  patch?: boolean;
+  /** Runs after each time the component has been rendered. */
+  rendered?: (host: HTMLElement) => void;
+}
+
+let count = 0;
+
 const attribute = (property: string) =>
   property.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 
@@ -30,14 +76,16 @@ const attribute = (property: string) =>
  *
  * `render` returns the component's root. `slot()` gives the children without a
  * `slot` attribute, `slot("name")` those with it. It runs again when a property
- * or the children change; the root stays, so it keeps its focus.
+ * or the children change; the root stays, so it keeps its focus. `id` is unique
+ * to the element and stays the same.
  */
 export function define<Props extends object>(
   tag: string,
   defaults: Props,
-  render: (props: Props, slot: Slot) => HTMLElement,
+  render: (props: Props, slot: Slot, id: string) => HTMLElement,
   /** Runs when the element enters the page, returns what to do when it leaves. */
   connect?: (host: HTMLElement) => () => void,
+  options: Options = {},
 ): new () => HTMLElement & Props {
   // Prerendering only needs the import to work; the browser does the rest
   if (typeof HTMLElement === "undefined") return class {} as never;
@@ -47,6 +95,7 @@ export function define<Props extends object>(
   class KdElement extends HTMLElement {
     static observedAttributes = properties.map(attribute);
 
+    #id = `kd-${++count}`;
     #root?: HTMLElement;
     #content: Node[] = [];
     #observer = new MutationObserver(() => this.#adopt());
@@ -98,13 +147,17 @@ export function define<Props extends object>(
       const props = Object.fromEntries(
         properties.map((property) => [property, this[property as keyof this]]),
       ) as Props;
-      const next = render(props, (name = "") =>
-        this.#content.filter(
-          (node) => (node instanceof Element ? node.slot : "") === name,
-        ),
+      const next = render(
+        props,
+        (name = "") =>
+          this.#content.filter(
+            (node) => (node instanceof Element ? node.slot : "") === name,
+          ),
+        this.#id,
       );
       const root = this.#root;
-      if (root?.tagName === next.tagName) {
+      if (root && options.patch) patch(root, next, new Set(this.#content));
+      else if (root?.tagName === next.tagName) {
         for (const { name } of [...root.attributes])
           if (!next.hasAttribute(name)) root.removeAttribute(name);
         for (const { name, value } of next.attributes)
@@ -116,6 +169,7 @@ export function define<Props extends object>(
         if (node !== this.#root) node.remove();
       if (!this.#root!.isConnected) this.append(this.#root!);
       this.#observer.observe(this, { childList: true });
+      options.rendered?.(this);
     }
   }
 

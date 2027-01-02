@@ -1,0 +1,21 @@
+/* Layout only: everything visible comes from the components */
+.form-dialog__entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto;
+  align-items: end;
+  gap: var(--kd-space-1);
+}
+
+.form-dialog__delete {
+  margin-inline-end: auto;
+}
+
+@media (max-width: 30rem) {
+  .form-dialog__entry {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .form-dialog__entry > :first-child {
+    grid-column: 1 / -1;
+  }
+}

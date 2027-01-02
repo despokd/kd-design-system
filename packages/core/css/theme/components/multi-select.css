@@ -1,0 +1,51 @@
+.kd-multi-select__label {
+  color: var(--kd-accent-text);
+}
+
+.kd-multi-select__summary {
+  border: 2px solid var(--kd-accent);
+  background: var(--kd-surface-1);
+  color: var(--kd-text);
+}
+
+.kd-multi-select__summary:hover {
+  background: var(--kd-surface-2);
+}
+
+/* An arrow down, drawn by borders, which forced colors keep */
+.kd-multi-select__summary::after {
+  content: "";
+  flex: none;
+  border: 5px solid transparent;
+  border-block: 7px solid var(--kd-accent-text);
+  border-block-end: 0;
+}
+
+.kd-multi-select__field[open] .kd-multi-select__summary::after {
+  rotate: 180deg;
+}
+
+.kd-multi-select__list {
+  margin-block-start: -2px;
+  border: 2px solid var(--kd-accent);
+  background: var(--kd-surface-1);
+  color: var(--kd-text);
+}
+
+.kd-multi-select__option + .kd-multi-select__option {
+  border-block-start: 1px solid var(--kd-border);
+}
+
+.kd-multi-select__option:hover {
+  background: var(--kd-surface-2);
+}
+
+/* An outline, or filled by its border, like the lamps of Switch */
+.kd-multi-select__option input {
+  border: 2px solid var(--kd-accent);
+  border-radius: 0;
+}
+
+.kd-multi-select__option input:checked {
+  border-width: 10px;
+}

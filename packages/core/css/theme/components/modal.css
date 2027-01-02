@@ -1,0 +1,53 @@
+.kd-modal {
+  border: 2px solid var(--kd-accent);
+  border-radius: 0;
+  background: var(--kd-surface);
+  color: var(--kd-text);
+}
+
+/* Hard-edged stripes, like a closed barrier */
+.kd-modal::backdrop {
+  background: repeating-linear-gradient(
+    -55deg,
+    rgb(5 5 5 / 0.9) 0 22px,
+    rgb(43 23 5 / 0.9) 22px 44px
+  );
+}
+
+.kd-modal__head {
+  background: var(--kd-accent);
+  color: var(--kd-on-accent);
+}
+
+.kd-modal__close {
+  border-inline-start: 2px solid var(--kd-on-accent);
+  border-radius: 0;
+  background: var(--kd-accent);
+  color: var(--kd-on-accent);
+}
+
+/* A cross, drawn by borders, which forced colors keep */
+.kd-modal__close::before,
+.kd-modal__close::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 20px;
+  border-block-start: 2px solid;
+  translate: -50% -50%;
+  rotate: 45deg;
+}
+
+.kd-modal__close::after {
+  rotate: -45deg;
+}
+
+.kd-modal__close:hover {
+  background: var(--kd-on-accent);
+  color: var(--kd-accent);
+}
+
+.kd-modal__actions {
+  border-block-start: 2px solid var(--kd-accent);
+  background: var(--kd-surface);
+}

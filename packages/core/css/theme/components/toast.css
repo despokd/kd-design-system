@@ -1,0 +1,33 @@
+/* The border only shows in forced colors */
+.kd-toast__box {
+  border: 2px solid var(--kd-inverse);
+  background: var(--kd-inverse);
+  color: var(--kd-surface);
+}
+
+.kd-toast__close {
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+}
+
+/* A cross, drawn by borders, which forced colors keep */
+.kd-toast__close::before,
+.kd-toast__close::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 18px;
+  border-block-start: 2px solid;
+  translate: -50% -50%;
+  rotate: 45deg;
+}
+
+.kd-toast__close::after {
+  rotate: -45deg;
+}
+
+.kd-toast__close:hover {
+  background: var(--kd-surface);
+  color: var(--kd-inverse);
+}

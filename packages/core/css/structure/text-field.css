@@ -1,0 +1,51 @@
+/* The web component itself takes no part in the layout */
+kd-text-field {
+  display: contents;
+}
+
+.kd-text-field {
+  min-width: 0;
+  font: 400 1.125rem/1.5 var(--kd-font);
+}
+
+.kd-text-field__label {
+  display: block;
+  margin-block-end: 4px;
+  font-weight: 600;
+}
+
+.kd-text-field__control {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: calc(var(--kd-control) + 4px);
+  margin: 0;
+  padding: 0.4em 0.7em;
+  font: inherit;
+}
+
+/* Grows with its content, where browsers support it */
+textarea.kd-text-field__control {
+  field-sizing: content;
+  min-height: 6.5em;
+  resize: vertical;
+}
+
+.kd-text-field__control:disabled {
+  cursor: not-allowed;
+}
+
+.kd-text-field__control:focus-visible {
+  outline: 3px solid var(--kd-focus);
+  outline-offset: 3px;
+}
+
+/* Always there, so that screen readers notice a new message. Takes no space while it is empty */
+.kd-text-field__message {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.kd-text-field__message:not(:empty) {
+  margin-block-start: 4px;
+}

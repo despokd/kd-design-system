@@ -1,0 +1,58 @@
+/* The web component itself takes no part in the layout */
+kd-toast {
+  display: contents;
+}
+
+/* The status around the message is always there, but never in the way */
+.kd-toast {
+  position: fixed;
+  z-index: 40;
+  inset-inline: var(--kd-space-2);
+  bottom: calc(
+    var(--kd-toast-bottom, var(--kd-space-3)) + env(safe-area-inset-bottom)
+  );
+  pointer-events: none;
+}
+
+.kd-toast__box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  font: 600 1.125rem/1.5 var(--kd-font);
+  pointer-events: auto;
+}
+
+.kd-toast__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.5em var(--kd-space-3);
+  overflow-wrap: anywhere;
+}
+
+.kd-toast__close {
+  position: relative;
+  flex: none;
+  width: var(--kd-control);
+  height: var(--kd-control);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+.kd-toast__close:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -6px;
+}
+
+@media print {
+  .kd-toast {
+    display: none;
+  }
+}
