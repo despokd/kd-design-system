@@ -6,7 +6,7 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
 
 - **Feature/Epic:** Alert, AppHeader, Article, Avatar, Button, EmbedFrame, FloatingBar, Footer, Link, LinkHub, Loading, SearchResults, Switch, Tag, ThemeSwitch, Tile and Title as web components, for Svelte and for Vue, and their stories, including the recipes LinkPage and GameTile
 - **Test Date:** 02/01/2027
-- **Covers interface as of:** 1.2.0, which adds FloatingBar and the prop `current` of Link to the components of 1.1.0, and the start page of components.kdomaratius.de, and EmbedFrame, Loading, SearchResults, Tag and Tile, which the next version publishes
+- **Covers interface as of:** 1.2.0 with the new colour of the info Alert, EmbedFrame, Loading, SearchResults, Tag and Tile, which the next version publishes; 1.2.0 added FloatingBar and the prop `current` of Link to the components of 1.1.0, and the start page of components.kdomaratius.de
 - **Standard version:** 2.5.0
 - **Compliance Status:** ⚠️ CONDITIONAL (screen reader, voice control and independent verification are open)
 - **Verification Independence:** self-reported, by the coding agent that wrote the components
@@ -74,7 +74,7 @@ Follows the template of [A11Y.md](https://raw.githubusercontent.com/fecarrico/A1
 
   ThemeSwitch uses the same pairs: an unselected option is "Secondary", its hover "Quiet hover", the selected option "Primary". One pair is new, its border next to the hover surface: 7.80:1 dark, 3.82:1 light, floor 3:1 ✅.
 
-  Switch is what ThemeSwitch is made of, so the pairs are the same; the chosen entry in the list of a dropdown is "Primary", the others "Secondary". LinkHub uses "Secondary" and "Muted text" for a link, and "Primary" for its number, a link in use and the board. Its lines only decorate, and the one in use is wider and in the colour of the "Primary border". Alert uses body text on the surface, or when critical on the danger surface (17.23:1 dark, 15.65:1 light). Its sign is at least 4.5:1 in every variant ✅: critical 6.20:1 dark, 5.38:1 light; warning is "Secondary"; info 9.90:1 dark, 6.71:1 light; success has the pair of the focus ring.
+  Switch is what ThemeSwitch is made of, so the pairs are the same; the chosen entry in the list of a dropdown is "Primary", the others "Secondary". LinkHub uses "Secondary" and "Muted text" for a link, and "Primary" for its number, a link in use and the board. Its lines only decorate, and the one in use is wider and in the colour of the "Primary border". Alert uses body text on the surface, or when critical on the danger surface (17.23:1 dark, 15.65:1 light). Its sign is at least 4.5:1 in every variant ✅: critical 6.20:1 dark, 5.38:1 light; warning is "Secondary"; info 10.33:1 dark, 6.52:1 light; success has the pair of the focus ring.
 
   The minimal Switch uses "Muted text" for its options, "Secondary" for the selected one and "Quiet hover"; the links of the minimal Footer use "Muted text".
 
