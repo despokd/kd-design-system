@@ -34,3 +34,11 @@ export const Current: Story = {
     "default-slot": "Imprint",
   },
 };
+export const Plain: Story = {
+  args: {
+    href: "#articles",
+    standalone: true,
+    plain: true,
+    "default-slot": "Articles",
+  },
+};

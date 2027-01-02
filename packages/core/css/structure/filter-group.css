@@ -1,0 +1,91 @@
+/* The web component itself takes no part in the layout */
+kd-filter-group {
+  display: contents;
+}
+
+.kd-filter-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: 600 1.0625rem/1.2 var(--kd-font);
+}
+
+/* Only for screen readers */
+.kd-filter-group__legend,
+.kd-filter-group__unit {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: pre;
+}
+
+/* Columns that share the width, and scroll where it is too narrow for them */
+.kd-filter-group__options {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+/* Number, bar and label from top to bottom, read from the label on */
+.kd-filter-group__option {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column-reverse;
+  align-items: center;
+  min-width: 58px;
+  padding-block-start: var(--kd-space-2);
+  white-space: nowrap;
+}
+
+/* Covers the option: the whole area is clickable and shows the focus */
+.kd-filter-group__option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  appearance: none;
+  cursor: pointer;
+}
+
+.kd-filter-group__option input:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--kd-focus);
+  outline-offset: -3px;
+}
+
+.kd-filter-group__label {
+  display: flex;
+  align-items: center;
+  min-height: var(--kd-control);
+  margin-block-start: 5px;
+  padding-inline: 5px;
+}
+
+.kd-filter-group__bar {
+  width: 50px;
+  height: calc(var(--kd-count) * 9px);
+}
+
+.kd-filter-group__count {
+  padding-block-end: 6px;
+  font-size: 1.1875rem;
+}
+
+.kd-filter-group__count--all {
+  font-size: 2.75rem;
+  line-height: 1;
+}
+
+/* A choice takes effect through JavaScript, and never on paper */
+@media (scripting: none), print {
+  .kd-filter-group {
+    display: none;
+  }
+}

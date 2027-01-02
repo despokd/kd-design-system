@@ -12,6 +12,7 @@
     target,
     newTabLabel = defaultLabel,
     standalone = false,
+    plain = false,
     current = false,
     class: className,
     children,
@@ -24,7 +25,7 @@
   {...rest}
   {href}
   {target}
-  class={[linkClass({ standalone }), className]}
+  class={[linkClass({ standalone, plain }), className]}
 >
   {@render children?.()}{#if target === "_blank"}<span class="kd-link__hint">
       {` ${newTabLabel}`}

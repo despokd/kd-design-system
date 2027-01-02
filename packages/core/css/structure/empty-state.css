@@ -1,0 +1,36 @@
+/* The web component itself takes no part in the layout */
+kd-empty-state {
+  display: contents;
+}
+
+/* Fills the place of what is missing */
+.kd-empty-state {
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--kd-space-2);
+  place-content: center;
+  justify-items: center;
+  min-height: 100%;
+  padding: 56px var(--kd-space-3);
+  font: 600 1.25rem/1.5 var(--kd-font);
+  text-align: center;
+}
+
+.kd-empty-state__heading {
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.kd-empty-state__text {
+  max-width: 50ch;
+}
+
+.kd-empty-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--kd-space-1);
+}

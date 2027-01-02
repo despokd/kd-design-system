@@ -65,3 +65,10 @@ kd-app-header {
   justify-content: center;
   gap: 0 var(--kd-space-1);
 }
+
+/* Of no use on paper */
+@media print {
+  .kd-app-header {
+    display: none;
+  }
+}

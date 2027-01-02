@@ -9,6 +9,7 @@ import {
 withDefaults(defineProps<LinkProps>(), {
   newTabLabel: defaultLabel,
   standalone: false,
+  plain: false,
   current: false,
 });
 </script>

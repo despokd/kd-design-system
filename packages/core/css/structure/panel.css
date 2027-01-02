@@ -1,0 +1,16 @@
+/* The web component itself takes no part in the layout */
+kd-panel {
+  display: contents;
+}
+
+/* `--kd-panel-space` is the space around the content */
+.kd-panel {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.kd-panel__body {
+  min-width: 0;
+  padding: var(--kd-panel-space, clamp(24px, 3.4vw, 48px));
+}

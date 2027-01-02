@@ -18,3 +18,5 @@
 <Story name="Long Text" args={{ level: 1 }}>
   Datenschutzerklärung und Nutzungsbedingungen
 </Story>
+
+<Story name="Section" args={{ size: "section" }}>Articles</Story>

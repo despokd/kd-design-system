@@ -29,6 +29,7 @@ onBeforeUnmount(() => stop());
     :options="themeOptions(labels)"
     :variant="variant"
     :minimal="minimal"
+    :hide-label="hideLabel"
     :value="theme"
     @update:value="setTheme($event as Theme)"
   />

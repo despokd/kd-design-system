@@ -47,6 +47,7 @@ kd-theme-switch {
 }
 
 .kd-switch__option input:focus-visible,
+.kd-switch__option:focus-visible,
 .kd-switch__select:focus-visible {
   z-index: 1;
   outline: 3px solid var(--kd-focus);
@@ -92,7 +93,8 @@ kd-theme-switch {
 }
 
 /* Only for screen readers */
-.kd-switch--minimal .kd-switch__label {
+:is(.kd-switch--minimal, .kd-switch--hide-label) .kd-switch__label,
+.kd-switch__hint {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -103,6 +105,12 @@ kd-theme-switch {
 
 /* A choice takes effect through JavaScript */
 @media (scripting: none) {
+  .kd-switch:not(.kd-switch--links) {
+    display: none;
+  }
+}
+
+@media print {
   .kd-switch {
     display: none;
   }

@@ -10,11 +10,7 @@
    Browsers that cannot hide them from screen readers ignore the rule and show
    nothing. */
 .kd-alert::before {
-  font:
-    900 3rem/1.1 "Noto Serif JP",
-    "Hiragino Mincho ProN",
-    "Yu Mincho",
-    serif;
+  font: 700 3rem/1.1 var(--kd-font-sign);
 }
 
 .kd-alert--critical::before {

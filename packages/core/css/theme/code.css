@@ -1,0 +1,38 @@
+/*
+ * Colours for code inside an Article, for the class names of highlight.js.
+ * A website that highlights its code loads this file.
+ */
+.kd-article :is(.hljs-comment, .hljs-quote, .hljs-meta) {
+  color: var(--kd-code-comment);
+}
+
+.kd-article :is(.hljs-keyword, .hljs-selector-tag, .hljs-name, .hljs-type) {
+  color: var(--kd-code-keyword);
+}
+
+.kd-article :is(.hljs-string, .hljs-regexp) {
+  color: var(--kd-code-string);
+}
+
+.kd-article
+  :is(
+    .hljs-number,
+    .hljs-literal,
+    .hljs-variable,
+    .hljs-template-variable,
+    .hljs-built_in
+  ) {
+  color: var(--kd-code-value);
+}
+
+.kd-article
+  :is(
+    .hljs-attr,
+    .hljs-attribute,
+    .hljs-title,
+    .hljs-selector-class,
+    .hljs-selector-id,
+    .hljs-selector-pseudo
+  ) {
+  color: var(--kd-code-name);
+}

@@ -1,6 +1,6 @@
 {
   "name": "@despokd/kd-design-system-vue",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "KD design system: Vue components",
   "license": "MIT",
   "type": "module",
@@ -36,7 +36,7 @@
     "storybook": "storybook dev -p 6007 --disable-telemetry --no-open"
   },
   "dependencies": {
-    "@despokd/kd-design-system": "1.3.0"
+    "@despokd/kd-design-system": "1.4.0"
   },
   "peerDependencies": {
     "vue": "^3.5.0"

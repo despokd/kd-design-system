@@ -1,0 +1,42 @@
+/*
+ * For pages that visitors print. Components bring their own print rules, and
+ * base.css switches to the light theme. Size and margins of the paper stay
+ * with the website, so it can set its own @page.
+ */
+@media print {
+  .kd {
+    background: none;
+    font-size: 11pt;
+  }
+
+  .kd-print-hidden {
+    display: none !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    break-after: avoid;
+  }
+
+  img,
+  tr,
+  blockquote {
+    break-inside: avoid;
+  }
+
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+}
+
+@media not print {
+  .kd-print-only {
+    display: none !important;
+  }
+}

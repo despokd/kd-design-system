@@ -2,7 +2,7 @@
 
 Shared components for personal websites: web components for any page, and native packages for Svelte and Vue. Version 1.0.0 is named "Neon Genesis Evangelion", after the anime series that inspired its look. This project is not affiliated with its rights holders.
 
-**Status:** 1.3.0. ActionMenu, Alert, AppHeader, Article, Avatar, Button, DateField, EmbedFrame, FieldGroup, FloatingBar, Footer, IconButton, Link, LinkHub, Loading, Modal, MultiSelect, Row, SearchResults, Switch, Tag, TextField, ThemeSwitch, Tile, Title and Toast exist, more are planned. See the [plan](docs/plan.md).
+**Status:** 1.4.0. ActionMenu, Alert, AppHeader, Article, Avatar, Breadcrumb, Button, Counter, DateField, EmbedFrame, EmptyState, ErrorPage, FieldGroup, FilterGroup, FloatingBar, Footer, IconButton, Link, LinkHub, Loading, Mention, Modal, MultiSelect, Panel, Row, SearchResults, Switch, Tag, TextField, ThemeSwitch, Tile, Title and Toast exist, more are planned. See the [plan](docs/plan.md).
 
 | Package | Content |
 | --- | --- |
@@ -33,7 +33,22 @@ npm run storybook:vue      # port 6007
 
 `kd.js` and `kd.css` are in the `dist` folder of the package and need no build step. With a bundler, import only what you use: `import "@despokd/kd-design-system/button"`.
 
-With a bundler or a framework, load `@despokd/kd-design-system/base.css` once, and `fonts.css` if the site does not bring its own fonts. Components load their own CSS.
+With a bundler or a framework, load `base.css` once, and the other files when the site needs them. Components load their own CSS.
+
+```js
+import "@despokd/kd-design-system/reset.css";
+import "@despokd/kd-design-system/base.css";
+import "@despokd/kd-design-system/fonts.css";
+import "@despokd/kd-design-system/print.css";
+```
+
+| File | Content |
+| --- | --- |
+| `reset.css` | Evens out browsers: `box-sizing`, no margins, form fonts, focus ring, smooth scrolling unless the visitor wants less motion. It sits in the cascade layer `kd-reset`, so every other rule wins. |
+| `base.css` | Tokens, page defaults for `class="kd"`, and `kd-visually-hidden` for text that only screen readers need. |
+| `fonts.css` | All fonts KD names: titles, interface, code and Japanese signs (`--kd-font-sign`, only the characters listed in the file). Browsers load a font when a page uses it. |
+| `print.css` | Rules for paper, with `kd-print-hidden` and `kd-print-only`. The site sets its own `@page`. |
+| `code.css` | Colours for highlighted code inside an Article, for the class names of highlight.js. |
 
 A Vue site that prerenders with Vite has to bundle the packages, because Node cannot load CSS: `ssr: { noExternal: [/^@despokd\/kd-design-system/] }`. Svelte sites need no setting.
 

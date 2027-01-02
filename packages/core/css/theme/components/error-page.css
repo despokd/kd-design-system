@@ -1,0 +1,34 @@
+/*
+ * A wall of alarm cells. Where the page should be, three cells are out, and
+ * the code stands in them. Own drawing; the files are masks, so the colours
+ * follow the theme.
+ */
+.kd-error-page__display {
+  aspect-ratio: 840 / 346.4;
+}
+
+.kd-error-page__display::before,
+.kd-error-page__display::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--kd-danger);
+  mask: url("./error-page.svg") center / 100% 100% no-repeat;
+  forced-color-adjust: none;
+  print-color-adjust: exact;
+}
+
+.kd-error-page__display::after {
+  background: var(--kd-accent);
+  mask-image: url("./error-page-target.svg");
+}
+
+/* One digit per cell, with space around it: a cell is 1/7 of the width, a
+   digit 0.358em, and the letter spacing fills the rest */
+.kd-error-page__code {
+  margin-inline-end: -0.941em;
+  translate: 0 -0.02em;
+  color: var(--kd-accent-text);
+  font: 900 11cqw/1 var(--kd-font-title);
+  letter-spacing: 0.941em;
+}

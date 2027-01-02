@@ -1,5 +1,5 @@
 import "@despokd/kd-design-system/css/switch.css";
-import { switchClass, type SwitchProps } from "../switch.js";
+import { isLinkSwitch, switchClass, type SwitchProps } from "../switch.js";
 import { define, h } from "./define.js";
 
 interface ValueProps {
@@ -16,8 +16,9 @@ export function renderSwitch({
   value,
   variant,
   minimal,
+  hideLabel,
 }: SwitchProps & ValueProps): HTMLElement {
-  const root = { class: switchClass({ variant, minimal }) };
+  const root = { class: switchClass({ variant, minimal, hideLabel }) };
   const labelClass = { class: "kd-switch__label" };
 
   if (variant === "dropdown")
@@ -47,6 +48,38 @@ export function renderSwitch({
     );
 
   const name = `kd-switch-${++count}`;
+  const hint = (text?: string) =>
+    !!text && h("span", { class: "kd-switch__hint" }, ` ${text}`);
+
+  if (isLinkSwitch({ options, variant }))
+    return h(
+      "div",
+      {
+        class: `${root.class} kd-switch--links`,
+        role: "group",
+        "aria-labelledby": name,
+      },
+      h("span", { ...labelClass, id: name }, label),
+      h(
+        "div",
+        { class: "kd-switch__options" },
+        ...options.map((option) =>
+          h(
+            "a",
+            {
+              class: "kd-switch__option",
+              href: option.href,
+              hreflang: option.lang,
+              lang: option.lang,
+              title: option.hint,
+              "aria-current": option.value === value ? "true" : undefined,
+            },
+            h("span", {}, option.label, hint(option.hint)),
+          ),
+        ),
+      ),
+    );
+
   return h(
     "fieldset",
     root,
@@ -57,14 +90,18 @@ export function renderSwitch({
       ...options.map((option) =>
         h(
           "label",
-          { class: "kd-switch__option", lang: option.lang },
+          {
+            class: "kd-switch__option",
+            lang: option.lang,
+            title: option.hint,
+          },
           h("input", {
             type: "radio",
             name,
             value: option.value,
             checked: option.value === value,
           }),
-          h("span", {}, option.label),
+          h("span", {}, option.label, hint(option.hint)),
         ),
       ),
     ),
@@ -79,6 +116,7 @@ export const SwitchElement = define<SwitchProps & ValueProps>(
     value: undefined,
     variant: "inline",
     minimal: false,
+    hideLabel: false,
   },
   renderSwitch,
 );

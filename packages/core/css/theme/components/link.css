@@ -4,6 +4,10 @@
   text-underline-offset: 4px;
 }
 
+.kd-link--plain:not([aria-current]) {
+  text-decoration-color: transparent;
+}
+
 /* The page the visitor is on, in a navigation */
 .kd-link[aria-current] {
   color: var(--kd-text);

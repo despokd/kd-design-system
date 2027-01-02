@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from "@storybook/svelte-vite";
-  import { views } from "../../../stories/switch.js";
+  import { languageLinks, views } from "../../../stories/switch.js";
   import Switch from "../src/Switch.svelte";
 
   const { Story } = defineMeta({
@@ -18,3 +18,10 @@
 <Story name="Minimal" args={{ minimal: true }} />
 
 <Story name="Minimal Dropdown" args={{ variant: "dropdown", minimal: true }} />
+
+<Story name="Hide Label" args={{ hideLabel: true }} />
+
+<Story
+  name="Links"
+  args={{ label: "Language", options: languageLinks, value: "en" }}
+/>

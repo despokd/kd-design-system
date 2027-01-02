@@ -1,0 +1,74 @@
+/* A slanted display of seven segments, lit or out, from `a` at the top
+   clockwise to `f`, with `g` in the middle */
+.kd-counter {
+  color: var(--kd-text-muted);
+}
+
+/* Room for the slant of the last digit */
+.kd-counter__digits {
+  padding-inline-end: 0.16em;
+}
+
+.kd-counter__digit {
+  --out: var(--kd-inactive);
+
+  width: 0.54em;
+  height: 1em;
+  transform: skewX(-9deg);
+  transform-origin: 0 100%;
+  background:
+    linear-gradient(var(--a, var(--kd-success)) 0 0) 0.07em 0em / 0.4em 0.09em,
+    linear-gradient(var(--b, var(--kd-success)) 0 0) 0.45em 0.06em / 0.09em
+      0.4em,
+    linear-gradient(var(--c, var(--kd-success)) 0 0) 0.45em 0.54em / 0.09em
+      0.4em,
+    linear-gradient(var(--d, var(--kd-success)) 0 0) 0.07em 0.91em / 0.4em
+      0.09em,
+    linear-gradient(var(--e, var(--kd-success)) 0 0) 0em 0.54em / 0.09em 0.4em,
+    linear-gradient(var(--f, var(--kd-success)) 0 0) 0em 0.06em / 0.09em 0.4em,
+    linear-gradient(var(--g, var(--kd-success)) 0 0) 0.07em 0.455em / 0.4em
+      0.09em;
+  background-repeat: no-repeat;
+  forced-color-adjust: none;
+  print-color-adjust: exact;
+}
+
+.kd-counter__digit:is([data-digit="1"], [data-digit="4"]) {
+  --a: var(--out);
+}
+
+.kd-counter__digit:is([data-digit="5"], [data-digit="6"]) {
+  --b: var(--out);
+}
+
+.kd-counter__digit:is([data-digit="2"]) {
+  --c: var(--out);
+}
+
+.kd-counter__digit:is([data-digit="1"], [data-digit="4"], [data-digit="7"]) {
+  --d: var(--out);
+}
+
+.kd-counter__digit:is(
+  [data-digit="1"],
+  [data-digit="3"],
+  [data-digit="4"],
+  [data-digit="5"],
+  [data-digit="7"],
+  [data-digit="9"]
+) {
+  --e: var(--out);
+}
+
+.kd-counter__digit:is(
+  [data-digit="1"],
+  [data-digit="2"],
+  [data-digit="3"],
+  [data-digit="7"]
+) {
+  --f: var(--out);
+}
+
+.kd-counter__digit:is([data-digit="0"], [data-digit="1"], [data-digit="7"]) {
+  --g: var(--out);
+}

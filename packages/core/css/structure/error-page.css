@@ -1,0 +1,35 @@
+/* The web component itself takes no part in the layout */
+kd-error-page {
+  display: contents;
+}
+
+.kd-error-page {
+  display: grid;
+  gap: var(--kd-space-3);
+  max-width: 52rem;
+  font: 400 1.25rem/1.5 var(--kd-font);
+}
+
+/* Holds the code in the middle of the theme's graphic */
+.kd-error-page__display {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  container-type: inline-size;
+}
+
+.kd-error-page__code {
+  position: relative;
+  z-index: 1;
+}
+
+.kd-error-page__text {
+  max-width: 60ch;
+}
+
+.kd-error-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kd-space-1);
+}

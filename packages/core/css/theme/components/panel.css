@@ -1,0 +1,34 @@
+/* A frame with two cut corners. `--kd-panel-cut` is their size. */
+.kd-panel {
+  --cut: var(--kd-panel-cut, 46px);
+
+  padding: 3px;
+  background: var(--kd-accent);
+  color: var(--kd-text);
+  print-color-adjust: exact;
+}
+
+.kd-panel--success {
+  background: var(--kd-success);
+}
+
+.kd-panel__body {
+  background: var(--kd-surface);
+}
+
+.kd-panel,
+.kd-panel__body {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut))
+  );
+}
+
+/* The same width of the frame along the cut */
+.kd-panel__body {
+  --cut: calc(var(--kd-panel-cut, 46px) - 1.25px);
+}

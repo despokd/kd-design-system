@@ -1,6 +1,9 @@
 import { withThemeByDataAttribute } from "@storybook/addon-themes";
+import "@despokd/kd-design-system/reset.css";
 import "@despokd/kd-design-system/base.css";
 import "@despokd/kd-design-system/fonts.css";
+import "@despokd/kd-design-system/print.css";
+import "@despokd/kd-design-system/code.css";
 import "./preview.css";
 
 document.body.classList.add("kd");

@@ -1,0 +1,44 @@
+/* One lit segment per entry */
+.kd-filter-group__option {
+  --segment: var(--kd-accent);
+
+  color: var(--kd-accent-text);
+}
+
+.kd-filter-group__options {
+  scrollbar-color: var(--kd-accent) var(--kd-surface-2);
+}
+
+.kd-filter-group__bar {
+  background: repeating-linear-gradient(
+    0deg,
+    var(--segment) 0 7px,
+    transparent 7px 9px
+  );
+  forced-color-adjust: none;
+}
+
+.kd-filter-group__count {
+  color: var(--kd-text);
+}
+
+.kd-filter-group__option:hover {
+  --segment: var(--kd-text);
+
+  color: var(--kd-text);
+}
+
+.kd-filter-group__option:has(:checked) {
+  --segment: var(--kd-success);
+}
+
+/* The border keeps the choice visible in forced colors */
+.kd-filter-group__label {
+  border-block-end: 4px solid transparent;
+}
+
+.kd-filter-group__option:has(:checked) .kd-filter-group__label {
+  border-color: var(--kd-success);
+  background: var(--kd-success);
+  color: var(--kd-on-accent);
+}

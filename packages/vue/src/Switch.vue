@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import "@despokd/kd-design-system/css/switch.css";
 import {
+  isLinkSwitch,
   switchClass,
   type SwitchProps,
 } from "@despokd/kd-design-system/shared";
@@ -15,7 +16,34 @@ const name = useId();
 </script>
 
 <template>
-  <label v-if="variant === 'dropdown'" :class="switchClass($props)">
+  <div
+    v-if="isLinkSwitch($props)"
+    :class="[switchClass($props), 'kd-switch--links']"
+    role="group"
+    :aria-labelledby="name"
+  >
+    <span :id="name" class="kd-switch__label">{{ label }}</span>
+    <div class="kd-switch__options">
+      <a
+        v-for="option in options"
+        :key="option.value"
+        class="kd-switch__option"
+        :href="option.href"
+        :hreflang="option.lang"
+        :lang="option.lang"
+        :title="option.hint"
+        :aria-current="option.value === value ? 'true' : undefined"
+      >
+        <span
+          >{{ option.label
+          }}<span v-if="option.hint" class="kd-switch__hint">{{
+            ` ${option.hint}`
+          }}</span></span
+        >
+      </a>
+    </div>
+  </div>
+  <label v-else-if="variant === 'dropdown'" :class="switchClass($props)">
     <span class="kd-switch__label">{{ label }}</span>
     <span class="kd-switch__field">
       <select
@@ -42,6 +70,7 @@ const name = useId();
         :key="option.value"
         class="kd-switch__option"
         :lang="option.lang"
+        :title="option.hint"
       >
         <input
           type="radio"
@@ -50,7 +79,12 @@ const name = useId();
           :checked="option.value === value"
           @change="value = option.value"
         />
-        <span>{{ option.label }}</span>
+        <span
+          >{{ option.label
+          }}<span v-if="option.hint" class="kd-switch__hint">{{
+            ` ${option.hint}`
+          }}</span></span
+        >
       </label>
     </div>
   </fieldset>

@@ -12,6 +12,7 @@ export const link = (
   {
     newTabLabel: label = newTabLabel,
     standalone,
+    plain,
     current,
     ...native
   }: LinkProps & NativeProps,
@@ -21,7 +22,7 @@ export const link = (
     "a",
     {
       ...native,
-      class: linkClass({ standalone }),
+      class: linkClass({ standalone, plain }),
       "aria-current": current ? "page" : undefined,
     },
     ...content,
@@ -37,6 +38,7 @@ export const LinkElement = define<LinkProps & NativeProps>(
     target: undefined,
     newTabLabel,
     standalone: false,
+    plain: false,
     current: false,
     rel: undefined,
     download: undefined,

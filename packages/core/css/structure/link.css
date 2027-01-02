@@ -14,6 +14,10 @@ kd-link {
   min-height: var(--kd-control);
 }
 
+.kd-link--plain {
+  font-weight: 600;
+}
+
 .kd-link:focus-visible {
   outline: 3px solid var(--kd-focus);
   outline-offset: 3px;

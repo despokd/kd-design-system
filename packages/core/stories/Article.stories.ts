@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/web-components-vite";
+import code from "../../../stories/code.html?raw";
 import html from "../../../stories/article.html?raw";
 
 type Args = { "default-slot": string };
@@ -14,3 +15,4 @@ export default meta;
 type Story = StoryObj<Args>;
 
 export const Default: Story = { args: { "default-slot": html } };
+export const Code: Story = { args: { "default-slot": code } };

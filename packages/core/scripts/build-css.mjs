@@ -14,7 +14,15 @@ const base = [await read("theme/tokens.css"), await read("base.css")].join(
 );
 await write("base.css", base);
 await write("fonts.css", await read("theme/fonts.css"));
+await write("reset.css", await read("reset.css"));
+await write("print.css", await read("print.css"));
+await write("code.css", await read("theme/code.css"));
 await cp(new URL("theme/fonts/", css), new URL("fonts/", dist), {
+  recursive: true,
+});
+
+// Next to the stylesheets of the components, which name them as "./<file>"
+await cp(new URL("theme/graphics/", css), new URL("css/", dist), {
   recursive: true,
 });
 
@@ -34,7 +42,7 @@ for (const file of structure) {
   all.push(content);
   await write(`css/${file}`, content);
 }
-await write("kd.css", all.join("\n"));
+await write("kd.css", all.join("\n").replaceAll('url("./', 'url("./css/'));
 
 // Lets TypeScript resolve `import "@despokd/kd-design-system/css/button.css"`
 await write("css.d.ts", "export {};\n");

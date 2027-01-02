@@ -1,0 +1,20 @@
+/* A framed word between two barriers of hard-edged stripes */
+.kd-empty-state {
+  --stripes: repeating-linear-gradient(
+    -55deg,
+    var(--kd-danger-text) 0 16px,
+    transparent 16px 32px
+  );
+
+  background:
+    var(--stripes) top / 100% 26px no-repeat,
+    var(--stripes) bottom / 100% 26px no-repeat;
+  color: var(--kd-danger-text);
+}
+
+.kd-empty-state__heading {
+  padding: 4px 22px 8px;
+  border: 5px solid;
+  font: 600 clamp(2.25rem, 1.5rem + 3vw, 4rem)/1.1 var(--kd-font);
+  letter-spacing: -0.02em;
+}

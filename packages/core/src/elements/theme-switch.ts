@@ -12,7 +12,13 @@ import { renderSwitch } from "./switch.js";
 
 export const ThemeSwitchElement = define<Required<ThemeSwitchProps>>(
   "kd-theme-switch",
-  { label: "Theme", labels: themeLabels, variant: "inline", minimal: false },
+  {
+    label: "Theme",
+    labels: themeLabels,
+    variant: "inline",
+    minimal: false,
+    hideLabel: false,
+  },
   ({ labels, ...props }) => {
     const root = renderSwitch({
       ...props,
