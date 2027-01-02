@@ -23,11 +23,12 @@
   mask-image: url("./error-page-target.svg");
 }
 
-/* One digit per cell: a cell is 1/7 of the width, a digit 0.358em */
+/* One digit per cell, with space around it: a cell is 1/7 of the width, a
+   digit 0.358em, and the letter spacing fills the rest */
 .kd-error-page__code {
-  margin-inline-end: -0.5em;
-  translate: 0 -0.055em;
+  margin-inline-end: -0.941em;
+  translate: 0 -0.02em;
   color: var(--kd-accent-text);
-  font: 900 16.65cqw/1 var(--kd-font-title);
-  letter-spacing: 0.5em;
+  font: 900 11cqw/1 var(--kd-font-title);
+  letter-spacing: 0.941em;
 }
