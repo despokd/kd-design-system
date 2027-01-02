@@ -23,6 +23,8 @@ kd-date-field {
 }
 
 .kd-date-field__part {
+  --kd-text-field-label-weight: 400;
+
   width: 4.5rem;
 }
 

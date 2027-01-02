@@ -11,7 +11,7 @@ kd-text-field {
 .kd-text-field__label {
   display: block;
   margin-block-end: 4px;
-  font-weight: 600;
+  font-weight: var(--kd-text-field-label-weight, 600);
 }
 
 .kd-text-field__control {

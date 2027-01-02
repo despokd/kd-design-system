@@ -16,7 +16,6 @@ kd-toast {
 
 .kd-toast__box {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   width: fit-content;
@@ -29,7 +28,6 @@ kd-toast {
 .kd-toast__text {
   flex: 1 1 auto;
   min-width: 0;
-  max-width: 100%;
   margin: 0;
   padding: 0.5em var(--kd-space-3);
   overflow-wrap: anywhere;
