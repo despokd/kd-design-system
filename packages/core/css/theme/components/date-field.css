@@ -1,0 +1,12 @@
+.kd-date-field__label {
+  color: var(--kd-accent-text);
+}
+
+.kd-date-field__message {
+  color: var(--kd-text-muted);
+}
+
+.kd-date-field__message--error {
+  color: var(--kd-danger-text);
+  font-weight: 600;
+}

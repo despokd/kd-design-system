@@ -1,0 +1,28 @@
+.kd-icon-button {
+  border: 2px solid var(--kd-accent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--kd-accent-text);
+}
+
+.kd-icon-button--quiet {
+  border-color: transparent;
+}
+
+.kd-icon-button:hover {
+  border-color: var(--kd-accent);
+  background: var(--kd-accent);
+  color: var(--kd-on-accent);
+}
+
+.kd-icon-button:active {
+  border-color: var(--kd-accent-text);
+  background: var(--kd-accent-text);
+  color: var(--kd-on-accent);
+}
+
+.kd-icon-button:disabled {
+  border: 2px dashed var(--kd-border);
+  background: transparent;
+  color: var(--kd-text-muted);
+}

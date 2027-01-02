@@ -1,0 +1,52 @@
+/* The web component itself takes no part in the layout */
+kd-action-menu {
+  display: contents;
+}
+
+/* The site keeps room for it at the end of the page */
+.kd-action-menu {
+  position: fixed;
+  z-index: 30;
+  inset-inline-end: var(--kd-space-3);
+  bottom: calc(var(--kd-space-3) + env(safe-area-inset-bottom));
+  font: 400 1.125rem/1.5 var(--kd-font);
+}
+
+.kd-action-menu__toggle {
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  width: calc(var(--kd-control) + 16px);
+  height: calc(var(--kd-control) + 16px);
+  list-style: none;
+  cursor: pointer;
+}
+
+.kd-action-menu__toggle::-webkit-details-marker {
+  display: none;
+}
+
+.kd-action-menu__toggle:focus-visible {
+  outline: 3px solid var(--kd-focus);
+  outline-offset: 3px;
+}
+
+/* Opens upwards, above the button */
+.kd-action-menu__list {
+  box-sizing: border-box;
+  position: absolute;
+  inset: auto 0 calc(100% + var(--kd-space-1)) auto;
+  display: grid;
+  gap: var(--kd-space-1);
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--kd-space-3));
+  max-height: calc(100dvh - 8rem);
+  padding: var(--kd-space-1);
+  overflow: auto;
+}
+
+@media print {
+  .kd-action-menu {
+    display: none;
+  }
+}

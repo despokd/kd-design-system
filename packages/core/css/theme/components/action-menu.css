@@ -1,0 +1,39 @@
+.kd-action-menu__toggle {
+  border: 2px solid var(--kd-accent);
+  background: var(--kd-accent);
+  color: var(--kd-on-accent);
+}
+
+.kd-action-menu__toggle:hover {
+  border-color: var(--kd-text);
+  background: var(--kd-text);
+  color: var(--kd-surface);
+}
+
+/* A plus, drawn by borders, which forced colors keep. It turns into a cross */
+.kd-action-menu__toggle::before,
+.kd-action-menu__toggle::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 24px;
+  border-block-start: 3px solid;
+  translate: -50% -50%;
+}
+
+.kd-action-menu__toggle::after {
+  rotate: 90deg;
+}
+
+.kd-action-menu[open] .kd-action-menu__toggle::before {
+  rotate: 45deg;
+}
+
+.kd-action-menu[open] .kd-action-menu__toggle::after {
+  rotate: 135deg;
+}
+
+.kd-action-menu__list {
+  border: 2px solid var(--kd-accent);
+  background: var(--kd-surface);
+}

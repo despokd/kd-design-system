@@ -119,3 +119,67 @@ test("a title can change its level", async ({ page }) => {
   await expect(page.getByRole("heading")).toHaveCount(1);
   await expect(page.getByRole("heading", { level: 3 })).toHaveText("Name");
 });
+
+test("a field keeps its text and focus when a property changes", async ({
+  page,
+}) => {
+  await open(
+    page,
+    `<kd-button>x</kd-button><kd-text-field label="Name"></kd-text-field>`,
+  );
+  const field = page.getByRole("textbox", { name: "Name" });
+  await field.pressSequentially("Al");
+  await page
+    .locator("kd-text-field")
+    .evaluate((element) => Object.assign(element, { error: "Too short" }));
+  await expect(field).toHaveAccessibleDescription("Too short");
+  await expect(field).toBeFocused();
+  await expect(field).toHaveValue("Al");
+});
+
+test("a dialog can refuse to close, and says when it has closed", async ({
+  page,
+}) => {
+  await open(
+    page,
+    `<kd-button>x</kd-button><kd-modal heading="Draft">Text</kd-modal>`,
+  );
+  const modal = page.locator("kd-modal");
+  await modal.evaluate((element) => {
+    element.addEventListener("cancel", (event) => event.preventDefault(), {
+      once: true,
+    });
+    element.addEventListener("close", () => (document.title = "Closed"));
+    Object.assign(element, { open: true });
+  });
+  const dialog = page.getByRole("dialog", { name: "Draft" });
+  await dialog.getByText("Text").click();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeVisible();
+  await page.getByRole("button", { name: "Close" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page).toHaveTitle("Closed");
+});
+
+test("Modal: a question of the site lands on top when the browser closes it", async ({
+  page,
+}) => {
+  await open(
+    page,
+    `<kd-button>x</kd-button><kd-modal heading="Draft">Text</kd-modal><kd-modal heading="Discard?"><kd-button slot="actions">Keep</kd-button></kd-modal>`,
+  );
+  const draft = page.locator("kd-modal").first();
+  await draft.evaluate((element) => {
+    element.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      Object.assign(element.nextElementSibling!, { open: true });
+    });
+    Object.assign(element, { open: true });
+  });
+  // What a browser does on a second Escape, without asking the page
+  await draft.locator("dialog").evaluate((dialog: HTMLDialogElement) => {
+    dialog.close();
+  });
+  await page.getByRole("button", { name: "Keep" }).click();
+  await expect(draft.locator("dialog")).toBeVisible();
+});

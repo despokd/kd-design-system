@@ -7,6 +7,8 @@ export interface AppHeaderProps {
   skipHref?: string;
   /** One small centred line, for a site with few pages. A ThemeSwitch inside fits with `variant="dropdown"` and `minimal`. */
   minimal?: boolean;
+  /** Names the navigation for screen readers, when there is one. */
+  navigationLabel?: string;
 }
 
 export const appHeaderDefaults: Required<AppHeaderProps> = {
@@ -14,6 +16,7 @@ export const appHeaderDefaults: Required<AppHeaderProps> = {
   skipLabel: "Skip to content",
   skipHref: "#main",
   minimal: false,
+  navigationLabel: "Main",
 };
 
 export const appHeaderClass = ({ minimal }: { minimal?: boolean }): string =>

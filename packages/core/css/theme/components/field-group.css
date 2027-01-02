@@ -1,0 +1,8 @@
+.kd-field-group {
+  border-block-start: 1px solid var(--kd-border);
+  color: var(--kd-text);
+}
+
+.kd-field-group__leading {
+  color: var(--kd-accent-text);
+}

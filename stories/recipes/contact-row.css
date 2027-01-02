@@ -1,0 +1,13 @@
+/* Layout only: everything visible comes from the components */
+.contact-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Name and actions are enough on a phone */
+@media (max-width: 40rem) {
+  .contact-list .kd-row__details {
+    display: none;
+  }
+}

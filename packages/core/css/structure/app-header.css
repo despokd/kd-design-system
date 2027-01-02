@@ -21,6 +21,18 @@ kd-app-header {
   overflow-wrap: anywhere;
 }
 
+.kd-app-header__navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--kd-space-3);
+}
+
+/* The navigation stands at the end, next to the controls */
+.kd-app-header:has(.kd-app-header__navigation) .kd-app-header__home {
+  margin-inline-end: auto;
+}
+
 .kd-app-header__actions {
   display: flex;
   flex-wrap: wrap;

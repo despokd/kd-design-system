@@ -1,0 +1,27 @@
+/* The web component itself takes no part in the layout */
+kd-icon-button {
+  display: contents;
+}
+
+.kd-icon-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--kd-control);
+  height: var(--kd-control);
+  margin: 0;
+  padding: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.kd-icon-button:disabled {
+  cursor: not-allowed;
+}
+
+.kd-icon-button:focus-visible {
+  outline: 3px solid var(--kd-focus);
+  outline-offset: 3px;
+}

@@ -1,0 +1,39 @@
+.kd-text-field__label {
+  color: var(--kd-accent-text);
+}
+
+.kd-text-field__control {
+  border: 2px solid var(--kd-accent);
+  border-radius: 0;
+  background: var(--kd-surface-1);
+  color: var(--kd-text);
+  caret-color: var(--kd-focus);
+}
+
+.kd-text-field__control:hover {
+  background: var(--kd-surface-2);
+}
+
+.kd-text-field__control::placeholder {
+  color: var(--kd-text-muted);
+  opacity: 1;
+}
+
+.kd-text-field__control:disabled {
+  border: 2px dashed var(--kd-border);
+  background: transparent;
+  color: var(--kd-text-muted);
+}
+
+.kd-text-field__control[aria-invalid="true"] {
+  border-color: var(--kd-danger-text);
+}
+
+.kd-text-field__message {
+  color: var(--kd-text-muted);
+}
+
+.kd-text-field__control[aria-invalid="true"] ~ .kd-text-field__message {
+  color: var(--kd-danger-text);
+  font-weight: 600;
+}

@@ -76,3 +76,16 @@
   background: var(--kd-accent);
   color: var(--kd-on-accent);
 }
+
+/* The icon takes the place of the stripes */
+.kd-button--danger.kd-button--full-width {
+  padding-inline-start: calc(var(--kd-control) + var(--kd-space-2));
+}
+
+.kd-button--danger.kd-button--full-width:not(:hover, :active) {
+  background: var(--kd-surface);
+}
+
+.kd-button--danger.kd-button--full-width .kd-button__leading {
+  background: var(--kd-danger);
+}
