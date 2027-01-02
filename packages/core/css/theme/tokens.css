@@ -39,7 +39,7 @@
   --kd-font-code: "IBM Plex Mono", monospace;
   --kd-font-title: "KD Title", "Noto Serif", "Times New Roman", serif;
   --kd-font-sign:
-    "KD Sign", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    "KD Sign", "IBM Plex Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
 }
 
 [data-theme="light"] {

@@ -34,27 +34,29 @@
 }
 
 /*
- * Noto Serif JP Black with the characters of common signs only, see
- * fonts/LICENSE-noto-serif-jp.txt. A sign that needs another one needs a new
- * subset: pyftsubset with the list below and the new characters.
+ * IBM Plex Sans JP Bold with the characters of common signs only. Ascent and
+ * descent are set so that a line centres the signs; the space (U+20) makes
+ * browsers take the height of the line from this font. A changed version must not
+ * use the name Plex, see fonts/LICENSE.txt. A sign that needs another character
+ * needs a new subset with the list below and that character.
  */
 @font-face {
   font-family: "KD Sign";
-  font-weight: 900;
+  font-weight: 700;
   font-display: swap;
-  src: url("./fonts/kd-sign-japanese-900.woff2") format("woff2");
+  src: url("./fonts/kd-sign-japanese-700.woff2") format("woff2");
   unicode-range:
-    U+4e00, U+4e0d, U+4e2d, U+4e3b, U+4e86, U+4eba, U+4ed8, U+4ee4, U+4f5c,
-    U+4f7f, U+4fdd, U+4fe1, U+505c, U+5165, U+516c, U+5185, U+51fa, U+5207,
-    U+5236, U+524a, U+529b, U+529f, U+52d5, U+5371, U+53d7, U+53ef, U+53f7,
-    U+5426, U+544a, U+554f, U+56de, U+570f, U+5831, U+5916, U+5931, U+59cb,
-    U+5b50, U+5b58, U+5b8c, U+5b9a, U+5b9f, U+5e38, U+5f85, U+5f92, U+5fa1,
-    U+6025, U+60c5, U+610f, U+6210, U+627f, U+629e, U+63a5, U+63d0, U+6599,
-    U+65ad, U+65b0, U+660e, U+66f4, U+6700, U+691c, U+696d, U+6a19, U+6a5f,
-    U+6b62, U+6b63, U+6b74, U+6c7a, U+6ce8, U+6d88, U+6e90, U+753b, U+7570,
-    U+767a, U+76ee, U+7740, U+793a, U+7b2c, U+7b54, U+7cfb, U+7d22, U+7d42,
-    U+7d4c, U+7d61, U+7d71, U+7d9a, U+7dca, U+8868, U+88dc, U+8981, U+89a7,
-    U+89e3, U+8a08, U+8a18, U+8a2d, U+8a34, U+8a8d, U+8b66, U+8cc7, U+8cea,
-    U+8d77, U+8ff7, U+9001, U+9023, U+9078, U+90e8, U+91cd, U+9332, U+958b,
-    U+9664, U+967a, U+96fb, U+975e, U+985e, U+9a13;
+    U+20, U+4e00, U+4e0d, U+4e2d, U+4e3b, U+4e86, U+4eba, U+4ed8, U+4ee4,
+    U+4f5c, U+4f7f, U+4fdd, U+4fe1, U+505c, U+5165, U+516c, U+5185, U+51fa,
+    U+5207, U+5236, U+524a, U+529b, U+529f, U+52d5, U+5371, U+53d7, U+53ef,
+    U+53f7, U+5426, U+544a, U+554f, U+56de, U+570f, U+5831, U+5916, U+5931,
+    U+59cb, U+5b50, U+5b58, U+5b8c, U+5b9a, U+5b9f, U+5e38, U+5f85, U+5f92,
+    U+5fa1, U+6025, U+60c5, U+610f, U+6210, U+627f, U+629e, U+63a5, U+63d0,
+    U+6599, U+65ad, U+65b0, U+660e, U+66f4, U+6700, U+691c, U+696d, U+6a19,
+    U+6a5f, U+6b62, U+6b63, U+6b74, U+6c7a, U+6ce8, U+6d88, U+6e90, U+753b,
+    U+7570, U+767a, U+76ee, U+7740, U+793a, U+7b2c, U+7b54, U+7cfb, U+7d22,
+    U+7d42, U+7d4c, U+7d61, U+7d71, U+7d9a, U+7dca, U+8868, U+88dc, U+8981,
+    U+89a7, U+89e3, U+8a08, U+8a18, U+8a2d, U+8a34, U+8a8d, U+8b66, U+8cc7,
+    U+8cea, U+8d77, U+8ff7, U+9001, U+9023, U+9078, U+90e8, U+91cd, U+9332,
+    U+958b, U+9664, U+967a, U+96fb, U+975e, U+985e, U+9a13;
 }
