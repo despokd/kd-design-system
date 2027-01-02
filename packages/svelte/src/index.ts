@@ -10,3 +10,8 @@ export { default as Switch } from "./Switch.svelte";
 export { default as Link } from "./Link.svelte";
 export { default as ThemeSwitch } from "./ThemeSwitch.svelte";
 export { default as Title } from "./Title.svelte";
+export { default as EmbedFrame } from "./EmbedFrame.svelte";
+export { default as Loading } from "./Loading.svelte";
+export { default as SearchResults } from "./SearchResults.svelte";
+export { default as Tag } from "./Tag.svelte";
+export { default as Tile } from "./Tile.svelte";

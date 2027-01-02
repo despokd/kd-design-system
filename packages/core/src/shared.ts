@@ -10,3 +10,8 @@ export * from "./alert.js";
 export * from "./switch.js";
 export * from "./theme.js";
 export * from "./title.js";
+export * from "./embed-frame.js";
+export * from "./loading.js";
+export * from "./search-results.js";
+export * from "./tag.js";
+export * from "./tile.js";

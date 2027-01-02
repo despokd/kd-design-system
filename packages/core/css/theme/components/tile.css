@@ -1,0 +1,19 @@
+.kd-tile {
+  border: 1px solid var(--kd-border);
+  background: var(--kd-surface-1);
+  color: var(--kd-text);
+}
+
+/* The wider border takes its space from the padding */
+.kd-tile--highlighted {
+  padding: 15px;
+  border: 2px solid var(--kd-accent);
+}
+
+.kd-tile--highlighted .kd-tile__media {
+  margin: -15px -15px var(--kd-space-1);
+}
+
+.kd-tile__media {
+  background: var(--kd-tile-media, var(--kd-surface-2));
+}
